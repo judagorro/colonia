@@ -6,4 +6,4 @@ Se instala como app en el celular o el computador desde el navegador.
 ## Publicar una versión nueva
 1. Edita `colonia.html` en la carpeta del proyecto y copia el archivo aquí como `index.html`.
 2. Sube el número de `VERSION` en `sw.js`.
-3. `git commit` y `git push`, y luego `npx wrangler pages deploy . --project-name colonia`.
+3. `git commit` y `git push`, y luego `npx wrangler deploy` desde esta carpeta.

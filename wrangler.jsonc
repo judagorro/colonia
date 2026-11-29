@@ -1,0 +1,6 @@
+// Publicación en Cloudflare: sirve esta carpeta como sitio estático.
+{
+  "name": "colonia",
+  "compatibility_date": "2026-11-27",
+  "assets": { "directory": "." }
+}
