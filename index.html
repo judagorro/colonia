@@ -104,7 +104,7 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
 .lane .no{font:700 13px var(--display);width:16px;text-align:center}
 
 /* Cartas */
-.card{--cw:96px;position:relative;width:var(--cw);aspect-ratio:5/7;flex:none;background:var(--paper);border:2.5px solid var(--ink);border-radius:calc(var(--cw)*.12);padding:calc(var(--cw)*.05);display:flex;flex-direction:column;box-shadow:0 2px 0 #0003,0 5px 10px #2b160c33;transition:transform .15s,box-shadow .15s}
+.card{--cw:96px;color:var(--ink);position:relative;width:var(--cw);aspect-ratio:5/7;flex:none;background:var(--paper);border:2.5px solid var(--ink);border-radius:calc(var(--cw)*.12);padding:calc(var(--cw)*.05);display:flex;flex-direction:column;box-shadow:0 2px 0 #0003,0 5px 10px #2b160c33;transition:transform .15s,box-shadow .15s}
 .card .art{position:relative;flex:1;min-height:0;border:2px solid var(--ink);border-radius:calc(var(--cw)*.07);overflow:hidden}
 .card .art svg{width:100%;height:100%;display:block}
 .card .ttl{font:600 calc(var(--cw)*.125)/1.05 var(--display);text-align:center;padding:calc(var(--cw)*.045) 1px 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -194,6 +194,31 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
 .rules table{border-collapse:collapse;margin:6px 0;font-size:13px}
 .rules td,.rules th{border:1.5px solid #2b160c55;padding:3px 7px;text-align:left}
 .toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border:2.5px solid var(--gold);border-radius:14px;padding:9px 16px;z-index:60;max-width:90vw;font-size:14px;animation:fade .2s;box-shadow:0 6px 14px #0006}
+
+/* Avisos: la carta entra girando y los cambios aparecen uno a uno */
+.news{display:flex;gap:14px;align-items:center;text-align:left}
+.news>.card{animation:dealin .6s cubic-bezier(.3,1.4,.5,1) backwards}
+@keyframes dealin{from{transform:translateY(-120px) rotate(-20deg) scale(.5);opacity:0}}
+.news p{margin:0 0 6px;font-size:15px}
+.dchips{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.dchips b{font-family:var(--display);font-size:13px;margin-right:2px}
+.dchip{font:800 13px var(--body);border:2px solid var(--ink);border-radius:999px;padding:2px 9px;animation:pop .45s cubic-bezier(.3,1.6,.5,1) backwards}
+.dchip.bad{background:#ffb3a3}.dchip.good{background:#c8f0a0}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+@media (max-width:700px){.news{flex-direction:column;text-align:center}.news .dchips{justify-content:center}}
+
+/* Bitácora plegable: siempre cerrada hasta que la abres */
+.logp{position:fixed;top:0;right:0;bottom:0;width:min(360px,92vw);z-index:40;background:var(--cream);border-left:3px solid var(--ink);box-shadow:-8px 0 20px #0006;display:flex;flex-direction:column;animation:slidein .2s ease-out}
+@keyframes slidein{from{transform:translateX(100%)}}
+.logp header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:2.5px solid var(--ink);background:var(--gold)}
+.logp header h3{flex:1;font-size:20px}
+.logp .lst{flex:1;overflow:auto;padding:6px 12px 16px}
+.logp .rd{font:700 12px var(--display);text-transform:uppercase;letter-spacing:1px;opacity:.6;margin:10px 0 4px}
+.logp .ev{display:flex;gap:8px;padding:5px 0;border-bottom:1.5px dashed #2b160c33;font-size:13px;line-height:1.35}
+.logp .ev .dot{flex:none;width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);margin-top:3px}
+.logp .ev b{font-family:var(--display);font-weight:600}
+.logp .none{opacity:.6;padding:16px 0}
+.logbtn .n{display:inline-block;min-width:18px;margin-left:4px;font-size:11px;background:var(--ink);color:#fff;border-radius:999px;padding:0 5px}
 
 /* Inicio */
 .setup{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;max-width:1050px;margin:5vh auto}
@@ -292,7 +317,7 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
 const CFG = {
   vida: 10, comida: 8, comidaTurno: 2, comidaCamino: 2, colocar: 2, rondaAtaque: 3,
   mazo: { R: 26, O: 14, A: 22, D: 14 },
-  ataque: [1, 3, 8], defensa: [1, 3, 8], venta: [2, 4, 8], larvaPoder: 2,
+  ataque: [1, 3, 8], defensa: [2, 5, 12], defAtacante: [1, 2, 4], corazon: 2, venta: [2, 4, 8], larvaPoder: 2,
   larvaExtra: 2, reina: 4, reinaAtacante: 6, muralla: 5, maxMurallas: 4, sequia: 3,
 };
 const TIPO = { R: 'Recolectora', O: 'Obrera', A: 'Atacante', D: 'Defensora', Q: 'Reina' };
@@ -339,6 +364,7 @@ const sum = a => a.reduce((x, y) => x + y, 0);
 const pw = (arr, tab) => arr[0] * tab[0] + arr[1] * tab[1] + arr[2] * tab[2];
 const atkPow = c => pw(c, CFG.ataque);
 const defPow = c => pw(c, CFG.defensa);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const plural = (n, a, b) => n === 1 ? a : b;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -361,6 +387,46 @@ function toast(t, ms = 3000) {
   el.textContent = t; UI.toastT = setTimeout(() => el.remove(), ms);
 }
 
+/* --- Avisos en pantalla: qué cambió en tu colmena y por qué --- */
+function snap(p) { return { hp: p.hp, food: p.food, R: foragers(p), O: p.workers, A: p.atk.slice(), D: p.def.slice(), W: p.walls, L: p.inc.length }; }
+function diff(a, b) {
+  const out = [], add = (n, one, many) => { if (n) out.push({ t: `${n > 0 ? '+' : '−'}${Math.abs(n)} ${Math.abs(n) === 1 ? one : many}`, bad: n < 0 }); };
+  add(b.hp - a.hp, 'de vida', 'de vida');
+  add(b.food - a.food, 'de comida', 'de comida');
+  const lv = [['normal', 'normales'], ['nivel 2', 'nivel 2'], ['súper', 'súper']];
+  for (let l = 0; l < 3; l++) add(b.D[l] - a.D[l], `defensora ${lv[l][0]}`, `defensoras ${lv[l][1]}`);
+  for (let l = 0; l < 3; l++) add(b.A[l] - a.A[l], `atacante ${lv[l][0]}`, `atacantes ${lv[l][1]}`);
+  add(b.R - a.R, 'recolectora', 'recolectoras');
+  add(b.O - a.O, 'obrera', 'obreras');
+  add(b.W - a.W, 'bloque de muralla', 'bloques de muralla');
+  add(b.L - a.L, 'larva', 'larvas');
+  return out;
+}
+const chipsHTML = (d, label = '') => d.length ? `<div class="dchips">${label ? `<b>${label}</b>` : ''}${d.map((c, i) => `<span class="dchip ${c.bad ? 'bad' : 'good'}" style="animation-delay:${.35 + i * .12}s">${c.t}</span>`).join('')}</div>` : '';
+// Cada humano tiene su bandeja de avisos; se muestran cuando es quien está mirando la pantalla
+function notify(h, item) { if (!h.bot) h.news.push(item); }
+function screenOwner() {
+  const p = cur();
+  if (!p.bot) return S.curtain ? null : p;
+  const v = viewer();
+  return v.bot ? null : v;
+}
+async function flushNews() {
+  if (!S || UI.newsBusy) return;
+  const h = screenOwner();
+  if (!h || !h.news.length) return;
+  UI.newsBusy = true;
+  while (h.news.length) {
+    const it = h.news.shift();
+    await ask(it.title, `<div class="news">${it.card ? luckCard(it.card, { cls: 'md' }) : ''}<div><p>${esc(it.text)}</p>${chipsHTML(it.chips, 'En tu colmena:')}</div></div>`,
+      [{ label: 'Entendido', value: 1, cls: 'go' }], false);
+  }
+  UI.newsBusy = false;
+  render();
+}
+
+// Bitácora: solo lo que todos pueden ver en la mesa (nada de cartas secretas)
+function log(t, pid = S.cur) { S.log.push({ r: S.round, pid, t }); if (S.log.length > 400) S.log.shift(); }
 function newGame() {
   const seats = UI.setup.seats.slice(0, UI.setup.n);
   const deck = [];
@@ -372,10 +438,11 @@ function newGame() {
   S = {
     players: seats.map((s, i) => ({ id: i, name: s.name.trim() || (s.bot ? BOTNAMES[i] : 'Jugador ' + (i + 1)), bot: s.bot, color: COLORS[i],
       hp: CFG.vida, food: CFG.comida, hand: [], powers: [], inc: [], paths: [0, 0, 0], workers: 0, atk: [0, 0, 0], def: [0, 0, 0], walls: 0,
-      alive: true, half: false, sequia: 0 })),
+      alive: true, half: false, sequia: 0, news: [] })),
     deck, discard: [], luckL: luck.filter((_, i) => i % 2 === 0), luckR: luck.filter((_, i) => i % 2 === 1), luckDiscard: [],
-    round: 1, cur: 0, phase: 'suerte', t: {}, winner: null, curtain: false, lastHuman: null,
+    round: 1, cur: 0, phase: 'suerte', t: {}, winner: null, curtain: false, lastHuman: null, log: [],
   };
+  UI.logOpen = false;
   for (const p of S.players) {
     for (let k = 0; k < 2; k++) { takeType('R'); p.paths[0]++; }
     for (let k = 0; k < 2; k++) { takeType('O'); p.workers++; }
@@ -406,6 +473,7 @@ function startTurn() {
   if (p.sequia > 0) p.sequia--; else food += CFG.comidaTurno;
   p.food += food;
   S.lastStart = { born, food };
+  log(`Empieza su turno: +${food} de comida${born.length ? ` · ${plural(born.length, 'nace 1 hormiga', `nacen ${born.length} hormigas`)} en su mano` : ''}${p.sequia ? ' · sequía activa' : ''}.`);
   ensureLuck();
   S.phase = (S.luckL.length && S.luckR.length) ? 'suerte' : 'larvas';
   if (!p.bot) {
@@ -413,7 +481,7 @@ function startTurn() {
     S.lastHuman = p.id;
   }
   render();
-  if (!p.bot && !S.curtain) startToast(p);
+  if (!p.bot && !S.curtain) { startToast(p); flushNews(); }
   if (p.bot) botTurn();
 }
 function startToast(p) {
@@ -440,10 +508,21 @@ function chooseLuck(side, rivalId) {
   const p = cur(), q = S.players[rivalId];
   const mine = side === 'L' ? S.luckL.pop() : S.luckR.pop();
   const other = side === 'L' ? S.luckR.pop() : S.luckL.pop();
+  const before = new Map(S.players.map(x => [x, snap(x)]));
   receive(p, mine); receive(q, other);
+  for (const h of S.players) {
+    if (h === p || h.bot) continue;
+    const d = diff(before.get(h), snap(h));
+    if (h === q) notify(h, { title: `${p.name} te dio una carta de suerte`, card: other, chips: d,
+      text: LUCK[other].tipo === 'poder' ? `Es «${LUCK[other].nombre}», una carta de poder: queda guardada en tus poderes.` : `«${LUCK[other].nombre}»: ${LUCK[other].texto}.` });
+    else if (d.length) { const k = mine === 'lluvia' ? mine : other; notify(h, { title: `La carta «${LUCK[k].nombre}» te afectó`, card: k, chips: d, text: `${p.name} sacó «${LUCK[k].nombre}»: ${LUCK[k].texto}.` }); }
+  }
+  const dp = diff(before.get(p), snap(p));
+  const say = (x, k) => LUCK[k].tipo === 'poder' ? `${x.name} recibe una carta de poder.` : `${x.name} recibe «${LUCK[k].nombre}»: ${LUCK[k].texto.toLowerCase()}.`;
+  log(`Toma una carta de suerte y le da la otra a ${q.name}. ${say(p, mine)} ${say(q, other)}`);
   checkWin();
   S.phase = 'larvas';
-  return { mine, other };
+  return { mine, other, dp };
 }
 function receive(p, key) {
   if (LUCK[key].tipo === 'poder') { p.powers.push(key); return; }
@@ -476,6 +555,7 @@ function takeLarva() {
   const p = cur();
   if (S.t.free && p.food < CFG.larvaExtra) return false;
   const c = draw(); if (!c) return false;
+  log(S.t.free ? `Compra una larva por ${CFG.larvaExtra} de comida.` : 'Toma su larva gratis.');
   if (S.t.free) p.food -= CFG.larvaExtra; else S.t.free = true;
   p.inc.push({ t: c, s: 1 });
   return true;
@@ -485,6 +565,7 @@ function buyQueen(t) {
   const p = cur(), cost = queenCost(p, t);
   if (S.t.queen || p.food < cost || !takeType(t)) return false;
   p.food -= cost; p.half = false; p.hand.push(t); S.t.queen = true;
+  log(`Compra un huevo de reina por ${cost} de comida.`);
   return true;
 }
 
@@ -499,6 +580,7 @@ function place(i) {
   else if (t === 'A') { p.atk[0]++; S.t.pA++; }
   else { p.def[0]++; S.t.pD++; }
   p.hand.splice(i, 1); S.t.slots--;
+  log(`Coloca una ${TIPO[t].toLowerCase()} en la mesa.`);
   return true;
 }
 const RECIPES = {
@@ -512,11 +594,13 @@ function fuse(k, r) {
   const p = cur(); if (!canFuse(p, k, r)) return;
   RECIPES[r].go(k === 'A' ? p.atk : p.def, k);
   if (k === 'A') S.t.fA++; else S.t.fD++;
+  log(`Fusiona ${k === 'A' ? 'atacantes' : 'defensoras'}: ${RECIPES[r].txt}.`);
 }
 const wallCost = n => CFG.muralla - (n - 3);
 function canWall(p, n) { return S.phase === 'colocar' && p.walls < CFG.maxMurallas && p.workers >= n && p.food >= wallCost(n); }
 function buildWall(n) {
   const p = cur(); if (!canWall(p, n)) return;
+  log(`Construye un bloque de muralla con ${n} obreras y ${wallCost(n)} de comida.`);
   p.workers -= n; discardN('O', n); p.food -= wallCost(n); p.walls++;
 }
 const canSell = () => S.phase !== 'suerte';
@@ -529,6 +613,7 @@ function sell(src) {
   else if (k === 'ob') { if (!p.workers) return 0; p.workers--; discardN('O', 1); gain = CFG.venta[0]; }
   else if (k === 'atk' || k === 'def') { const arr = p[k], l = +b; if (!arr[l]) return 0; arr[l]--; if (l === 0) discardN(k === 'atk' ? 'A' : 'D', 1); gain = CFG.venta[l]; }
   p.food += gain;
+  if (gain) log(`Vende ${k === 'hand' ? 'una hormiga de su mano' : k === 'path' ? 'una recolectora' : k === 'ob' ? 'una obrera' : `una ${k === 'atk' ? 'atacante' : 'defensora'} ${['normal', 'nivel 2', 'súper'][+b]}`} por ${gain} de comida.`);
   return gain;
 }
 
@@ -538,14 +623,21 @@ function sell(src) {
    Solo el saldo que queda pasa al objetivo, elegido entre 4 cartas boca abajo.
    Si el rival no tiene escudo (ni defensoras ni murallas) y la ola gana contra la reina, la incubadora
    o el almacén, las atacantes vuelven intactas a su colmena. */
-function shield(q) { return defPow(q.def) + q.walls * CFG.muralla; }
-function resolve(p, q, tk, W) {
-  const D = CFG.defensa, bare = shield(q) === 0;
-  const r = { tk, W, defs: [0, 0, 0], walls: 0, block: null, rest: 0, steal: 0, surv: 0, counter: 0, dmg: 0, path: -1, pathN: 0, larvas: 0, lost: false, empty: false, need: 0, intact: false };
+// La primera línea son las defensoras; si no hay ninguna, las atacantes salen a defender (valen menos).
+function guard(q) {
+  return sum(q.def) ? { k: 'def', arr: q.def, vals: CFG.defensa, name: 'defensora' } : { k: 'atk', arr: q.atk, vals: CFG.defAtacante, name: 'atacante' };
+}
+const guardPow = q => { const g = guard(q); return pw(g.arr, g.vals); };
+function shield(q) { return guardPow(q) + q.walls * CFG.muralla; }
+const shieldTxt = q => `${guard(q).k === 'def' ? 'defensoras' : 'atacantes defendiendo'} ${guardPow(q)} + murallas ${q.walls}×${CFG.muralla}`;
+// lowVal = poder de la atacante más débil de la ola: todo ataque cuesta al menos esa hormiga
+function resolve(p, q, tk, W, lowVal = 1) {
+  const g = guard(q), D = g.vals, bare = shield(q) === 0;
+  const r = { tk, W, lowVal, line: g.k, defs: [0, 0, 0], walls: 0, block: null, rest: 0, steal: 0, surv: 0, counter: 0, dmg: 0, path: -1, pathN: 0, larvas: 0, lost: false, empty: false, need: 0, intact: false };
   let rest = W;
-  const left = q.def.slice();
+  const left = g.arr.slice();
   outer: for (let l = 0; l < 3; l++) while (left[l]) {
-    if (rest >= D[l]) { left[l]--; r.defs[l]++; rest -= D[l]; } else { r.block = { k: 'defensora', need: D[l] }; break outer; }
+    if (rest >= D[l]) { left[l]--; r.defs[l]++; rest -= D[l]; } else { r.block = { k: g.name, need: D[l] }; break outer; }
   }
   if (!r.block) for (let w = q.walls; w > 0; w--) {
     if (rest >= CFG.muralla) { r.walls++; rest -= CFG.muralla; } else { r.block = { k: 'muralla', need: CFG.muralla }; break; }
@@ -564,21 +656,24 @@ function resolve(p, q, tk, W) {
     if (!L) { r.surv = rest; r.empty = true; }
     else if (rest >= L) { r.larvas = q.inc.length; r.surv = rest - L; }
     else { r.lost = true; r.need = L; }
-  } else r.dmg = rest; // la reina no tiene más protección que defensoras y murallas
+  } else r.dmg = Math.floor(rest / CFG.corazon); // cada corazón resiste 2 de poder
   if (bare && !r.lost && tk !== 'caminos') { r.intact = true; r.surv = 0; }
+  else r.surv = Math.min(r.surv, Math.max(0, W - lowVal)); // nunca vuelven todas: se pierde al menos la más débil
   return r;
 }
 function applyWave(p, q, cards, r) {
   const txt = [];
+  const names = ['normal', 'nivel 2', 'súper'];
+  const low = [0, 1, 2].find(l => cards[l] > 0);
   if (!r.intact) {
     for (let l = 0; l < 3; l++) p.atk[l] -= cards[l];
     discardN('A', cards[0]);
-  }
-  const names = ['normal', 'nivel 2', 'súper'];
+  } else { p.atk[low]--; if (low === 0) discardN('A', 1); } // sin enfrentamiento igual cuesta 1 atacante
   if (sum(r.defs)) {
-    txt.push('Caen defensoras: ' + r.defs.map((n, l) => n ? `${n} ${names[l]}` : '').filter(Boolean).join(', ') + '.');
-    for (let l = 0; l < 3; l++) q.def[l] -= r.defs[l];
-    discardN('D', r.defs[0]);
+    const def = r.line === 'def';
+    txt.push(`Caen ${def ? 'defensoras' : 'atacantes que defendían la colonia'}: ` + r.defs.map((n, l) => n ? `${n} ${names[l]}` : '').filter(Boolean).join(', ') + '.');
+    for (let l = 0; l < 3; l++) q[r.line][l] -= r.defs[l];
+    discardN(def ? 'D' : 'A', r.defs[0]);
   }
   if (r.walls) { q.walls -= r.walls; txt.push(`Derriba ${r.walls} ${plural(r.walls, 'bloque', 'bloques')} de muralla.`); }
   if (r.block) txt.push(`Una ${r.block.k} resiste: a la ola le quedaban ${r.rest} de poder contra ${r.block.need}. La ola muere.`);
@@ -591,12 +686,15 @@ function applyWave(p, q, cards, r) {
     if (r.empty) txt.push('La incubadora estaba vacía.');
     else if (r.lost) txt.push(`Las larvas suman ${r.need} y la ola llega con ${r.rest}: las atacantes mueren.`);
     else { const got = q.inc.splice(0); p.inc.push(...got); txt.push(`¡Se lleva ${r.larvas} ${plural(r.larvas, 'larva', 'larvas')} a su incubadora!`); }
-  } else { q.hp -= r.dmg; txt.push(`¡La ola llega a la reina con ${r.dmg} de poder y le quita ${r.dmg} de vida!`); }
+  } else {
+    q.hp -= r.dmg;
+    txt.push(r.dmg ? `¡La ola llega a la reina con ${r.rest} de poder y le quita ${r.dmg} de vida! (cada corazón resiste ${CFG.corazon})` : `La ola llega a la reina con ${r.rest} de poder, pero no alcanza para quitarle un corazón (cada uno resiste ${CFG.corazon}).`);
+  }
   if (r.path >= 0) { q.paths[r.path] = 0; discardN('R', r.pathN); }
   if (r.steal) { q.food -= r.steal; p.food += r.steal; txt.push(`Roba ${r.steal} de comida.`); }
   if (r.counter) { p.food -= r.counter; q.food += r.counter; txt.push(`${q.name} le roba ${r.counter} de comida a ${p.name}.`); }
-  if (r.surv) { p.atk[0] += r.surv; txt.push(`Vuelven ${r.surv} ${plural(r.surv, 'atacante normal', 'atacantes normales')}.`); }
-  if (r.intact) txt.push('No había defensoras ni murallas: las atacantes vuelven intactas a su colmena.');
+  if (r.surv) { p.atk[0] += r.surv; txt.push(`${plural(r.surv, 'Vuelve', 'Vuelven')} ${r.surv} ${plural(r.surv, 'atacante normal', 'atacantes normales')}.`); }
+  if (r.intact) txt.push(`No había quién defendiera: el ataque cuesta 1 atacante ${names[low]}${sum(cards) > 1 ? ' y las demás vuelven intactas a su colmena' : ''}.`);
   return txt.join(' ');
 }
 function kill(q) {
@@ -608,9 +706,9 @@ function kill(q) {
   Object.assign(q, { hand: [], inc: [], powers: [], paths: [0, 0, 0], workers: 0, atk: [0, 0, 0], def: [0, 0, 0], walls: 0 });
 }
 function checkWin() {
-  for (const q of S.players) if (q.alive && q.hp <= 0) kill(q);
+  for (const q of S.players) if (q.alive && q.hp <= 0) { kill(q); log(`👑 La reina de ${q.name} ha caído: queda fuera de la partida.`, q.id); }
   const a = alive();
-  if (a.length === 1 && S.winner == null) S.winner = a[0].id;
+  if (a.length === 1 && S.winner == null) { S.winner = a[0].id; log(`🏆 ${a[0].name} gana la partida.`, a[0].id); }
 }
 const canAttack = p => S.round >= CFG.rondaAtaque && !S.t.attacked && atkPow(p.atk) > 0 && rivalsOf(p).length > 0;
 
@@ -622,13 +720,14 @@ async function shieldCheck(p, q, waves) {
   if (q.bot) use = W > sh && W >= 3;
   else {
     use = await ask(`¡${esc(q.name)}, te van a atacar!`,
-      `<p><b>${esc(p.name)}</b> lanza ${waves.length > 1 ? `${waves.length} olas` : 'un ataque'} con poder total <b>${W}</b> contra tu escudo de <b>${sh}</b> (defensoras ${defPow(q.def)} + murallas ${q.walls}×${CFG.muralla}).</p>
+      `<p><b>${esc(p.name)}</b> lanza ${waves.length > 1 ? `${waves.length} olas` : 'un ataque'} con poder total <b>${W}</b> contra tu escudo de <b>${sh}</b> (${shieldTxt(q)}).</p>
       <div class="res">${luckCard('escudo', { cls: 'md' })}<div>¿Quieres usar <b>${LUCK.escudo.nombre}</b>? El ataque se detiene por completo y las atacantes de ${esc(p.name)} vuelven a su colmena sin hacer daño.</div></div>`,
       [{ label: 'Sí, usar el escudo', value: 1, cls: 'go' }, { label: 'No, que ataquen', value: 2 }], false) === 1;
   }
   if (!use) return false;
   q.powers.splice(q.powers.indexOf('escudo'), 1); S.luckDiscard.push('escudo');
   const msg = `${q.name} usa «${LUCK.escudo.nombre}»: el ataque de ${p.name} se detiene y sus atacantes vuelven a casa.`;
+  log(cap(msg.slice(q.name.length + 1)), q.id);
   render();
   if (!p.bot && q.bot) await ask('¡Ataque detenido!', `<div class="res">${luckCard('escudo', { cls: 'md' })}<div>${esc(msg)}</div></div>`, [{ label: 'Seguir', value: 1, cls: 'go' }], false);
   else toast(msg, 4000);
@@ -646,8 +745,11 @@ async function attackFlow(p, q, waves) {
     let idx;
     if (p.bot) { await sleep(watch ? 1300 : 0); idx = Math.floor(rnd() * 4); }
     else idx = await new Promise(res => { UI.attack.pick = res; });
-    const r = resolve(p, q, order[idx], W);
+    const r = resolve(p, q, order[idx], W, CFG.ataque[[0, 1, 2].find(l => waves[wi][l] > 0)]);
+    const bp = snap(p), bq = snap(q);
     const text = applyWave(p, q, waves[wi], r);
+    UI.attack.dp = diff(bp, snap(p)); UI.attack.dq = diff(bq, snap(q));
+    log(`Ataca a ${q.name}${waves.length > 1 ? ` (ola ${wi + 1} de ${waves.length})` : ''} con poder ${W} contra un escudo de ${UI.attack.shield} → ${TARGETS[order[idx]].n}. ${text}`, p.id);
     checkWin();
     Object.assign(UI.attack, { stage: 'reveal', chosen: idx, text, win: !r.lost && r.rest > 0 && !r.empty, killed: !q.alive });
     render();
@@ -663,6 +765,7 @@ function usePowerKey(p, key, a) {
   const i = p.powers.indexOf(key); if (i < 0) return '';
   p.powers.splice(i, 1); S.luckDiscard.push(key);
   const q = a.rival != null ? S.players[a.rival] : null;
+  const before = new Map(S.players.map(x => [x, snap(x)]));
   let msg = `${p.name} usa «${LUCK[key].nombre}»`;
   switch (key) {
     case 'mitad': p.half = true; break;
@@ -685,6 +788,12 @@ function usePowerKey(p, key, a) {
       msg += `: este turno coloca hasta ${n} hormigas`; break;
     }
   }
+  log(cap(msg.slice(p.name.length + 1)) + '.', p.id);
+  for (const h of S.players) {
+    if (h === p || h.bot) continue;
+    const d = diff(before.get(h), snap(h));
+    if (h === q || d.length) notify(h, { title: `${p.name} usó «${LUCK[key].nombre}» contra ti`, card: key, chips: d, text: msg + '.' });
+  }
   checkWin();
   return msg + '.';
 }
@@ -701,7 +810,7 @@ function ambushOptions(q) {
 
 /* ===================== Bots ===================== */
 function botValue(p, q, r) {
-  let v = (r.intact ? 0 : (r.surv - r.W) * 2) + r.steal * 1.5 - r.counter * 1.5 + defPow(r.defs) * 1.6 + r.walls * 7
+  let v = (r.intact ? -r.lowVal : r.surv - r.W) * 2 + r.steal * 1.5 - r.counter * 1.5 + pw(r.defs, r.line === 'def' ? CFG.defensa : CFG.defAtacante) * 1.6 + r.walls * 7
     + r.pathN * 3 + (r.pathN === 4 ? 6 : 0) + r.larvas * 4 + r.dmg * 6;
   if (r.dmg >= q.hp) v += 500;
   return v;
@@ -713,7 +822,8 @@ function botChoose(p) {
   }
   let best = null;
   for (const q of rivalsOf(p)) for (const [W, cards] of opts) {
-    const ev = sum(Object.keys(TARGETS).map(tk => botValue(p, q, resolve(p, q, tk, W)))) / 4 + rnd() * 0.01;
+    const lowVal = CFG.ataque[[0, 1, 2].find(l => cards[l] > 0)];
+    const ev = sum(Object.keys(TARGETS).map(tk => botValue(p, q, resolve(p, q, tk, W, lowVal)))) / 4 + rnd() * 0.01;
     if (ev > 1 && (!best || ev > best.ev)) best = { ev, q, cards };
   }
   return best;
@@ -756,11 +866,10 @@ async function botTurn() {
     const L = S.luckL.at(-1);
     const good = k => LUCK[k].tipo === 'poder' || ['migajas', 'banquete', 'dulce', 'calor'].includes(k);
     const q = strongest(p);
-    const res = chooseLuck(good(L) ? 'L' : 'R', q.id);
-    if (!q.bot) toast(LUCK[res.other].tipo === 'poder' ? `${p.name} te dio una carta de poder: «${LUCK[res.other].nombre}».` : `${p.name} te dio «${LUCK[res.other].nombre}».`);
-    render(); await sleep(pause);
+    chooseLuck(good(L) ? 'L' : 'R', q.id);
+    render(); await flushNews(); await sleep(pause);
   }
-  if (S.winner == null) { const ms = botPowers(p); if (ms.length && humans().length) { toast(ms.join(' '), 4000); await sleep(pause * 1.5); } render(); }
+  if (S.winner == null) { const ms = botPowers(p); if (ms.length && humans().length) { toast(ms.join(' '), 4000); render(); await flushNews(); await sleep(pause * 1.5); } render(); }
   if (S.winner == null) {
     takeLarva();
     const need = botNeed(p);
@@ -927,7 +1036,7 @@ const DESC = {
   O: 'Construye murallas: 3 obreras y 5 de comida por bloque; cada obrera extra (hasta 6) baja 1 el costo. La muralla protege toda la colonia y resiste 5.',
   A: 'Ataca colonias rivales; lo que sobra de la ola vuelve como atacantes normales. Si el rival no tiene defensoras ni murallas, vuelven intactas (salvo contra caminos).',
   D: 'Protege toda tu colonia: cada ola enemiga debe vencerla primero. Si la igualan o superan, muere.',
-  Q: 'Si pierde toda su vida, tu colonia queda fuera. Solo la protegen tus defensoras y murallas: lo que pase de ellas le quita vida.',
+  Q: 'Si pierde toda su vida, tu colonia queda fuera. La protegen tus defensoras (o tus atacantes si no tienes defensoras) y murallas. Cada corazón resiste 2 de poder.',
 };
 function sheetHTML(o) {
   return `<div class="sheet" style="--tc:${o.color}"><div class="hd"><small>${o.sub}</small>${o.name}</div>
@@ -969,12 +1078,13 @@ function render() {
   const p = cur(), v = viewer();
   const others = S.players.filter(x => x !== v);
   const pos = ['top', 'left', 'right'];
-  app.innerHTML = `<div class="wrap">
+  const oldList = app.querySelector('.logp .lst'), scroll = oldList ? oldList.scrollTop : 0;
+  app.innerHTML = `${UI.logOpen ? logHTML() : ''}<div class="wrap">
     <header class="top"><div class="logo">Colonia<small>LA GUERRA DE LAS REINAS</small></div>
       <span class="pill">Ronda ${S.round}</span>
       <span class="pill">Turno de <b style="color:${p.color}">${esc(p.name)}</b></span>
       ${S.round < CFG.rondaAtaque ? `<span class="pill hint">Ataques desde la ronda ${CFG.rondaAtaque}</span>` : ''}
-      <div class="sp"></div><button data-a="rules">Cómo se juega</button><button data-a="menu">Nueva partida</button></header>
+      <div class="sp"></div><button class="logbtn" data-a="log" title="Ver lo que ha pasado en la partida">📜 Bitácora<span class="n">${S.log.length}</span></button><button data-a="rules">Cómo se juega</button><button data-a="menu">Nueva partida</button></header>
     <div class="boardgame ${others.length === 1 ? 'two' : ''}">
       ${others.map((x, i) => terrHTML(x, pos[i])).join('')}
       <div class="center">${centerHTML()}</div>
@@ -982,7 +1092,19 @@ function render() {
     </div>
     <section class="bar">${barHTML(v)}</section>
   </div>`;
+  const list = app.querySelector('.logp .lst'); if (list && oldList) list.scrollTop = scroll;
   renderOverlay();
+}
+// Lo más reciente arriba, agrupado por ronda
+function logHTML() {
+  let html = '', round = null;
+  for (let i = S.log.length - 1; i >= 0; i--) {
+    const e = S.log[i], pl = S.players[e.pid];
+    if (e.r !== round) { round = e.r; html += `<div class="rd">Ronda ${round}</div>`; }
+    html += `<div class="ev"><span class="dot" style="background:${pl.color}"></span><div><b style="color:${pl.color}">${esc(pl.name)}</b> · ${esc(e.t)}</div></div>`;
+  }
+  return `<aside class="logp" aria-label="Bitácora"><header><h3>📜 Bitácora</h3><button class="sm" data-a="log">Cerrar ✕</button></header>
+    <div class="lst">${html || '<div class="none">Todavía no ha pasado nada.</div>'}</div></aside>`;
 }
 
 function terrHTML(p, pos) {
@@ -1004,7 +1126,7 @@ function terrHTML(p, pos) {
         <div class="walls" title="Murallas">${[0, 1, 2, 3].map(i => `<span class="brick ${i < p.walls ? '' : 'off'}"></span>`).join('')}</div>
         <div class="chips">${p.sequia ? `<span class="chip bad">Sequía ${p.sequia}</span>` : ''}${p.half ? '<span class="chip good">Compra a mitad</span>' : ''}${!me ? `<span class="chip">Mano ${p.hand.length}</span>` : ''}<span class="chip">Escudo ${shield(p)}</span></div></div></div>
     <div class="blk"><h4>Defensoras <span>${defPow(p.def)}</span></h4>${fan(p.def, 'D')}</div>
-    <div class="blk"><h4>Atacantes <span>${atkPow(p.atk)}</span></h4>${fan(p.atk, 'A')}</div>
+    <div class="blk"><h4>Atacantes <span>${atkPow(p.atk)}${!sum(p.def) && sum(p.atk) ? ` · defienden ${pw(p.atk, CFG.defAtacante)}` : ''}</span></h4>${fan(p.atk, 'A')}</div>
     <div class="blk"><h4>Obreras <span>${p.workers}</span></h4><div class="fan ${p.workers > 7 ? 'tight' : ''}">${obs || '<span class="empty">Ninguna</span>'}</div></div>
     <div class="blk"><h4>Incubadora <span>${p.inc.length}</span></h4><div class="fan">${inc || '<span class="empty">Vacía</span>'}</div></div>
     ${powers}
@@ -1070,7 +1192,7 @@ function attackHTML(p) {
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><b>Atacar a:</b>${rivalsOf(p).map(r => `<button class="sm ${r.id === A.rival ? 'go' : ''}" data-a="rival" data-id="${r.id}">${esc(r.name)} · ♥${r.hp}</button>`).join('')}
       ${splits.length ? `<b style="margin-left:10px">Olas:</b><button class="sm ${A.waves.length === 1 ? 'go' : ''}" data-a="split" data-n="1">Una</button>${splits.map(([k, n]) => `<button class="sm ${A.waves.length === n ? 'go' : ''}" data-a="split" data-n="${n}">${LUCK[k].nombre} (${n})</button>`).join('')}` : ''}</div>
     <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start"><div class="waves">${waves}</div>
-      <div class="defn">Escudo de ${esc(q.name)}: defensoras ${defPow(q.def)} + murallas ${q.walls}×${CFG.muralla} = <b>${shield(q)}</b><br>
+      <div class="defn">Escudo de ${esc(q.name)}: ${shieldTxt(q)} = <b>${shield(q)}</b><br>
       Detrás, 4 cartas boca abajo: reina (pierde lo que llegue) · incubadora (${q.inc.length} larvas = ${CFG.larvaPoder * q.inc.length}) · caminos (el más largo, ${Math.max(...q.paths)}) · almacén (${q.food} de comida)</div></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="sm" data-a="allin">Todas a la ola 1</button><button class="go" data-a="attack">¡Atacar!</button><button data-a="end">No atacar y terminar</button></div></div>`;
 }
@@ -1103,19 +1225,21 @@ const RULES = `<div class="rules">
 <li><b>Atacar (desde la ronda ${CFG.rondaAtaque}):</b> una ola por turno.</li></ol>
 <p><b>Vender:</b> desde la fase de larvas, toca una hormiga tuya y véndela por la mitad de lo que cuesta: normal ${CFG.venta[0]}, nivel 2 ${CFG.venta[1]}, súper ${CFG.venta[2]}.</p>
 <h3>Hormigas</h3><table><tr><th>Nivel</th><th>Receta</th><th>Ataque</th><th>Defensa</th></tr>
-<tr><td>Normal</td><td>Nace o se compra</td><td>1</td><td>1</td></tr><tr><td>Nivel 2</td><td>2 normales</td><td>3</td><td>3</td></tr>
-<tr><td>Súper</td><td>5 normales, o 2 de nivel 2 + 1 normal</td><td>8</td><td>8</td></tr></table>
+<tr><td>Normal</td><td>Nace o se compra</td><td>${CFG.ataque[0]}</td><td>${CFG.defensa[0]}</td></tr><tr><td>Nivel 2</td><td>2 normales</td><td>${CFG.ataque[1]}</td><td>${CFG.defensa[1]}</td></tr>
+<tr><td>Súper</td><td>5 normales, o 2 de nivel 2 + 1 normal</td><td>${CFG.ataque[2]}</td><td>${CFG.defensa[2]}</td></tr></table>
+<p>«Defensa» es lo que resiste una defensora. Si una colonia no tiene defensoras, sus atacantes salen a defenderla, pero resisten menos: ${CFG.defAtacante.join(' / ')} (normal / nivel 2 / súper).</p>
 <p>Toda fusión necesita una carta bajada de la mano en ese turno. Caminos: máximo 3, de 4 recolectoras. Murallas: máximo 4.</p>
 <h3>Combate</h3><ol>
 <li>Elige a quién atacas y con cuántas atacantes. Suma su poder. Si el rival guarda un «Escudo de hojas», se le avisa y puede usarlo para detener todo el ataque.</li>
-<li><b>Escudo:</b> la ola choca siempre primero con las defensoras (de la más débil a la más fuerte) y luego con las murallas (5 cada una). Cada una que igualas o superas muere y te cuesta su valor. Si una resiste, la ola muere ahí y el defensor te roba 1 de comida por cada punto que te faltó.</li>
+<li><b>Escudo:</b> la ola choca siempre primero con las defensoras (de la más débil a la más fuerte); si no hay defensoras, con las atacantes que se quedaron en casa; y luego con las murallas (5 cada una). Cada una que igualas o superas muere y te cuesta su valor. Si una resiste, la ola muere ahí y el defensor te roba 1 de comida por cada punto que te faltó.</li>
 <li>Con lo que queda, eliges una de 4 cartas boca abajo:<ul>
-<li><b>Reina:</b> pierde 1 de vida por cada punto que llega. Las atacantes del rival no la defienden.</li>
+<li><b>Reina:</b> cada corazón resiste ${CFG.corazon} de poder: pierde 1 de vida por cada ${CFG.corazon} puntos que llegan.</li>
 <li><b>Incubadora:</b> cada larva vale ${CFG.larvaPoder}. Si las igualas o superas, te las llevas todas; si no, tus atacantes mueren.</li>
 <li><b>Caminos:</b> atacas su camino más largo. Si lo igualas o superas, lo destruyes y robas 1 de comida por punto sobrante.</li>
 <li><b>Almacén:</b> robas 1 de comida por punto que llega.</li></ul></li>
 <li>Solo el saldo que pasa el escudo llega al objetivo. Lo que sobra vuelve como atacantes normales (en el almacén vuelve la mitad).</li>
-<li><b>Sin defensa:</b> si el rival no tiene defensoras ni murallas y la ola gana contra la reina, la incubadora o el almacén, tus atacantes no mueren: vuelven intactas a tu colmena.</li></ol>
+<li><b>Sin defensa:</b> si el rival no tiene a nadie que lo defienda ni murallas y la ola gana contra la reina, la incubadora o el almacén, tus atacantes vuelven intactas a tu colmena.</li>
+<li><b>Todo ataque cuesta:</b> siempre pierdes al menos tu atacante más débil de la ola, aunque no haya habido enfrentamiento.</li></ol>
 <p>La «Emboscada» también respeta a las defensoras: si el rival tiene defensoras normales, cae sobre una de ellas.</p>
 <h3>Cartas de poder</h3><ul>${Object.values(LUCK).filter(l => l.tipo === 'poder').map(l => `<li><b>${l.nombre} (${l.n}):</b> ${l.texto}.</li>`).join('')}</ul>
 <h3>Cartas de cosecha</h3><ul>${Object.values(LUCK).filter(l => l.tipo === 'cosecha').map(l => `<li><b>${l.nombre} (${l.n}):</b> ${l.texto}.</li>`).join('')}</ul></div>`;
@@ -1137,7 +1261,8 @@ function renderOverlay() {
       <h2>${esc(A.p.name)} ataca a ${esc(A.q.name)}</h2>
       <p>${A.n > 1 ? `Ola ${A.wi + 1} de ${A.n} · ` : ''}poder <b>${A.W}</b> contra un escudo de <b>${A.shield}</b>${reveal ? '' : (A.auto ? ' · eligiendo carta…' : ' · elige una carta')}</p>
       <div class="tpick">${cards}</div>
-      ${reveal ? `<div class="res ${A.win ? 'win' : 'lose'}"><div><b>${TARGETS[A.order[A.chosen]].n}.</b> ${esc(A.text)}${A.killed ? `<br><b>👑 ¡La reina de ${esc(A.q.name)} ha caído!</b>` : ''}</div></div>
+      ${reveal ? `<div class="res ${A.win ? 'win' : 'lose'}"><div><b>${TARGETS[A.order[A.chosen]].n}.</b> ${esc(A.text)}${A.killed ? `<br><b>👑 ¡La reina de ${esc(A.q.name)} ha caído!</b>` : ''}
+        ${chipsHTML(A.dq || [], `${esc(A.q.name)}${A.q.bot ? '' : ' (tú)'}:`)}${chipsHTML(A.dp || [], `${esc(A.p.name)}${A.p.bot ? '' : ' (tú)'}:`)}</div></div>
         <div style="margin-top:12px"><button class="go" data-a="tnext">${A.wi + 1 < A.n && !A.killed ? 'Siguiente ola' : 'Continuar'}</button></div>` : ''}
     </div></div>`;
     if (reveal) requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -1193,10 +1318,10 @@ async function humanLuck(side) {
   const p = cur();
   const rival = await chooseRival(p, 'Elige a quién le das la otra carta');
   if (rival == null) return;
-  const { mine, other } = chooseLuck(side, rival);
+  const { mine, other, dp } = chooseLuck(side, rival);
   render();
   const hidden = side === 'L' && LUCK[other].tipo === 'poder';
-  await ask('Cartas de suerte', `<div class="res">${luckCard(mine, { cls: 'md' })}<div>Te quedas con <b>${LUCK[mine].nombre}</b>.<br>${LUCK[mine].tipo === 'poder' ? 'Se guarda en tus poderes.' : 'Se aplica ahora.'}</div></div>
+  await ask('Cartas de suerte', `<div class="res news">${luckCard(mine, { cls: 'md' })}<div>Te quedas con <b>${LUCK[mine].nombre}</b>.<br>${LUCK[mine].tipo === 'poder' ? 'Se guarda en tus poderes.' : `${LUCK[mine].texto}.`}${chipsHTML(dp, 'En tu colmena:')}</div></div>
     <div class="res">${hidden ? luckBack('poder', { cls: 'md' }) : luckCard(other, { cls: 'md' })}<div>${esc(S.players[rival].name)} recibe ${hidden ? 'una <b>carta de poder</b> secreta.' : `<b>${LUCK[other].nombre}</b>.`}</div></div>`, [{ label: 'Seguir', value: 1, cls: 'go' }], false);
   render();
 }
@@ -1287,12 +1412,13 @@ async function act(a, d) {
     return render();
   }
   if (a === 'start') { UI.winSeen = false; newGame(); return; }
-  if (a === 'curtain') { S.curtain = false; render(); startToast(cur()); return; }
+  if (a === 'curtain') { S.curtain = false; render(); startToast(cur()); flushNews(); return; }
   if (a === 'winok') { UI.winSeen = true; return renderOverlay(); }
   if (a === 'tpick') { if (UI.attack && UI.attack.pick) { const f = UI.attack.pick; UI.attack.pick = null; f(+d.i); } return; }
   if (a === 'tnext') { if (UI.attack && UI.attack.next) { const f = UI.attack.next; UI.attack.next = null; f(); } return; }
   if (a === 'info') { if (S && !S.curtain && !UI.attack) openInfo(d.src); return; }
   if (a === 'closeInfo') { UI.info = null; return renderOverlay(); }
+  if (a === 'log') { if (S) { UI.logOpen = !UI.logOpen; render(); } return; }
   if (!myTurn()) return;
   const p = cur();
   switch (a) {
