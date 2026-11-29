@@ -23,8 +23,8 @@
   --display:"Fredoka","Trebuchet MS",sans-serif;--body:"Nunito",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0}
-body{min-height:100vh;color:var(--ink);font:700 14px/1.35 var(--body);
+html,body{margin:0;height:100%;overflow:hidden}
+body{color:var(--ink);font:700 14px/1.35 var(--body);
   background:repeating-linear-gradient(91deg,#0000 0 21px,#00000012 21px 22px,#0000 22px 53px,#ffffff0c 53px 55px,#0000 55px 97px),linear-gradient(180deg,#a8693b,#7d4a26);background-attachment:fixed}
 button{font:700 14px var(--body);color:var(--ink);background:var(--paper);border:2.5px solid var(--ink);border-radius:12px;padding:7px 13px;cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:transform .08s}
 button:hover:not(:disabled){transform:translateY(-1px)}
@@ -35,30 +35,32 @@ button.red{background:#ef7a64}
 button.sm{padding:4px 9px;font-size:12px;border-radius:9px}
 h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
 .wrap{max-width:1360px;margin:0 auto;padding:10px 12px 0;display:flex;flex-direction:column;gap:10px}
-.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--cream);border:3px solid var(--ink);border-radius:16px;padding:6px 12px;box-shadow:0 4px 0 #0005}
-.logo{font:700 28px/1 var(--display);color:var(--A);text-shadow:2px 2px 0 var(--gold),3px 3px 0 var(--ink)}
-.logo small{display:block;font-size:11px;color:var(--ink);text-shadow:none;letter-spacing:1px;margin-top:2px}
-.pill{background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:3px 11px;font-family:var(--display);font-size:14px;white-space:nowrap}
+/* Escenario fijo de 1440×810 que se escala para caber siempre en la pantalla (y se acuesta si el teléfono está vertical) */
+#root{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden}
+#scaler{position:absolute;left:0;top:0;width:1440px;height:810px;transform-origin:0 0}
+#app{width:100%;height:100%;position:relative}
+.game{height:100%;display:flex;flex-direction:column;gap:6px;padding:6px 10px 8px}
+.top{height:34px;flex:none;display:flex;align-items:center;gap:8px;background:var(--cream);border:3px solid var(--ink);border-radius:14px;padding:3px 10px;box-shadow:0 3px 0 #0005}
+.top button{padding:3px 10px;font-size:13px}
+.logo{font:700 22px/1 var(--display);color:var(--A);text-shadow:2px 2px 0 var(--gold),3px 3px 0 var(--ink)}
+.logo small{font-size:10px;color:var(--ink);text-shadow:none;letter-spacing:1px;margin-left:6px}
+.pill{background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-family:var(--display);font-size:13px;white-space:nowrap}
 .sp{flex:1}
 
-/* ===== Tablero ===== */
-.boardgame{--sw:232px;--bw:clamp(340px,calc(100vw - 2*var(--sw) - 230px),600px);
-  position:relative;border-radius:34px;padding:24px 16px;border:6px solid var(--ink);
+/* ===== Mesa: tablero cuadrado al centro, colmenas en los bordes, incubadoras en las esquinas ===== */
+.table{flex:1;min-height:0;display:grid;gap:8px;padding:8px;border:4px solid var(--ink);border-radius:24px;
   background:radial-gradient(circle at 30% 40%,#ffffff1a 0 2px,#0000 3px) 0 0/27px 27px,linear-gradient(160deg,#8cc152,#5f9a32);
-  box-shadow:inset 0 0 0 6px #ffffff33,0 10px 0 #0006;display:flex;gap:16px;align-items:center;justify-content:center}
-.piles{display:flex;flex-direction:column;gap:16px;align-items:center;padding:12px 10px;background:#2b160c33;border:2.5px dashed #2b160c66;border-radius:20px}
-/* Mesa: tablero cuadrado al centro, colmenas en los bordes, incubadoras en las esquinas */
-.table{display:grid;gap:12px;grid-template-columns:var(--sw) var(--bw) var(--sw);grid-template-rows:auto minmax(var(--bw),auto) auto;
+  box-shadow:inset 0 0 0 4px #ffffff33,0 6px 0 #0006;
+  grid-template-columns:124px minmax(0,1fr) 124px;grid-template-rows:104px minmax(0,1fr) 104px;
   grid-template-areas:"c4 top c1" "left board right" "c3 bottom c2"}
-.table.two{grid-template-columns:150px var(--bw) 150px}
 .pos-top{grid-area:top}.pos-bottom{grid-area:bottom}.pos-left{grid-area:left}.pos-right{grid-area:right}
 .c1{grid-area:c1}.c2{grid-area:c2}.c3{grid-area:c3}.c4{grid-area:c4}
-.tablero{grid-area:board;align-self:center;position:relative;width:var(--bw);aspect-ratio:1;border:5px solid var(--ink);border-radius:28px;overflow:hidden;
+.tablero{grid-area:board;position:relative;width:100%;height:100%;min-height:0;border:4px solid var(--ink);border-radius:24px;overflow:hidden;
   background:
     radial-gradient(circle at 30% 40%,#ffffff14 0 2px,#0000 3px) 0 0/31px 31px,
     radial-gradient(circle at 70% 70%,#00000020 0 2.5px,#0000 3.5px) 0 0/23px 23px,
     radial-gradient(circle at 50% 50%,#a8764a,#6e4426 75%);
-  box-shadow:inset 0 0 0 6px #ffffff22,0 6px 0 #0005}
+  box-shadow:inset 0 0 0 5px #ffffff22,0 5px 0 #0005}
 .roads{position:absolute;inset:0;width:100%;height:100%}
 .rd-edge{fill:none;stroke:var(--ink);stroke-width:62;stroke-linecap:round}
 .rd{fill:none;stroke:#e2b77c;stroke-width:52;stroke-linecap:round}
@@ -66,63 +68,136 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
 .rd-dash{fill:none;stroke:#8a5a35;stroke-width:3;stroke-dasharray:2 14;stroke-linecap:round;opacity:.6}
 .spot circle{fill:#fff3;stroke:#2b160c99;stroke-width:3;stroke-dasharray:7 6}
 .spot.on circle{fill:#fffaf0;stroke:var(--pc);stroke-width:6;stroke-dasharray:none}
-.spot.on{cursor:pointer}
-.spot.on:hover circle{stroke:var(--gold)}
+.spot.on,.dspot.on{cursor:pointer}
+.spot.on:hover circle,.dspot.on:hover>circle{stroke:var(--gold)}
+.dspot>circle{fill:#2f7fd022;stroke:#bfe0ff99;stroke-width:4;stroke-dasharray:9 7}
+.dspot .shd{fill:none;stroke:#bfe0ff88;stroke-width:4}
+.dspot.on>circle{fill:#eaf5ff;stroke:var(--pc);stroke-width:7;stroke-dasharray:none}
+.dspot .dv circle{fill:#fff;stroke:var(--ink);stroke-width:3}
+.dspot .dv text{font:700 20px var(--display);text-anchor:middle;fill:var(--D)}
 .gain circle{fill:var(--gold);stroke:var(--ink);stroke-width:3}
 .gain text,.lno text{font:700 22px var(--display);text-anchor:middle;fill:var(--ink)}
 .lno circle{fill:var(--pc);stroke:var(--ink);stroke-width:3}
 .lno text{fill:#fff;font-size:20px}
 .seatlanes.dead{filter:grayscale(1);opacity:.5}
-.plaza{position:absolute;left:50%;top:50%;width:32%;aspect-ratio:1;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border-radius:50%;
-  background:radial-gradient(circle,#f3d29c,#d9a86a 70%);border:4px solid var(--ink);box-shadow:0 0 0 8px #c4945a88,0 0 0 16px #c4945a44}
+.plaza{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border-radius:50%;
+  background:radial-gradient(circle,#f3d29c,#d9a86a 70%);border:4px solid var(--ink);box-shadow:0 0 0 7px #c4945a88,0 0 0 14px #c4945a44}
 .plaza svg{width:82%}
-.plaza h3{position:absolute;bottom:-12px;background:var(--gold);border:2.5px solid var(--ink);border-radius:999px;padding:1px 10px;font-size:13px;white-space:nowrap}
-.depo{position:relative;border:4px solid var(--ink);border-radius:20px;padding:8px;background:#f1d7a6;box-shadow:0 5px 0 #0005,inset 0 0 0 4px var(--pc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:120px}
-.depo h4{font-size:12.5px;display:flex;gap:5px;align-items:center;white-space:nowrap}
-.depo h4 .dot{width:12px;height:12px;border-radius:50%;background:var(--pc);border:2px solid var(--ink)}
-.depo h4 .n{font:700 11px var(--body);opacity:.7}
-.depo .fan{justify-content:center}
+.plaza h3{position:absolute;bottom:-11px;background:var(--gold);border:2.5px solid var(--ink);border-radius:999px;padding:0 8px;font-size:11px;white-space:nowrap}
+/* Mazos en las esquinas del tablero */
+.cpiles{position:absolute;display:flex;justify-content:space-between;align-items:center;padding:0 14px;pointer-events:none}
+.cgrp{display:flex;gap:10px;pointer-events:auto}
+.cp{display:flex;flex-direction:column;align-items:center;gap:3px;font:800 9.5px/1.1 var(--body);color:var(--ink);text-align:center;width:58px}
+
+.cp .card{--cw:46px}
+.cp .card .ttl{display:none}
+.cp .card .txt,.cp .card .kind{display:none}
+.depo{position:relative;border:3px solid var(--ink);border-radius:16px;padding:6px;background:#f1d7a6;box-shadow:0 4px 0 #0005,inset 0 0 0 3px var(--pc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:0;overflow:hidden}
+.depo h4{font-size:11px;display:flex;gap:4px;align-items:center;white-space:nowrap}
+.depo h4 .dot{width:10px;height:10px;border-radius:50%;background:var(--pc);border:2px solid var(--ink)}
+.depo h4 .n{font:700 10px var(--body);opacity:.7}
+.depo .fan{justify-content:center;min-height:0;padding-top:2px}
+.depo .card.sm{--cw:42px}
+.depo .card.sm .ttl{display:none}
 .depo.dead{filter:grayscale(.85) brightness(.8)}
-.side-stack{display:flex;flex-direction:column;gap:16px;align-items:center}
-.pile{display:flex;flex-direction:column;align-items:center;gap:5px;font:700 11.5px var(--body);color:#fff;text-shadow:1px 1px 0 #0008;text-align:center}
-.pile .stack{position:relative}
-.pile .stack::before,.pile .stack::after{content:"";position:absolute;inset:0;border:2.5px solid var(--ink);border-radius:12px;background:var(--cream2);z-index:-1}
-.pile .stack::before{transform:translate(3px,3px)}
-.pile .stack::after{transform:translate(6px,6px);z-index:-2}
 
 /* Colmenas */
-.terr{position:relative;border:4px solid var(--ink);border-radius:24px;padding:26px 12px 10px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;align-content:flex-start;
+.terr{position:relative;border:3px solid var(--ink);border-radius:18px;padding:6px 8px;display:flex;gap:7px;align-items:stretch;min-width:0;min-height:0;overflow:hidden;
   background-color:#f1d7a6;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='48' viewBox='0 0 42 48'%3E%3Cpath d='M21 1 L41 12.5 V35.5 L21 47 L1 35.5 V12.5Z' fill='none' stroke='%23c99a55' stroke-width='2'/%3E%3C/svg%3E");
-  box-shadow:0 6px 0 #0005,inset 0 0 0 4px var(--pc)}
+  box-shadow:0 4px 0 #0005,inset 0 0 0 3px var(--pc)}
 .terr.me{background-color:#f6e1b6}
-.terr.active{box-shadow:0 6px 0 #0005,inset 0 0 0 4px var(--pc),0 0 0 5px var(--gold),0 0 26px #f2b81f}
+.terr.active{box-shadow:0 4px 0 #0005,inset 0 0 0 3px var(--pc),0 0 0 4px var(--gold),0 0 18px #f2b81f}
 .terr.dead{filter:grayscale(.85) brightness(.8)}
-.terr .flag{position:absolute;top:-17px;left:18px;background:var(--pc);color:#fff;border:3px solid var(--ink);border-radius:12px;padding:3px 14px;font:700 17px var(--display);text-shadow:1px 1px 0 #0007;display:flex;gap:8px;align-items:center}
-.terr .flag small{font:700 11px var(--body);background:#0003;border-radius:999px;padding:1px 8px}
-.blk{background:#fffaf0d9;border:2.5px solid #2b160c66;border-radius:14px;padding:5px 8px 7px;min-width:60px}
-.blk h4{font-size:12.5px;margin-bottom:4px;display:flex;gap:6px;align-items:baseline;white-space:nowrap}
-.blk h4 span{font:700 11px var(--body);opacity:.7}
-.queenblk{display:flex;gap:10px;align-items:center;background:#fff8e8;border-color:var(--ink)}
-.stats{display:flex;flex-direction:column;gap:5px}
-.hearts{display:flex;gap:1px;flex-wrap:wrap;max-width:150px}
-.hearts svg{width:14px;height:14px}
-.foodc{display:flex;align-items:center;gap:5px;font:700 20px var(--display)}
-.foodc svg{width:26px;height:26px}
-.walls{display:flex;gap:3px}
-.brick{width:24px;height:16px;border:2px solid var(--ink);border-radius:4px;background:repeating-linear-gradient(0deg,#0000 0 6px,#2b160c66 6px 7.5px),#d4643f}
+.terr.pos-left,.terr.pos-right{flex-direction:column;flex-wrap:nowrap;align-items:stretch;padding:5px;gap:5px}
+.terr .card.sm{--cw:44px}
+.terr .card.sm .ttl{display:none}
+.terr.pos-left .card.sm,.terr.pos-right .card.sm{--cw:34px}
+.terr.pos-left .qname,.terr.pos-right .qname{flex-wrap:wrap;font-size:12.5px}
+.terr.pos-left .qrow,.terr.pos-right .qrow{gap:4px}
+.terr.pos-left .hearts,.terr.pos-right .hearts{max-width:52px}.terr.pos-left .hearts svg,.terr.pos-right .hearts svg{width:10px;height:10px}
+.terr.pos-left .foodc,.terr.pos-right .foodc{font-size:14px}.terr.pos-left .foodc svg,.terr.pos-right .foodc svg{width:16px;height:16px}
+.terr.pos-left .brick,.terr.pos-right .brick{width:11px;height:8px}
+.terr.pos-left .chip,.terr.pos-right .chip{font-size:8.5px;padding:0 4px}
+.terr.pos-left .queenblk,.terr.pos-right .queenblk{padding:3px 4px;overflow:hidden}
+.terr.pos-left .chips,.terr.pos-right .chips{max-width:none}
+.terr.pos-left .phv,.terr.pos-right .phv{gap:2px}
+.terr.pos-left .phv .ph,.terr.pos-right .phv .ph{font-size:10.5px;padding:0 7px}
+.terr.pos-left .fan,.terr.pos-right .fan{min-height:36px}
+.terr.pos-left .fan>.card+.card,.terr.pos-right .fan>.card+.card{margin-left:-24px}
+.terr.pos-left .fan.tight>.card+.card,.terr.pos-right .fan.tight>.card+.card{margin-left:-31px}
+.terr.pos-left .blk,.terr.pos-right .blk{min-width:0;padding:2px 5px 3px}
+.depo .fan>.card+.card{margin-left:-12px}
+.depo .fan.tight>.card+.card{margin-left:-28px}
+.blk{background:#fffaf0d9;border:2px solid #2b160c66;border-radius:12px;padding:3px 6px 5px;min-width:56px}
+.blk h4{font-size:11.5px;margin-bottom:1px;display:flex;gap:5px;align-items:baseline;white-space:nowrap}
+.blk h4 span{font:700 10px var(--body);opacity:.7}
+.queenblk{display:flex;flex-direction:column;gap:3px;background:#fff8e8;border-color:var(--ink);padding:3px 6px 4px}
+.qname{display:flex;gap:5px;align-items:center;font:700 14px/1.1 var(--display);color:var(--pc);white-space:nowrap}
+.qname small{font:800 9.5px var(--body);background:var(--pc);color:#fff;border-radius:999px;padding:1px 6px}
+.qrow{display:flex;gap:6px;align-items:center}
+.stats{display:flex;flex-direction:column;gap:2px}
+.hearts{display:flex;gap:1px;flex-wrap:wrap;max-width:68px}
+.hearts svg{width:12px;height:12px}
+.foodc{display:flex;align-items:center;gap:4px;font:700 16px/1 var(--display)}
+.foodc svg{width:20px;height:20px}
+.walls{display:flex;gap:2px}
+.brick{width:15px;height:10px;border:1.5px solid var(--ink);border-radius:3px;background:repeating-linear-gradient(0deg,#0000 0 4px,#2b160c66 4px 5px),#d4643f}
 .brick.off{background:#0000;border-style:dashed;opacity:.3}
-.chips{display:flex;gap:4px;flex-wrap:wrap}
-.chip{font:700 11px var(--body);border:1.5px solid var(--ink);border-radius:999px;padding:1px 7px;background:#fff}
+.chips{display:flex;gap:3px;flex-wrap:wrap;max-width:150px}
+.chip{font:700 9.5px var(--body);border:1.5px solid var(--ink);border-radius:999px;padding:0 5px;background:#fff}
 .chip.bad{background:#ffd2c8}.chip.good{background:#fff0a8}
-.fan{display:flex;align-items:flex-end;min-height:50px;padding-top:6px}
-.fan>.card+.card{margin-left:-20px}
-.fan.tight>.card+.card{margin-left:-36px}
-.fan .empty{font-size:11px;opacity:.6;padding:16px 4px}
-/* Colmenas de los lados: en columna */
-.terr.pos-left,.terr.pos-right{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
-.terr.pos-left .blk,.terr.pos-right .blk{min-width:0}
-.terr.pos-left .hearts,.terr.pos-right .hearts{max-width:118px}
+.fan{display:flex;align-items:flex-end;min-height:44px;padding-top:4px}
+.fan>.card+.card{margin-left:-22px}
+.fan.tight>.card+.card{margin-left:-34px}
+.fan .empty{font-size:10.5px;opacity:.6;padding:12px 2px}
+/* Pasos del turno, uno debajo del otro */
+.phv{display:flex;flex-direction:column;gap:3px;justify-content:center}
+.phv .ph{font:600 11.5px/1.2 var(--display);border:2px solid #2b160c44;border-radius:999px;padding:1px 9px;background:#fff9;white-space:nowrap}
+.phv .ph.on{background:var(--gold);border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.phv .ph.done{opacity:.45}
+/* Tu panel: acciones y cartas */
+/* Fusionar arrastrando una hormiga sobre otra */
+[data-fz],[data-hand]{touch-action:none;cursor:grab}
+.card.fz-over{box-shadow:0 0 0 4px var(--gold),0 0 18px var(--gold)!important;transform:translateY(-4px)}
+.dspot.fz-over>circle{stroke:var(--gold)!important;stroke-width:12!important}
+.ghost{position:fixed;left:0;top:0;pointer-events:none;z-index:100;opacity:.9;transform-origin:0 0}
+.ghost .card{box-shadow:0 10px 22px #0008}
+.atkdlg{max-width:min(760px,96%)}.atkq{font-size:22px;text-align:center;margin:2px 0 6px}
+.rivals{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.rival{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;background:#fffaf0;border:3px solid var(--ink);border-radius:16px;padding:8px 14px;box-shadow:0 4px 0 #0004,inset 0 0 0 3px var(--pc);transition:transform .1s;font-size:12px}
+.rival b{font:700 17px var(--display);color:var(--pc)}
+.rival:hover{transform:translateY(-3px)}
+.rival.on{background:#ffe9a8;box-shadow:0 0 0 5px var(--gold),0 0 24px var(--gold),inset 0 0 0 3px var(--pc);transform:scale(1.06)}
+.rival em{position:absolute;top:-12px;background:#e53935;color:#fff;font:700 12px var(--display);font-style:normal;border:2px solid var(--ink);border-radius:999px;padding:1px 9px}.atkdlg .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:5px 0}
+.aspot>circle{fill:#d84a3522;stroke:#ffb3a3aa;stroke-width:3;stroke-dasharray:5 5}
+.aspot.on>circle{fill:#fff1ec;stroke:var(--pc);stroke-width:5;stroke-dasharray:none}
+.aspot.on{cursor:pointer}.aspot.on:hover>circle{stroke:var(--gold)}
+.aspot .dv circle{fill:#fff;stroke:var(--ink);stroke-width:2.5}.aspot .dv text{font:700 16px var(--display);text-anchor:middle;fill:var(--A)}
+.aspot.fz-over>circle{stroke:var(--gold)!important;stroke-width:10!important}
+.wall rect{fill:#ffffff10;stroke:#ffffff55;stroke-width:3;stroke-dasharray:8 6}
+.wall.on rect{fill:#d4643f;stroke:var(--ink);stroke-width:4;stroke-dasharray:none}
+.wall path{stroke:#2b160c99;stroke-width:3;fill:none}
+.dragR [data-drop^="R"]>circle,.dragD [data-drop="D"]>circle,.dragA [data-drop="A"]>circle{stroke:var(--gold)!important;stroke-width:7!important;stroke-dasharray:none!important;fill:#f2b81f44!important}
+.drop-over>circle{fill:#f2b81fcc!important}
+.wallbtn{padding:2px 7px!important;font-size:11px!important;border-radius:8px!important;box-shadow:0 2px 0 var(--ink)!important;align-self:center}
+.acts{display:flex;flex-direction:column;gap:5px;justify-content:center;align-items:stretch;min-width:110px}
+.acts .msg{font-size:11px;opacity:.75;max-width:130px}
+.acts button{padding:4px 10px;font-size:12.5px;border-radius:9px;box-shadow:0 2px 0 var(--ink)}
+.ctl{flex:1 1 280px;min-width:250px;display:flex;flex-direction:column;gap:5px;background:var(--cream);border:2.5px solid var(--ink);border-radius:12px;padding:5px 8px;overflow:auto}
+.ctl .msg{font-size:12px;line-height:1.3}
+.ctl .row{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.ctl button{padding:3px 9px;font-size:12px;border-radius:9px;box-shadow:0 2px 0 var(--ink)}
+.tray{display:flex;flex-direction:column;min-width:0;flex:0 1 auto}
+.tray h4{font-size:11.5px;margin-bottom:1px;white-space:nowrap}
+.tray .cards{display:flex;flex-wrap:nowrap;align-items:flex-end;padding-top:4px;min-height:0}
+.tray .card{--cw:46px}
+.tray .card .ttl{font-size:7px}
+.tray .card .kind{display:none}
+.tray .cards>.card+.card{margin-left:-14px}
+.tray .cards.tight>.card+.card{margin-left:-30px}
+.tray .empty{font-size:10.5px;opacity:.65;max-width:110px;padding-top:8px}
+.card .nuevo{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);background:#6f4bc4;color:#fff;border:1.5px solid var(--ink);border-radius:999px;font:800 8.5px/1.3 var(--body);padding:0 5px;white-space:nowrap;z-index:2}
 
 /* Cartas */
 .card{--cw:96px;color:var(--ink);position:relative;width:var(--cw);aspect-ratio:5/7;flex:none;background:var(--paper);border:2.5px solid var(--ink);border-radius:calc(var(--cw)*.12);padding:calc(var(--cw)*.05);display:flex;flex-direction:column;box-shadow:0 2px 0 #0003,0 5px 10px #2b160c33;transition:transform .15s,box-shadow .15s}
@@ -137,6 +212,7 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
 .card.cosecha{background:linear-gradient(180deg,var(--paper) 70%,#ffe8a8)}
 .card.poder{background:linear-gradient(180deg,var(--paper) 70%,#e3d8ff)}
 .card.cosecha .ttl{color:#a86a05}.card.poder .ttl{color:#5534a6}
+.card.mala{background:linear-gradient(180deg,var(--paper) 70%,#ffc9bd)}.card.mala .ttl{color:#b33320}
 .card .kind{position:absolute;top:calc(var(--cw)*.07);right:calc(var(--cw)*.07);font:700 calc(var(--cw)*.075)/1 var(--body);background:#fffd;border:1.5px solid var(--ink);border-radius:999px;padding:2px 5px;z-index:2}
 .card.click{cursor:pointer}
 .card.click:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 2px 0 #0003,0 12px 16px #2b160c55;z-index:3}
@@ -164,19 +240,7 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
 .sheet p{margin:0;font-size:13.5px;line-height:1.35;flex:1}
 .info-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 
-/* Barra de juego */
-.bar{position:sticky;bottom:0;z-index:20;background:#2b160cf2;border:3px solid var(--ink);border-bottom:0;border-radius:20px 20px 0 0;padding:8px 14px 12px;color:#fff;box-shadow:0 -6px 18px #0006}
-.phases{display:flex;gap:5px;flex-wrap:wrap}
-.ph{font:600 12.5px var(--display);border:2px solid #fff6;border-radius:999px;padding:2px 10px;color:#fffc}
-.ph.on{background:var(--gold);color:var(--ink);border-color:var(--ink)}
-.ph.done{opacity:.45}
-.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--cream);color:var(--ink);border:2.5px solid var(--ink);border-radius:14px;padding:7px 10px;margin-top:6px}
-.actions .msg{flex:1 1 260px;font-size:13.5px}
-.grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-left:2px dashed #2b160c44;padding-left:8px}
-.trays{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;margin-top:8px}
-.trays h4{font-size:13px;color:var(--gold);margin-bottom:4px}
-.cards{display:flex;gap:7px;flex-wrap:wrap;min-height:40px;align-items:flex-end;padding-top:5px}
-.cards .empty{font-size:12px;opacity:.7;padding:6px 0}
+.grp{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
 .waves{display:flex;gap:8px;flex-wrap:wrap}
 .wave{background:#fffaf0;border:2px solid var(--ink);border-radius:12px;padding:5px 8px}
 .wave b{font-family:var(--display)}
@@ -188,7 +252,7 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
 /* Ventanas */
 .ov{position:fixed;inset:0;background:#1a0c05c2;display:grid;place-items:center;z-index:50;padding:16px;animation:fade .2s}
 @keyframes fade{from{opacity:0}}
-.dlg{background:var(--cream);border:3px solid var(--ink);border-radius:22px;box-shadow:0 8px 0 #0006;max-width:min(780px,96vw);max-height:92vh;overflow:auto;padding:16px 18px}
+.dlg{background:var(--cream);border:3px solid var(--ink);border-radius:22px;box-shadow:0 8px 0 #0006;max-width:min(780px,96%);max-height:100%;overflow:auto;padding:16px 18px}
 .dlg h2{font-size:24px;margin-bottom:6px}
 .dlg .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .dlg .opts button{display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -214,7 +278,7 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
 .rules ul,.rules ol{margin:4px 0;padding-left:20px}
 .rules table{border-collapse:collapse;margin:6px 0;font-size:13px}
 .rules td,.rules th{border:1.5px solid #2b160c55;padding:3px 7px;text-align:left}
-.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border:2.5px solid var(--gold);border-radius:14px;padding:9px 16px;z-index:60;max-width:90vw;font-size:14px;animation:fade .2s;box-shadow:0 6px 14px #0006}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border:2.5px solid var(--gold);border-radius:14px;padding:9px 16px;z-index:60;max-width:90%;font-size:14px;animation:fade .2s;box-shadow:0 6px 14px #0006}
 
 /* Avisos: la carta entra girando y los cambios aparecen uno a uno */
 .news{display:flex;gap:14px;align-items:center;text-align:left}
@@ -226,10 +290,10 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
 .dchip{font:800 13px var(--body);border:2px solid var(--ink);border-radius:999px;padding:2px 9px;animation:pop .45s cubic-bezier(.3,1.6,.5,1) backwards}
 .dchip.bad{background:#ffb3a3}.dchip.good{background:#c8f0a0}
 @keyframes pop{from{transform:scale(0);opacity:0}}
-@media (max-width:700px){.news{flex-direction:column;text-align:center}.news .dchips{justify-content:center}}
+
 
 /* Bitácora plegable: siempre cerrada hasta que la abres */
-.logp{position:fixed;top:0;right:0;bottom:0;width:min(360px,92vw);z-index:40;background:var(--cream);border-left:3px solid var(--ink);box-shadow:-8px 0 20px #0006;display:flex;flex-direction:column;animation:slidein .2s ease-out}
+.logp{position:absolute;top:0;right:0;bottom:0;width:380px;z-index:40;background:var(--cream);border-left:3px solid var(--ink);box-shadow:-8px 0 20px #0006;display:flex;flex-direction:column;animation:slidein .2s ease-out}
 @keyframes slidein{from{transform:translateX(100%)}}
 .logp header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:2.5px solid var(--ink);background:var(--gold)}
 .logp header h3{flex:1;font-size:20px}
@@ -242,7 +306,7 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
 .logbtn .n{display:inline-block;min-width:18px;margin-left:4px;font-size:11px;background:var(--ink);color:#fff;border-radius:999px;padding:0 5px}
 
 /* Inicio */
-.setup{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;max-width:1050px;margin:5vh auto}
+.setup{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;max-width:1050px;margin:60px auto}
 .hero{display:flex;justify-content:center;align-items:flex-end}
 .hero .card{margin:0 -14px}
 .hero .card:nth-child(1){transform:rotate(-10deg) translateY(10px)}
@@ -256,63 +320,15 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
 .seg button.on{background:var(--gold)}
 .big-logo{font:700 64px/0.95 var(--display);color:var(--A);text-shadow:3px 3px 0 var(--gold),6px 6px 0 var(--ink);transform:rotate(-2deg)}
 .big-logo small{display:block;font-size:20px;color:#fff;text-shadow:2px 2px 0 var(--ink);margin-top:8px;letter-spacing:1px}
-@media (max-width:1180px){
-  .boardgame{flex-direction:column;--bw:clamp(300px,calc(100vw - 2*var(--sw) - 90px),600px)}
-  .piles{flex-direction:row;padding:8px 14px}.side-stack{flex-direction:row}
-}
-/* Pantallas angostas: todo en una columna, el tablero cuadrado a lo ancho */
-@media (max-width:820px){
-  .table,.table.two{display:flex;flex-direction:column;gap:10px;width:100%}
-  .tablero{width:100%;max-width:560px;align-self:center}
-  .pos-left{order:1}.c4{order:2}.pos-top{order:3}.c1{order:4}.pos-right{order:5}.c2{order:6}.tablero{order:7}.pos-bottom{order:8}.c3{order:9}
-  .terr.pos-left,.terr.pos-right{flex-direction:row;flex-wrap:wrap;align-items:flex-start}
-  .depo{flex-direction:row;min-height:0;justify-content:flex-start;gap:10px}
-  .setup{grid-template-columns:1fr}
-  .big-logo{font-size:46px}
-}
-/* Celular: todo más compacto; la mano se desliza de lado */
-@media (max-width:700px){
-  body{font-size:13px}
-  .wrap{padding:6px 6px 0;gap:6px;padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}
-  .top{padding:5px 8px;gap:6px;border-radius:12px}
-  .logo{font-size:20px}.logo small{display:none}
-  .top .pill{font-size:12px;padding:2px 8px}.top .hint{display:none}
-  .top .sp{display:none}
-  .bar{margin:0 -6px}
-  .trays h4{font-size:12px}
-  .top button{padding:4px 8px;font-size:12px}
-  .boardgame{padding:16px 6px;border-radius:22px;gap:14px;border-width:4px}
-  .table,.table.two{gap:20px}
-  .terr{padding:22px 6px 6px;gap:6px;border-radius:16px;border-width:3px}
-  .terr .flag{font-size:14px;padding:2px 10px;top:-15px;left:12px}
-  .blk{padding:3px 5px 5px;border-radius:10px;min-width:0}
-  .blk h4{font-size:11px;margin-bottom:2px}
-  .queenblk{flex-basis:100%}
-  .terr .card.sm{--cw:44px}
-  .terr .card.sm .ttl{display:none}
-  .fan{min-height:40px}
-  .fan>.card+.card{margin-left:-22px}
-  .fan.tight>.card+.card{margin-left:-32px}
-  .stage{bottom:3px;font-size:8.5px}
-  .tablero{border-width:4px;border-radius:20px}
-  .plaza{box-shadow:0 0 0 5px #c4945a88}.plaza h3{font-size:10px;bottom:-10px;padding:0 7px}
-  .piles{padding:6px 8px;gap:10px}
-  .depo{padding:6px;border-width:3px;border-radius:14px}
-  .side-stack{gap:10px}
-  .pile .card.md{--cw:56px}.pile{font-size:10px}
-  .bar{padding:6px 8px calc(10px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0}
-  .actions{padding:6px 8px;gap:6px}.actions .msg{font-size:12.5px;flex-basis:100%}
-  .grp{border-left:0;padding-left:0}
-  .trays{flex-wrap:nowrap;overflow-x:auto;gap:14px;padding-bottom:2px}
-  .trays .cards{flex-wrap:nowrap}
-  .trays .card.md{--cw:58px}
-  .fc{width:clamp(62px,19vw,118px)}
-  .fc .card{--cw:clamp(62px,19vw,118px)}
-  .tpick{gap:8px}
-  .dlg{padding:12px 12px}.dlg h2{font-size:20px}
-  .setup{margin:2vh auto}.hero .card.lg{--cw:96px}
-  .seat input{width:130px}
-}
+/* Pantallas bajitas (celular acostado): ventanas más compactas */
+.short .dlg{padding:8px 12px;border-radius:16px}.short .dlg h2{font-size:18px}
+.short .flip{width:150px}.short .flip .face .card{--cw:150px}
+.short .sheet{padding:7px;gap:4px;border-radius:16px}.short .sheet .hd{font-size:15px;padding:3px 8px}.short .sheet p{font-size:11.5px}.short .sheet .st b{font-size:16px}
+.short .info-acts{margin-top:6px}
+.short .fc{width:76px}.short .fc .card{--cw:76px}.short .tpick{gap:8px;margin:8px 0 4px}
+.short .news .card.md{--cw:62px}.short .news p{font-size:13px}
+.short .dlg .opts{gap:5px;margin-top:6px}.short .dlg .opts .card{--cw:48px}
+.short .rules{font-size:12px}
 </style>
 </head>
 <body>
@@ -336,51 +352,75 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
     <radialGradient id="larva" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#fffdf2"/><stop offset="1" stop-color="#f1d9a8"/></radialGradient>
   </defs>
 </svg>
-<div id="app"></div>
-<div id="ov"></div>
+<div id="root"><div id="scaler"><div id="app"></div></div><div id="ov"></div></div>
 <script>
 'use strict';
 /* ===================== Reglas y números ===================== */
 const CFG = {
   vida: 10, comida: 8, comidaTurno: 2, comidaCamino: 2, colocar: 2, rondaAtaque: 3,
-  mazo: { R: 26, O: 14, A: 22, D: 14 },
+  mazo: { R: 26, O: 14, A: 32, D: 14 },
   ataque: [1, 3, 8], defensa: [2, 5, 12], defAtacante: [1, 2, 4], corazon: 2, venta: [2, 4, 8], larvaPoder: 2,
   larvaExtra: 2, reina: 4, reinaAtacante: 6, muralla: 5, maxMurallas: 4, sequia: 3,
+  poderPrecio: 5, maxDef: 6, maxAtk: 12,
 };
 const TIPO = { R: 'Recolectora', O: 'Obrera', A: 'Atacante', D: 'Defensora', Q: 'Reina' };
 const TCOLOR = { R: '#5b9e2f', O: '#e9952a', A: '#d84a35', D: '#2f7fd0', Q: '#8e5bc9' };
 const LUCK = {
+  // Mazo de suerte: solo cosecha (buenas y malas, mala: true)
   migajas:   { tipo: 'cosecha', n: 5, nombre: 'Migajas', texto: '+2 de comida' },
   banquete:  { tipo: 'cosecha', n: 2, nombre: 'Banquete', texto: '+5 de comida' },
   dulce:     { tipo: 'cosecha', n: 3, nombre: 'Dulce caído', texto: 'A un niño se le cayó un dulce: +4 de comida' },
-  despensa:  { tipo: 'cosecha', n: 4, nombre: 'Despensa rota', texto: '−3 de comida' },
-  moho:      { tipo: 'cosecha', n: 2, nombre: 'Plaga de moho', texto: '−5 de comida' },
-  lluvia:    { tipo: 'cosecha', n: 3, nombre: 'Lluvia', texto: 'Cada camino de la mesa pierde 2 recolectoras' },
-  pisoton:   { tipo: 'cosecha', n: 3, nombre: 'Pisotón', texto: 'Pierdes 1 bloque de muralla' },
-  oso:       { tipo: 'cosecha', n: 3, nombre: 'Oso hormiguero', texto: 'Pierdes tu atacante o defensora más débil' },
-  calor:     { tipo: 'cosecha', n: 5, nombre: 'Calor de verano', texto: 'Tu larva más avanzada avanza un turno' },
-  mitad:     { tipo: 'poder', n: 3, nombre: 'Huevo a mitad', texto: 'Tu próxima compra a la reina cuesta la mitad' },
-  emboscada: { tipo: 'poder', n: 3, nombre: 'Emboscada', texto: 'Elimina una hormiga normal de un rival' },
-  trampa:    { tipo: 'poder', n: 1, nombre: 'Trampa de miel', texto: 'Elimina una súper de un rival' },
+  fruta:     { tipo: 'cosecha', n: 3, nombre: 'Fruta madura', texto: '+6 de comida' },
+  calor:     { tipo: 'cosecha', n: 4, nombre: 'Calor de verano', texto: 'Tu larva más avanzada avanza un turno' },
+  obrera:    { tipo: 'cosecha', n: 3, nombre: 'Obrera perdida', texto: 'Una obrera llega a tu colmena gratis' },
+  nido:      { tipo: 'cosecha', n: 3, nombre: 'Nido abandonado', texto: 'Encuentras una larva y la pones a incubar' },
+  reclutas:  { tipo: 'cosecha', n: 4, nombre: 'Reclutas', texto: 'Llegan 2 atacantes a tu mano' },
+  soleado:   { tipo: 'cosecha', n: 3, nombre: 'Día soleado', texto: 'Tus caminos completos vuelven a dar su comida' },
+  despensa:  { tipo: 'cosecha', mala: true, n: 4, nombre: 'Despensa rota', texto: '−3 de comida' },
+  moho:      { tipo: 'cosecha', mala: true, n: 2, nombre: 'Plaga de moho', texto: '−5 de comida' },
+  pisoton:   { tipo: 'cosecha', mala: true, n: 3, nombre: 'Pisotón', texto: 'Pierdes 1 bloque de muralla' },
+  oso:       { tipo: 'cosecha', mala: true, n: 3, nombre: 'Oso hormiguero', texto: 'Pierdes tu atacante o defensora más débil' },
+  charco:    { tipo: 'cosecha', mala: true, n: 3, nombre: 'Charco', texto: 'Cada camino tuyo pierde 1 recolectora' },
+  pajaro:    { tipo: 'cosecha', mala: true, n: 3, nombre: 'Pájaro hambriento', texto: 'Pierdes una atacante normal' },
+  viento:    { tipo: 'cosecha', mala: true, n: 3, nombre: 'Viento fuerte', texto: 'Tu larva más avanzada retrocede un turno' },
+  extraviada:{ tipo: 'cosecha', mala: true, n: 3, nombre: 'Hormiga extraviada', texto: 'Pierdes una obrera' },
+  // Mazo de poder: buenas (se guardan) y malas (se activan en el acto contra quien las saca)
+  nube:      { tipo: 'poder', n: 2, nombre: 'Nube de lluvia', texto: 'Haces llover sobre un rival: cada camino suyo pierde 2 recolectoras' },
+  emboscada: { tipo: 'poder', n: 3, nombre: 'Emboscada', texto: 'Matas la hormiga que elijas de un rival (no súper)' },
+  trampa:    { tipo: 'poder', n: 1, nombre: 'Trampa de miel', texto: 'Matas una súper de un rival' },
+  langostas: { tipo: 'poder', n: 1, nombre: 'Plaga de langostas', texto: 'Un rival pierde todas sus hormigas de un tipo que eliges' },
+  aguijon:   { tipo: 'poder', n: 3, nombre: 'Aguijón real', texto: 'La reina rival pierde 1 de vida' },
+  robocomida:{ tipo: 'poder', n: 2, nombre: 'Robo de comida', texto: 'Le quitas 4 de comida a un rival' },
+  desercion: { tipo: 'poder', n: 2, nombre: 'Deserción', texto: 'Una atacante normal de un rival se pasa a tu colmena' },
+  panico:    { tipo: 'poder', n: 2, nombre: 'Feromona de pánico', texto: 'Un rival no puede atacar en su próximo turno' },
+  robar:     { tipo: 'poder', n: 2, nombre: 'Robo de larvas', texto: 'Te llevas 2 larvas de un rival' },
+  sequia:    { tipo: 'poder', n: 2, nombre: 'Sequía', texto: 'Un rival no recibe su comida gratis por 3 turnos' },
+  legion:    { tipo: 'poder', n: 3, nombre: 'Legión', texto: 'Llegan 4 atacantes a tu mano' },
+  mapa:      { tipo: 'poder', n: 2, nombre: 'Mapa del tesoro', texto: 'Sacas 2 cartas de poder más' },
+  refuerzo:  { tipo: 'poder', n: 3, nombre: 'Refuerzo', texto: 'Una defensora normal gratis, si tienes círculo libre' },
+  murallabarro:{ tipo: 'poder', n: 2, nombre: 'Muralla de barro', texto: '+1 bloque de muralla gratis' },
+  espia:     { tipo: 'poder', n: 2, nombre: 'Espía', texto: 'Ves la mano y los poderes de un rival' },
   jalea:     { tipo: 'poder', n: 3, nombre: 'Jalea real', texto: 'Una normal tuya pasa a nivel 2' },
   nectar:    { tipo: 'poder', n: 1, nombre: 'Néctar dorado', texto: 'Una nivel 2 tuya pasa a súper' },
-  aguijon:   { tipo: 'poder', n: 3, nombre: 'Aguijón real', texto: 'La reina rival pierde 1 de vida' },
-  dividir2:  { tipo: 'poder', n: 2, nombre: 'Ataque en pinza', texto: 'Divide tu ataque en 2 olas' },
-  dividir3:  { tipo: 'poder', n: 1, nombre: 'Ataque en abanico', texto: 'Divide tu ataque en 3 olas' },
-  robar:     { tipo: 'poder', n: 2, nombre: 'Robo de larvas', texto: 'Te llevas 2 larvas de un rival' },
+  mitad:     { tipo: 'poder', n: 2, nombre: 'Huevo a mitad', texto: 'Tu próxima compra a la reina cuesta la mitad' },
   larvas2:   { tipo: 'poder', n: 3, nombre: 'Puesta doble', texto: 'Pones 2 larvas nuevas a incubar' },
   larvas3:   { tipo: 'poder', n: 1, nombre: 'Puesta triple', texto: 'Pones 3 larvas nuevas a incubar' },
-  sequia:    { tipo: 'poder', n: 2, nombre: 'Sequía', texto: 'Un rival no recibe su comida gratis por 3 turnos' },
+  dividir2:  { tipo: 'poder', n: 2, nombre: 'Ataque en pinza', texto: 'Divide tu ataque en 2 olas' },
+  dividir3:  { tipo: 'poder', n: 1, nombre: 'Ataque en abanico', texto: 'Divide tu ataque en 3 olas' },
   escudo:    { tipo: 'poder', n: 3, nombre: 'Escudo de hojas', texto: 'Cuando te ataquen: detiene todo el ataque y las atacantes vuelven a su colmena' },
-  marcha3:   { tipo: 'poder', n: 3, nombre: 'Marcha de tres', texto: 'Este turno colocas hasta 3 hormigas' },
-  marcha4:   { tipo: 'poder', n: 2, nombre: 'Gran marcha', texto: 'Este turno colocas hasta 4 hormigas' },
+  tormenta:  { tipo: 'poder', mala: true, n: 4, nombre: 'Tormenta', texto: 'Cada camino tuyo pierde 2 recolectoras' },
+  hongo:     { tipo: 'poder', mala: true, n: 4, nombre: 'Hongo en la colmena', texto: 'Mueren 3 hormigas tuyas al azar' },
+  inundacion:{ tipo: 'poder', mala: true, n: 3, nombre: 'Inundación', texto: 'Pierdes todas las larvas de tu incubadora' },
+  termitas:  { tipo: 'poder', mala: true, n: 4, nombre: 'Termitas', texto: 'Pierdes 1 bloque de muralla y 3 de comida' },
+  enferma:   { tipo: 'poder', mala: true, n: 3, nombre: 'Reina enferma', texto: 'Tu reina pierde 1 de vida' },
+  traidora:  { tipo: 'poder', mala: true, n: 3, nombre: 'Hormiga traidora', texto: 'Una atacante tuya se pasa a un rival al azar' },
 };
 const TARGETS = {
   reina: { n: 'Reina' }, incubadora: { n: 'Incubadora' }, caminos: { n: 'Caminos' }, almacen: { n: 'Almacén' },
 };
 const COLORS = ['#d84a35', '#2f7fd0', '#5b9e2f', '#c78a12'];
 const BOTNAMES = ['Hormiguita', 'Don Grano', 'Capitana Miga', 'Reina Azúcar'];
-const PHASES = [['suerte', 'Suerte'], ['larvas', 'Larvas'], ['colocar', 'Colocar'], ['atacar', 'Atacar']];
+const PHASES = [['suerte', 'Suerte'], ['colocar', 'Colocar'], ['atacar', 'Atacar']];
 
 /* ===================== Utilidades ===================== */
 const rnd = () => Math.random();
@@ -410,7 +450,7 @@ const humans = () => S.players.filter(p => !p.bot);
 function toast(t, ms = 3000) {
   clearTimeout(UI.toastT);
   let el = document.querySelector('.toast');
-  if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.appendChild(el); }
+  if (!el) { el = document.createElement('div'); el.className = 'toast'; document.getElementById('root').appendChild(el); }
   el.textContent = t; UI.toastT = setTimeout(() => el.remove(), ms);
 }
 
@@ -459,14 +499,14 @@ function newGame() {
   const deck = [];
   for (const t in CFG.mazo) for (let i = 0; i < CFG.mazo[t]; i++) deck.push(t);
   shuffle(deck);
-  const luck = [];
-  for (const k in LUCK) for (let i = 0; i < LUCK[k].n; i++) luck.push(k);
-  shuffle(luck);
+  const luck = [], pdeck = [];
+  for (const k in LUCK) for (let i = 0; i < LUCK[k].n; i++) (LUCK[k].tipo === 'poder' ? pdeck : luck).push(k);
+  shuffle(luck); shuffle(pdeck);
   S = {
     players: seats.map((s, i) => ({ id: i, name: s.name.trim() || (s.bot ? BOTNAMES[i] : 'Jugador ' + (i + 1)), bot: s.bot, color: COLORS[i],
       hp: CFG.vida, food: CFG.comida, hand: [], powers: [], inc: [], paths: [0, 0, 0], workers: 0, atk: [0, 0, 0], def: [0, 0, 0], walls: 0,
-      alive: true, half: false, sequia: 0, news: [] })),
-    deck, discard: [], luckL: luck.filter((_, i) => i % 2 === 0), luckR: luck.filter((_, i) => i % 2 === 1), luckDiscard: [],
+      alive: true, half: false, sequia: 0, panico: false, news: [] })),
+    deck, discard: [], luckL: luck.filter((_, i) => i % 2 === 0), luckR: luck.filter((_, i) => i % 2 === 1), luckDiscard: [], pdeck, pdiscard: [],
     round: 1, cur: 0, phase: 'suerte', t: {}, winner: null, curtain: false, lastHuman: null, log: [],
   };
   UI.logOpen = false;
@@ -492,7 +532,9 @@ function discardN(t, n) { for (let i = 0; i < n; i++) S.discard.push(t); }
 /* ===================== Turno ===================== */
 function startTurn() {
   const p = cur();
-  S.t = { slots: CFG.colocar, limit: CFG.colocar, pA: 0, pD: 0, fA: 0, fD: 0, queen: false, attacked: false, free: false };
+  S.t = { slots: CFG.colocar, limit: CFG.colocar, pA: 0, pD: 0, fA: 0, fD: 0, queen: false, attacked: false, free: false, powerUsed: false, panico: p.panico };
+  p.panico = false;
+  for (const x of p.powers) x.fresh = false; // las cartas del turno pasado ya se pueden usar
   UI.atk = null;
   const born = [];
   p.inc = p.inc.filter(l => { if (l.s === 2) { p.hand.push(l.t); born.push(l.t); return false; } l.s = 2; return true; });
@@ -502,7 +544,7 @@ function startTurn() {
   S.lastStart = { born, food };
   log(`Empieza su turno: +${food} de comida${born.length ? ` · ${plural(born.length, 'nace 1 hormiga', `nacen ${born.length} hormigas`)} en su mano` : ''}${p.sequia ? ' · sequía activa' : ''}.`);
   ensureLuck();
-  S.phase = (S.luckL.length && S.luckR.length) ? 'suerte' : 'larvas';
+  S.phase = (S.luckL.length && S.luckR.length) ? 'suerte' : 'colocar';
   if (!p.bot) {
     S.curtain = humans().filter(x => x.alive).length > 1 && S.lastHuman !== p.id;
     S.lastHuman = p.id;
@@ -523,6 +565,9 @@ function ensureLuck() {
 }
 function endTurn() {
   if (S.winner != null) return render();
+  // si no tomó su larva gratis, le llega sola a la incubadora
+  const me = cur();
+  if (me.alive && !S.t.free) { const c = draw(); if (c) { me.inc.push({ t: c, s: 1 }); S.t.free = true; log('Su larva gratis llega sola a la incubadora.'); } }
   let i = S.cur;
   do { i = (i + 1) % S.players.length; } while (!S.players[i].alive);
   if (i <= S.cur) S.round++;
@@ -537,31 +582,32 @@ function chooseLuck(side, rivalId) {
   const other = side === 'L' ? S.luckR.pop() : S.luckL.pop();
   const before = new Map(S.players.map(x => [x, snap(x)]));
   receive(p, mine); receive(q, other);
-  for (const h of S.players) {
-    if (h === p || h.bot) continue;
-    const d = diff(before.get(h), snap(h));
-    if (h === q) notify(h, { title: `${p.name} te dio una carta de suerte`, card: other, chips: d,
-      text: LUCK[other].tipo === 'poder' ? `Es «${LUCK[other].nombre}», una carta de poder: queda guardada en tus poderes.` : `«${LUCK[other].nombre}»: ${LUCK[other].texto}.` });
-    else if (d.length) { const k = mine === 'lluvia' ? mine : other; notify(h, { title: `La carta «${LUCK[k].nombre}» te afectó`, card: k, chips: d, text: `${p.name} sacó «${LUCK[k].nombre}»: ${LUCK[k].texto}.` }); }
-  }
+  if (!q.bot && q !== p) notify(q, { title: `${p.name} te dio una carta de cosecha`, card: other, chips: diff(before.get(q), snap(q)), text: `«${LUCK[other].nombre}»: ${LUCK[other].texto}.` });
   const dp = diff(before.get(p), snap(p));
-  const say = (x, k) => LUCK[k].tipo === 'poder' ? `${x.name} recibe una carta de poder.` : `${x.name} recibe «${LUCK[k].nombre}»: ${LUCK[k].texto.toLowerCase()}.`;
+  const say = (x, k) => `${x.name} recibe «${LUCK[k].nombre}»: ${LUCK[k].texto.toLowerCase()}.`;
   log(`Toma una carta de suerte y le da la otra a ${q.name}. ${say(p, mine)} ${say(q, other)}`);
   checkWin();
-  S.phase = 'larvas';
+  S.phase = 'colocar';
   return { mine, other, dp };
 }
 function receive(p, key) {
-  if (LUCK[key].tipo === 'poder') { p.powers.push(key); return; }
   S.luckDiscard.push(key);
   const gain = n => { p.food = Math.max(0, p.food + n); };
   switch (key) {
     case 'migajas': gain(2); break;
     case 'banquete': gain(5); break;
     case 'dulce': gain(4); break;
+    case 'fruta': gain(6); break;
+    case 'soleado': gain(CFG.comidaCamino * complete(p)); break;
+    case 'obrera': if (takeType('O')) p.workers++; break;
+    case 'reclutas': for (let k = 0; k < 2; k++) if (takeType('A')) p.hand.push('A'); break;
+    case 'nido': { const c = draw(); if (c) p.inc.push({ t: c, s: 1 }); break; }
     case 'despensa': gain(-3); break;
     case 'moho': gain(-5); break;
-    case 'lluvia': for (const q of alive()) for (let k = 0; k < 3; k++) { const n = Math.min(2, q.paths[k]); q.paths[k] -= n; discardN('R', n); } break;
+    case 'charco': loseRain(p, 1); break;
+    case 'pajaro': if (p.atk[0]) { p.atk[0]--; discardN('A', 1); } break;
+    case 'extraviada': if (p.workers) { p.workers--; discardN('O', 1); } break;
+    case 'viento': { const l = p.inc.find(x => x.s === 2); if (l) l.s = 1; break; }
     case 'pisoton': if (p.walls) p.walls--; break;
     case 'oso': {
       const order = [['def', 0, 'D'], ['atk', 0, 'A'], ['def', 1], ['atk', 1], ['def', 2], ['atk', 2]];
@@ -575,6 +621,75 @@ function receive(p, key) {
       break;
     }
   }
+}
+
+function loseRain(q, n) { for (let k = 0; k < 3; k++) { const m = Math.min(n, q.paths[k]); q.paths[k] -= m; discardN('R', m); } }
+
+/* --- Mazo de poder ---
+   Se consigue completando un camino, comprándola o con «Mapa del tesoro».
+   Las buenas se guardan y se pueden usar desde tu siguiente turno (una por turno); las malas se activan en el acto. */
+const usable = (p, k) => p.powers.some(x => x.k === k && !x.fresh);
+function takePow(p, k) { const i = p.powers.findIndex(x => x.k === k && !x.fresh); if (i < 0) return false; p.powers.splice(i, 1); S.pdiscard.push(k); return true; }
+const canBuyPower = p => p.food >= CFG.poderPrecio && (S.pdeck.length + S.pdiscard.length) > 0;
+function drawPower(p, whyLog, whyYou) {
+  if (!S.pdeck.length) { S.pdeck = shuffle(S.pdiscard); S.pdiscard = []; }
+  const k = S.pdeck.pop(); if (!k) return null;
+  const L = LUCK[k];
+  if (!L.mala) {
+    p.powers.push({ k, fresh: true });
+    log(`${whyLog}: recibe una carta de poder.`, p.id);
+    notify(p, { title: 'Nueva carta de poder', card: k, chips: [], text: `${whyYou}: te salió «${L.nombre}» (${L.texto.toLowerCase()}). Es nueva: podrás usarla desde tu próximo turno.` });
+    return k;
+  }
+  const before = new Map(S.players.map(x => [x, snap(x)]));
+  const extra = applyBad(p, k);
+  S.pdiscard.push(k);
+  log(`${whyLog}: le sale «${L.nombre}», una carta mala que se activa en el acto: ${L.texto.toLowerCase()}${extra}.`, p.id);
+  for (const h of S.players) {
+    if (h.bot) continue;
+    const d = diff(before.get(h), snap(h));
+    if (h === p) notify(h, { title: '¡Carta de poder mala!', card: k, chips: d, text: `${whyYou}: te salió «${L.nombre}» y se activa en el acto. ${L.texto}${extra}.` });
+    else if (d.length) notify(h, { title: `«${L.nombre}» te afectó`, card: k, chips: d, text: `A ${p.name} le salió «${L.nombre}»${extra}.` });
+  }
+  if (p.bot && humans().length) toast(`A ${p.name} le salió una carta mala: «${L.nombre}». ${L.texto}${extra}.`, 4000);
+  checkWin();
+  return k;
+}
+function applyBad(p, k) {
+  switch (k) {
+    case 'tormenta': loseRain(p, 2); return '';
+    case 'inundacion': { const n = p.inc.length; for (const l of p.inc) S.discard.push(l.t); p.inc = []; return n ? ` (${n} ${plural(n, 'larva', 'larvas')})` : ''; }
+    case 'termitas': if (p.walls) p.walls--; p.food = Math.max(0, p.food - 3); return '';
+    case 'enferma': p.hp -= 1; return '';
+    case 'hongo': {
+      const died = [];
+      for (let n = 0; n < 3; n++) {
+        const u = [];
+        p.paths.forEach((c, i) => { for (let j = 0; j < c; j++) u.push(['R', i]); });
+        for (let j = 0; j < p.workers; j++) u.push(['O']);
+        for (const [k2, t] of [['atk', 'A'], ['def', 'D']]) for (let l = 0; l < 3; l++) for (let j = 0; j < p[k2][l]; j++) u.push([t, l]);
+        if (!u.length) break;
+        const [t, x] = pick(u);
+        if (t === 'R') p.paths[x]--; else if (t === 'O') p.workers--; else p[t === 'A' ? 'atk' : 'def'][x]--;
+        if (t === 'R' || t === 'O' || x === 0) discardN(t, 1);
+        died.push(TIPO[t].toLowerCase());
+      }
+      return died.length ? ` (${died.join(', ')})` : '';
+    }
+    case 'traidora': {
+      const l = [0, 1, 2].find(i => p.atk[i] > 0), rs = rivalsOf(p);
+      if (l == null || !rs.length) return '';
+      const q = pick(rs); p.atk[l]--; if (sum(q.atk) < CFG.maxAtk) q.atk[l]++; else if (!l) discardN('A', 1);
+      return ` (se fue con ${q.name})`;
+    }
+  }
+  return '';
+}
+function buyPower() {
+  const p = cur(); if (!canBuyPower(p)) return false;
+  p.food -= CFG.poderPrecio;
+  drawPower(p, `Compra una carta de poder por ${CFG.poderPrecio} de comida`, 'Compraste una carta de poder');
+  return true;
 }
 
 /* --- Larvas --- */
@@ -598,16 +713,19 @@ function buyQueen(t) {
 
 /* --- Colocar, fusionar, construir, vender --- */
 function bestPath(p) { let k = -1; p.paths.forEach((n, i) => { if (n < 4 && (k < 0 || n > p.paths[k])) k = i; }); return k; }
-function canPlace(p, t) { return S.phase === 'colocar' && S.t.slots > 0 && (t !== 'R' || bestPath(p) >= 0); }
-function place(i) {
+// Se pueden bajar todas las hormigas que quieras por turno (en la mano están a salvo; en la mesa pueden morir)
+function canPlace(p, t) { return S.phase === 'colocar' && (t !== 'R' || bestPath(p) >= 0) && (t !== 'D' || sum(p.def) < CFG.maxDef) && (t !== 'A' || sum(p.atk) < CFG.maxAtk); }
+function place(i, lane) {
   const p = cur(), t = p.hand[i];
   if (!canPlace(p, t)) return false;
-  if (t === 'R') p.paths[bestPath(p)]++;
+  let done = false;
+  if (t === 'R') { const k = lane != null && p.paths[lane] < 4 ? lane : bestPath(p); p.paths[k]++; done = p.paths[k] === 4; }
   else if (t === 'O') p.workers++;
   else if (t === 'A') { p.atk[0]++; S.t.pA++; }
   else { p.def[0]++; S.t.pD++; }
   p.hand.splice(i, 1); S.t.slots--;
   log(`Coloca una ${TIPO[t].toLowerCase()} en la mesa.`);
+  if (done) drawPower(p, 'Completa un camino', '¡Completaste un camino!'); // cada camino completo da 1 carta de poder
   return true;
 }
 const RECIPES = {
@@ -720,6 +838,7 @@ function applyWave(p, q, cards, r) {
   if (r.path >= 0) { q.paths[r.path] = 0; discardN('R', r.pathN); }
   if (r.steal) { q.food -= r.steal; p.food += r.steal; txt.push(`Roba ${r.steal} de comida.`); }
   if (r.counter) { p.food -= r.counter; q.food += r.counter; txt.push(`${q.name} le roba ${r.counter} de comida a ${p.name}.`); }
+  if (r.surv) r.surv = Math.min(r.surv, CFG.maxAtk - sum(p.atk)); // máximo 12 atacantes en la mesa
   if (r.surv) { p.atk[0] += r.surv; txt.push(`${plural(r.surv, 'Vuelve', 'Vuelven')} ${r.surv} ${plural(r.surv, 'atacante normal', 'atacantes normales')}.`); }
   if (r.intact) txt.push(`No había quién defendiera: el ataque cuesta 1 atacante ${names[low]}${sum(cards) > 1 ? ' y las demás vuelven intactas a su colmena' : ''}.`);
   return txt.join(' ');
@@ -729,7 +848,7 @@ function kill(q) {
   discardN('R', foragers(q)); discardN('O', q.workers); discardN('A', q.atk[0]); discardN('D', q.def[0]);
   for (const x of q.hand) S.discard.push(x);
   for (const x of q.inc) S.discard.push(x.t);
-  S.luckDiscard.push(...q.powers);
+  S.pdiscard.push(...q.powers.map(x => x.k));
   Object.assign(q, { hand: [], inc: [], powers: [], paths: [0, 0, 0], workers: 0, atk: [0, 0, 0], def: [0, 0, 0], walls: 0 });
 }
 function checkWin() {
@@ -737,11 +856,11 @@ function checkWin() {
   const a = alive();
   if (a.length === 1 && S.winner == null) { S.winner = a[0].id; log(`🏆 ${a[0].name} gana la partida.`, a[0].id); }
 }
-const canAttack = p => S.round >= CFG.rondaAtaque && !S.t.attacked && atkPow(p.atk) > 0 && rivalsOf(p).length > 0;
+const canAttack = p => S.round >= CFG.rondaAtaque && !S.t.attacked && !S.t.panico && atkPow(p.atk) > 0 && rivalsOf(p).length > 0;
 
 // Antes del ataque: si el defensor guarda un «Escudo de hojas», se le avisa y decide si lo usa.
 async function shieldCheck(p, q, waves) {
-  if (!q.powers.includes('escudo')) return false;
+  if (!usable(q, 'escudo')) return false; // el escudo no cuenta para el límite de un poder por turno
   const W = sum(waves.map(atkPow)), sh = shield(q);
   let use;
   if (q.bot) use = W > sh && W >= 3;
@@ -752,7 +871,7 @@ async function shieldCheck(p, q, waves) {
       [{ label: 'Sí, usar el escudo', value: 1, cls: 'go' }, { label: 'No, que ataquen', value: 2 }], false) === 1;
   }
   if (!use) return false;
-  q.powers.splice(q.powers.indexOf('escudo'), 1); S.luckDiscard.push('escudo');
+  takePow(q, 'escudo');
   const msg = `${q.name} usa «${LUCK.escudo.nombre}»: el ataque de ${p.name} se detiene y sus atacantes vuelven a casa.`;
   log(cap(msg.slice(q.name.length + 1)), q.id);
   render();
@@ -789,20 +908,36 @@ async function attackFlow(p, q, waves) {
 
 /* --- Cartas de poder --- */
 function usePowerKey(p, key, a) {
-  const i = p.powers.indexOf(key); if (i < 0) return '';
-  p.powers.splice(i, 1); S.luckDiscard.push(key);
+  if (S.t.powerUsed || !takePow(p, key)) return '';
+  S.t.powerUsed = true; // un solo poder por turno
   const q = a.rival != null ? S.players[a.rival] : null;
   const before = new Map(S.players.map(x => [x, snap(x)]));
-  let msg = `${p.name} usa «${LUCK[key].nombre}»`;
+  let msg = `${p.name} usa «${LUCK[key].nombre}»`, after = null;
   switch (key) {
     case 'mitad': p.half = true; break;
     case 'aguijon': q.hp -= 1; msg += `: la reina de ${q.name} pierde 1 de vida`; break;
     case 'emboscada': {
       const o = a.target;
       if (o.k === 'R') { q.paths[o.i]--; discardN('R', 1); } else if (o.k === 'O') { q.workers--; discardN('O', 1); }
-      else if (o.k === 'A') { q.atk[0]--; discardN('A', 1); } else { q.def[0]--; discardN('D', 1); }
-      msg += ` y elimina una ${TIPO[o.k].toLowerCase()} de ${q.name}`; break;
+      else { q[o.k === 'A' ? 'atk' : 'def'][o.l]--; if (!o.l) discardN(o.k, 1); }
+      msg += ` y mata una ${o.label.toLowerCase()} de ${q.name}`; break;
     }
+    case 'nube': loseRain(q, 2); msg += `: llueve sobre ${q.name} y cada camino suyo pierde 2 recolectoras`; break;
+    case 'langostas': {
+      const t = a.type; let n;
+      if (t === 'R') { n = foragers(q); discardN('R', n); q.paths = [0, 0, 0]; }
+      else if (t === 'O') { n = q.workers; discardN('O', n); q.workers = 0; }
+      else { const k = t === 'A' ? 'atk' : 'def'; n = sum(q[k]); discardN(t, q[k][0]); q[k] = [0, 0, 0]; }
+      msg += `: ${q.name} pierde todas sus ${TIPO[t].toLowerCase()}s (${n})`; break;
+    }
+    case 'robocomida': { const n = Math.min(4, q.food); q.food -= n; p.food += n; msg += ` y le quita ${n} de comida a ${q.name}`; break; }
+    case 'desercion': if (q.atk[0]) { q.atk[0]--; if (sum(p.atk) < CFG.maxAtk) p.atk[0]++; else discardN('A', 1); } msg += `: una atacante de ${q.name} se pasa a su colmena`; break;
+    case 'panico': q.panico = true; msg += `: ${q.name} no podrá atacar en su próximo turno`; break;
+    case 'refuerzo': if (sum(p.def) < CFG.maxDef && takeType('D')) p.def[0]++; msg += ': llega una defensora'; break;
+    case 'murallabarro': p.walls = Math.min(CFG.maxMurallas, p.walls + 1); msg += ': +1 bloque de muralla'; break;
+    case 'espia': msg += ` y espía la mano de ${q.name}`; break;
+    case 'legion': { let n = 0; for (let k = 0; k < 4; k++) if (takeType('A')) { p.hand.push('A'); n++; } msg += `: llegan ${n} atacantes a su mano`; break; }
+    case 'mapa': after = () => { for (let k = 0; k < 2 && p.alive; k++) drawPower(p, 'Mapa del tesoro', 'El mapa del tesoro te dio una carta'); }; break;
     case 'trampa': q[a.target][2]--; msg += ` y atrapa una súper de ${q.name}`; break;
     case 'jalea': p[a.target][0]--; p[a.target][1]++; discardN(a.target === 'atk' ? 'A' : 'D', 1); break;
     case 'nectar': p[a.target][1]--; p[a.target][2]++; break;
@@ -821,19 +956,22 @@ function usePowerKey(p, key, a) {
     const d = diff(before.get(h), snap(h));
     if (h === q || d.length) notify(h, { title: `${p.name} usó «${LUCK[key].nombre}» contra ti`, card: key, chips: d, text: msg + '.' });
   }
+  if (after) after();
   checkWin();
   return msg + '.';
 }
+// Emboscada: cualquier hormiga que no sea súper
 function ambushOptions(q) {
-  // las defensoras van primero: si hay defensoras normales, la emboscada cae sobre una de ellas
-  if (q.def[0]) return [{ k: 'D', label: 'Defensora normal (protege a las demás)' }];
   const o = [];
   q.paths.forEach((n, i) => { if (n) o.push({ k: 'R', i, label: `Recolectora del camino ${i + 1}` }); });
   if (q.workers) o.push({ k: 'O', label: 'Obrera' });
-  if (q.atk[0]) o.push({ k: 'A', label: 'Atacante normal' });
-  if (q.def[0]) o.push({ k: 'D', label: 'Defensora normal' });
+  for (const l of [0, 1]) {
+    if (q.atk[l]) o.push({ k: 'A', l, label: `Atacante ${l ? 'nivel 2' : 'normal'}` });
+    if (q.def[l]) o.push({ k: 'D', l, label: `Defensora ${l ? 'nivel 2' : 'normal'}` });
+  }
   return o;
 }
+const LOCUST = { R: q => foragers(q) * 1.5, O: q => q.workers, A: q => atkPow(q.atk), D: q => defPow(q.def) };
 
 /* ===================== Bots ===================== */
 function botValue(p, q, r) {
@@ -851,7 +989,7 @@ function botChoose(p) {
   for (const q of rivalsOf(p)) for (const [W, cards] of opts) {
     const lowVal = CFG.ataque[[0, 1, 2].find(l => cards[l] > 0)];
     const ev = sum(Object.keys(TARGETS).map(tk => botValue(p, q, resolve(p, q, tk, W, lowVal)))) / 4 + rnd() * 0.01;
-    if (ev > 1 && (!best || ev > best.ev)) best = { ev, q, cards };
+    if (ev > 0 && (!best || ev > best.ev)) best = { ev, q, cards };
   }
   return best;
 }
@@ -863,27 +1001,44 @@ function botNeed(p) {
   return pick(['A', 'D', 'R']);
 }
 const strongest = p => rivalsOf(p).sort((a, b) => b.hp - a.hp || b.food - a.food)[0];
-function botPowers(p) {
-  const msgs = [];
-  for (const key of p.powers.slice()) {
-    let m = '';
-    if (key === 'jalea') { const t = p.atk[0] ? 'atk' : p.def[0] ? 'def' : null; if (t) m = usePowerKey(p, key, { target: t }); }
-    else if (key === 'nectar') { const t = p.atk[1] ? 'atk' : p.def[1] ? 'def' : null; if (t) m = usePowerKey(p, key, { target: t }); }
-    else if (key === 'aguijon') { const q = rivalsOf(p).sort((a, b) => a.hp - b.hp)[0]; if (q) m = usePowerKey(p, key, { rival: q.id }); }
-    else if (key === 'trampa') { const q = rivalsOf(p).find(x => x.atk[2] || x.def[2]); if (q) m = usePowerKey(p, key, { rival: q.id, target: q.atk[2] ? 'atk' : 'def' }); }
-    else if (key === 'emboscada') {
-      const q = strongest(p), o = q ? ambushOptions(q) : [];
-      const pref = o.find(x => x.k === 'D') || o.find(x => x.k === 'A') || o.find(x => x.k === 'R' && q.paths[x.i] === 4) || o[0];
-      if (pref) m = usePowerKey(p, key, { rival: q.id, target: pref });
+// Los bots usan como mucho un poder por turno (y nunca uno recién sacado)
+function botPowerArgs(p, key) {
+  const rs = rivalsOf(p), st = strongest(p), by = f => rs.slice().sort((a, b) => f(b) - f(a))[0];
+  switch (key) {
+    case 'jalea': { const t = p.atk[0] ? 'atk' : p.def[0] ? 'def' : null; return t && { target: t }; }
+    case 'nectar': { const t = p.atk[1] ? 'atk' : p.def[1] ? 'def' : null; return t && { target: t }; }
+    case 'aguijon': { const q = by(x => -x.hp); return q && { rival: q.id }; }
+    case 'trampa': { const q = rs.find(x => x.atk[2] || x.def[2]); return q && { rival: q.id, target: q.atk[2] ? 'atk' : 'def' }; }
+    case 'emboscada': {
+      const o = st ? ambushOptions(st) : [];
+      const pref = o.find(x => x.k === 'D' && x.l) || o.find(x => x.k === 'A' && x.l) || o.find(x => x.k === 'D') || o.find(x => x.k === 'A') || o.find(x => x.k === 'R' && st.paths[x.i] === 4) || o[0];
+      return pref && { rival: st.id, target: pref };
     }
-    else if (key === 'robar') { const q = rivalsOf(p).sort((a, b) => b.inc.length - a.inc.length)[0]; if (q && q.inc.length) m = usePowerKey(p, key, { rival: q.id }); }
-    else if (key === 'larvas2' || key === 'larvas3') m = usePowerKey(p, key, {});
-    else if (key === 'sequia') { const q = strongest(p); if (q && !q.sequia) m = usePowerKey(p, key, { rival: q.id }); }
-    else if (key === 'mitad' && !p.half) m = usePowerKey(p, key, {});
-    if (m) msgs.push(m);
-    if (S.winner != null) break;
+    case 'robar': { const q = by(x => x.inc.length); return q && q.inc.length && { rival: q.id }; }
+    case 'larvas2': case 'larvas3': case 'mapa': case 'legion': return {};
+    case 'sequia': return st && !st.sequia && { rival: st.id };
+    case 'mitad': return !p.half && {};
+    case 'nube': { const q = by(foragers); return q && foragers(q) >= 3 && { rival: q.id }; }
+    case 'langostas': {
+      let best = null;
+      for (const q of rs) for (const t of ['R', 'O', 'A', 'D']) { const v = LOCUST[t](q); if (!best || v > best.v) best = { v, q, t }; }
+      return best && best.v >= 5 && { rival: best.q.id, type: best.t };
+    }
+    case 'robocomida': { const q = by(x => x.food); return q && q.food >= 3 && { rival: q.id }; }
+    case 'desercion': { const q = rs.find(x => x.atk[0]); return q && { rival: q.id }; }
+    case 'panico': { const q = by(x => atkPow(x.atk)); return q && atkPow(q.atk) >= 3 && { rival: q.id }; }
+    case 'refuerzo': return sum(p.def) < CFG.maxDef && available('D') && {};
+    case 'murallabarro': return p.walls < CFG.maxMurallas && {};
   }
-  return msgs;
+  return null;
+}
+function botPowers(p) {
+  if (S.t.powerUsed) return [];
+  for (const key of [...new Set(p.powers.filter(x => !x.fresh).map(x => x.k))]) {
+    const a = botPowerArgs(p, key);
+    if (a) { const m = usePowerKey(p, key, a); if (m) return [m]; }
+  }
+  return [];
 }
 async function botTurn() {
   busy = true;
@@ -891,9 +1046,8 @@ async function botTurn() {
   await sleep(pause);
   if (S.phase === 'suerte') {
     const L = S.luckL.at(-1);
-    const good = k => LUCK[k].tipo === 'poder' || ['migajas', 'banquete', 'dulce', 'calor'].includes(k);
     const q = strongest(p);
-    chooseLuck(good(L) ? 'L' : 'R', q.id);
+    chooseLuck(LUCK[L].mala ? 'R' : 'L', q.id);
     render(); await flushNews(); await sleep(pause);
   }
   if (S.winner == null) { const ms = botPowers(p); if (ms.length && humans().length) { toast(ms.join(' '), 4000); render(); await flushNews(); await sleep(pause * 1.5); } render(); }
@@ -901,12 +1055,9 @@ async function botTurn() {
     takeLarva();
     const need = botNeed(p);
     if (p.food >= queenCost(p, need) && available(need)) buyQueen(need);
-    while (p.food >= CFG.larvaExtra + 5 && p.inc.length < 4 && takeLarva());
-    S.phase = 'colocar'; render(); await sleep(pause);
-    for (const key of ['marcha4', 'marcha3']) {
-      const n = key === 'marcha4' ? 4 : 3;
-      if (p.powers.includes(key) && p.hand.length > S.t.slots && S.t.limit < n) { const m = usePowerKey(p, key, {}); if (humans().length) toast(m); }
-    }
+    while (p.food >= CFG.larvaExtra + 5 && p.inc.length < 4 && p.hand.length + p.inc.length < 7 && takeLarva());
+    if (p.food >= CFG.poderPrecio + 7) buyPower();
+    S.phase = 'colocar'; render(); await flushNews(); await sleep(pause);
     for (;;) {
       let done = false;
       for (const t of ['D', 'R', 'A', 'O']) {
@@ -917,10 +1068,13 @@ async function botTurn() {
     }
     for (const k of ['A', 'D']) for (let g = 0; g < 6; g++) { const r = ['sup21', 'sup5', 'n2'].find(r => canFuse(p, k, r)); if (!r) break; fuse(k, r); }
     if (p.walls < 2) { const n = Math.min(p.workers, 6); if (n >= 3 && canWall(p, n)) buildWall(n); }
-    if (p.food < 2 && p.hand.length > 3) sell('hand:0');
-    render(); await sleep(pause);
+    // lo que ya no se puede bajar (caminos llenos, 6 defensoras) se vende
+    for (let i = p.hand.length - 1; i >= 0; i--) if (!canPlace(p, p.hand[i])) sell('hand:' + i);
+    render(); await flushNews(); await sleep(pause);
     if (canAttack(p)) {
-      const a = botChoose(p);
+      let a = botChoose(p);
+      // con un ejército grande, ataca aunque la cuenta no salga perfecta: al rival con menos escudo
+      if (!a && atkPow(p.atk) >= 10) { const q = rivalsOf(p).sort((x, y) => shield(x) - shield(y))[0]; if (q && atkPow(p.atk) > shield(q)) a = { q, cards: p.atk.slice() }; }
       if (a) { S.phase = 'atacar'; render(); await attackFlow(p, a.q, [a.cards]); }
     }
   }
@@ -1004,8 +1158,33 @@ const ICON = {
   larvas3: `${LARVA(-18, 0, .7)}${LARVA(14, 4, .7)}${LARVA(-2, 30, .7)}${PLUS(3)}`,
   sequia: `<circle cx="84" cy="32" r="16" fill="#ffa000" ${sk(2.5)}/><path d="M14 84 L106 84 L100 104 L20 104Z" fill="#d7b98e" ${sk()}/><path d="M30 86 l8 8 l-6 8 M60 86 l-6 10 l8 6 M86 86 l6 8 l-8 8" fill="none" ${sk(2)}/><path d="M30 50 l14-8 l14 8 v14 l-14 8 l-14-8z" fill="#fffaf0" ${sk(2.5)}/><path d="M24 40 L66 78 M66 40 L24 78" stroke="#e53935" stroke-width="7" stroke-linecap="round"/>`,
   escudo: `<path d="M60 16 L98 30 Q98 78 60 104 Q22 78 22 30Z" fill="#7cc142" ${sk()}/><path d="M60 22 V98 M60 42 l-20 -9 M60 42 l20 -9 M60 60 l-24 -9 M60 60 l24 -9 M60 78 l-18 -9 M60 78 l18 -9" stroke="#3b6e17" stroke-width="2.8" fill="none" stroke-linecap="round"/>`,
+  reclutas: `<g transform="translate(-14 18) scale(.7)">${antSVG('A')}</g><g transform="translate(30 14) scale(.7)">${antSVG('A')}</g>`,
+  legion: `<g transform="translate(-10 16) scale(.82)">${antSVG('A')}</g><circle cx="94" cy="26" r="17" fill="#e53935" ${sk(2.5)}/><text x="94" y="34" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="22" fill="#fff">+4</text>`,
   marcha3: MARCH(3),
   marcha4: MARCH(4),
+  fruta: `<path d="M60 30 q4 -12 14 -14" fill="none" stroke="#5d4037" stroke-width="4" stroke-linecap="round"/><path d="M66 24 q14 -10 22 2 q-12 8 -22 -2z" fill="#7cc142" ${sk(2)}/><circle cx="60" cy="66" r="32" fill="#ef6c00" ${sk()}/><path d="M42 54 q6 -10 16 -10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>`,
+  obrera: `<g transform="translate(6 10) scale(.9)">${antSVG('O')}</g>`,
+  nido: `<path d="M18 82 q42 30 84 0 q-6 -22 -42 -22 q-36 0 -42 22z" fill="#a1887f" ${sk()}/><path d="M26 78 q34 14 68 0" fill="none" stroke="#6d4c41" stroke-width="3"/>${LARVA(-2, -6, .72)}`,
+  soleado: `<g fill="#ffa000" ${sk(2)}>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M60 14 l7 13 h-14z" transform="rotate(${a} 60 54)"/>`).join('')}</g><circle cx="60" cy="54" r="24" fill="#ffeb3b" ${sk()}/><path d="M24 100 h72" ${sk(5)}/><path d="M48 92 l12 -10 l12 10" fill="none" stroke="#7cc142" stroke-width="5" stroke-linecap="round"/>`,
+  charco: `<ellipse cx="60" cy="78" rx="46" ry="18" fill="#4fc3f7" ${sk()}/><ellipse cx="48" cy="74" rx="12" ry="4" fill="#fff" opacity=".6"/><path d="M60 22 q-12 18 0 24 q12 -6 0 -24z" fill="#4fc3f7" ${sk(2)}/>`,
+  pajaro: `<path d="M20 70 q10 -34 46 -30 q26 4 34 24 l14 4 l-14 6 q-14 22 -48 18 q-24 -4 -32 -22z" fill="#5c6bc0" ${sk()}/><circle cx="84" cy="56" r="4" fill="${INK}"/><path d="M36 62 q16 -14 30 2" fill="none" ${sk(2.5)}/>`,
+  viento: `<g fill="none" stroke="#90a4ae" stroke-width="7" stroke-linecap="round"><path d="M14 40 h56 q16 0 16 -12 q0 -10 -10 -10"/><path d="M14 62 h80 q14 0 14 12 q0 10 -12 10"/><path d="M14 84 h40"/></g>`,
+  extraviada: `<g transform="translate(-4 14) scale(.8)">${antSVG('O')}</g><text x="96" y="44" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="40" fill="#e53935" stroke="${INK}" stroke-width="2">?</text>`,
+  nube: `<path d="M24 56 q0 -18 18 -16 q6 -18 28 -12 q16 -4 22 12 q14 2 12 16 z" fill="#78909c" ${sk()}/><g fill="#4fc3f7" ${sk(1.8)}><path d="M36 70 q-6 10 0 12 q6 -2 0 -12z"/><path d="M58 76 q-6 10 0 12 q6 -2 0 -12z"/><path d="M80 70 q-6 10 0 12 q6 -2 0 -12z"/><path d="M48 92 q-5 8 0 10 q5 -2 0 -10z"/><path d="M70 94 q-5 8 0 10 q5 -2 0 -10z"/></g><path d="M64 58 l-8 14 h8 l-6 12" fill="none" stroke="#ffeb3b" stroke-width="4" stroke-linecap="round"/>`,
+  langostas: `${[[34, 40], [72, 34], [52, 66], [86, 70], [28, 82]].map(([x, y]) => `<g transform="translate(${x} ${y}) rotate(-20)"><ellipse rx="16" ry="7" fill="#8bc34a" ${sk(2)}/><circle cx="16" cy="-2" r="5" fill="#689f38" ${sk(1.5)}/><path d="M-4 -6 l-10 -10 M4 -6 l4 -12" ${sk(2)}/></g>`).join('')}`,
+  robocomida: `<path d="M30 52 l30 -16 l30 16 v30 l-30 16 l-30 -16z" fill="#fffaf0" ${sk()}/><path d="M30 52 l30 16 l30 -16 M60 68 v30" fill="none" ${sk(2)}/><path d="M90 20 q20 8 14 30 l-10 -4 q4 -12 -8 -18z" fill="#a1887f" ${sk()}/>`,
+  desercion: `<g transform="translate(-8 14) scale(.78)">${antSVG('A')}</g><path d="M70 26 h32 l-8 -8 M102 26 l-8 8" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/>`,
+  panico: `<circle cx="60" cy="60" r="38" fill="#ffecb3" ${sk()}/><circle cx="46" cy="52" r="8" fill="#fff" ${sk(2)}/><circle cx="74" cy="52" r="8" fill="#fff" ${sk(2)}/><circle cx="46" cy="52" r="3" fill="${INK}"/><circle cx="74" cy="52" r="3" fill="${INK}"/><ellipse cx="60" cy="78" rx="9" ry="11" fill="${INK}"/><path d="M14 30 q10 -6 14 4 M106 30 q-10 -6 -14 4" fill="none" stroke="#ce93d8" stroke-width="4" stroke-linecap="round"/>`,
+  mapa: `<path d="M16 30 l28 -10 l32 10 l28 -10 v70 l-28 10 l-32 -10 l-28 10z" fill="#f6dcae" ${sk()}/><path d="M44 20 v70 M76 30 v70" stroke="${INK}" stroke-width="2" opacity=".4"/><path d="M28 70 q16 -20 34 -8 q14 8 26 -14" fill="none" stroke="#d84a35" stroke-width="3" stroke-dasharray="5 5"/><path d="M82 40 l10 10 M92 40 l-10 10" stroke="#d84a35" stroke-width="5" stroke-linecap="round"/>`,
+  refuerzo: `<g transform="translate(-6 14) scale(.82)">${antSVG('D')}</g><path d="M96 14 v24 M84 26 h24" stroke="#2f7fd0" stroke-width="7" stroke-linecap="round"/>`,
+  murallabarro: `<g ${sk(2.5)}><rect x="16" y="56" width="88" height="40" fill="#8d6e63"/><path d="M16 76 H104 M38 56 V76 M60 56 V76 M82 56 V76 M28 76 V96 M50 76 V96 M72 76 V96 M94 76 V96" fill="none"/></g><path d="M20 56 q10 -10 20 0 q10 -10 20 0 q10 -10 20 0 q10 -10 20 0" fill="#6d4c41" ${sk(2)}/>`,
+  espia: `<circle cx="50" cy="52" r="24" fill="#e3f2fd" ${sk(4)}/><path d="M68 70 l26 26" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M68 70 l26 26" stroke="#8d6e63" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="52" rx="12" ry="8" fill="#fff" ${sk(2)}/><circle cx="50" cy="52" r="4" fill="${INK}"/>`,
+  tormenta: `<path d="M20 52 q0 -20 20 -18 q6 -20 30 -14 q18 -4 24 14 q16 2 14 18 z" fill="#455a64" ${sk()}/><path d="M60 54 l-12 22 h12 l-8 22" fill="none" stroke="#ffeb3b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g fill="#4fc3f7" ${sk(1.5)}><path d="M30 66 q-5 8 0 10 q5 -2 0 -10z"/><path d="M84 66 q-5 8 0 10 q5 -2 0 -10z"/><path d="M76 86 q-5 8 0 10 q5 -2 0 -10z"/></g>`,
+  hongo: `<rect x="50" y="62" width="20" height="36" rx="6" fill="#fff8e1" ${sk()}/><path d="M16 66 q4 -46 44 -46 q40 0 44 46z" fill="#e53935" ${sk()}/><g fill="#fff" ${sk(1.5)}><circle cx="40" cy="44" r="7"/><circle cx="66" cy="34" r="6"/><circle cx="82" cy="54" r="7"/></g>`,
+  inundacion: `<path d="M8 60 q13 -12 26 0 t26 0 t26 0 t26 0 V112 H8z" fill="#29b6f6" ${sk()}/><path d="M8 80 q13 -12 26 0 t26 0 t26 0 t26 0" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>${LARVA(-8, -30, .66)}`,
+  termitas: `<g ${sk(2.5)}><rect x="18" y="60" width="84" height="38" fill="#d4643f"/><path d="M18 79 H102 M40 60 V79 M62 60 V79 M84 60 V79 M30 79 V98 M52 79 V98 M74 79 V98" fill="none"/></g><g fill="#fff3e0" ${sk(1.8)}><ellipse cx="42" cy="54" rx="10" ry="6"/><ellipse cx="76" cy="50" rx="10" ry="6"/></g><circle cx="52" cy="53" r="4" fill="#8d6e63"/><circle cx="86" cy="49" r="4" fill="#8d6e63"/>`,
+  enferma: `<g transform="translate(-4 8) scale(.86)">${antSVG('Q')}</g><path d="M86 20 h22 M97 9 v22" stroke="#e53935" stroke-width="7" stroke-linecap="round"/><path d="M14 30 q6 -8 12 0 q6 8 12 0" fill="none" stroke="#7cb342" stroke-width="3"/>`,
+  traidora: `<g transform="translate(-4 14) scale(.78)">${antSVG('A')}</g><path d="M78 22 q16 -10 26 6" fill="none" stroke="#6f4bc4" stroke-width="5" stroke-linecap="round"/><path d="M98 22 l8 8 l2 -12z" fill="#6f4bc4" ${sk(1.5)}/>`,
   almacen: `<path d="M34 52 q26 -16 52 0 q12 30 0 46 q-26 8 -52 0 q-12 -16 0 -46z" fill="#d7b98e" ${sk()}/><path d="M46 46 q14 -12 28 0" fill="none" ${sk(3)}/><g fill="#f3c98b" ${sk(1.5)}><circle cx="52" cy="40" r="5"/><circle cx="62" cy="36" r="5"/><circle cx="70" cy="42" r="4"/></g>`,
   caminos: `<path d="M10 100 Q40 60 60 66 T112 22" fill="none" stroke="#c18d52" stroke-width="16" stroke-linecap="round"/><path d="M10 100 Q40 60 60 66 T112 22" fill="none" stroke="${INK}" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/><g fill="url(#antB)" ${sk(1.5)}><circle cx="30" cy="80" r="5"/><circle cx="58" cy="66" r="5"/><circle cx="84" cy="50" r="5"/></g><circle cx="108" cy="24" r="10" fill="#f3c98b" ${sk(2)}/>`,
   incubadora: `<ellipse cx="60" cy="72" rx="46" ry="30" fill="#6e4325" ${sk()}/>${LARVA(-18, 14, .62)}${LARVA(14, 10, .62)}${LARVA(-2, 30, .62)}`,
@@ -1023,8 +1202,8 @@ function antCard(t, lvl = 1, o = {}) {
 }
 function luckCard(key, o = {}) {
   const L = LUCK[key];
-  return `<div class="card ${L.tipo} ${o.cls || ''}" ${o.attr || ''} title="${L.nombre}"><span class="kind">${L.tipo === 'poder' ? 'Poder' : 'Cosecha'}</span>
-    <div class="art">${svgArt(scene(L.tipo === 'poder' ? 'P' : 'C') + ICON[key])}</div><div class="ttl">${L.nombre}</div>${o.text === false ? '' : `<div class="txt">${L.texto}</div>`}</div>`;
+  return `<div class="card ${L.tipo} ${L.mala ? 'mala' : ''} ${o.cls || ''}" ${o.attr || ''} title="${L.nombre}"><span class="kind">${L.tipo === 'poder' ? (L.mala ? 'Poder malo' : 'Poder') : L.mala ? 'Cosecha mala' : 'Cosecha'}</span>
+    <div class="art">${svgArt(scene(L.tipo === 'poder' ? 'P' : 'C') + ICON[key])}</div><div class="ttl">${L.nombre}</div>${o.text === false ? '' : `<div class="txt">${L.texto}</div>`}${o.extra || ''}</div>`;
 }
 function luckBack(tipo, o = {}) {
   const poder = tipo === 'poder';
@@ -1062,7 +1241,7 @@ const DESC = {
   R: 'Forma caminos desde tu colmena hasta la comida infinita. Un camino de 4 recolectoras da 2 de comida en cada turno.',
   O: 'Construye murallas: 3 obreras y 5 de comida por bloque; cada obrera extra (hasta 6) baja 1 el costo. La muralla protege toda la colonia y resiste 5.',
   A: 'Ataca colonias rivales; lo que sobra de la ola vuelve como atacantes normales. Si el rival no tiene defensoras ni murallas, vuelven intactas (salvo contra caminos).',
-  D: 'Protege toda tu colonia: cada ola enemiga debe vencerla primero. Si la igualan o superan, muere.',
+  D: 'Protege toda tu colonia desde el tablero (máximo  desplegadas): cada ola enemiga debe vencerla primero. Si la igualan o superan, muere.',
   Q: 'Si pierde toda su vida, tu colonia queda fuera. La protegen tus defensoras (o tus atacantes si no tienes defensoras) y murallas. Cada corazón resiste 2 de poder.',
 };
 function sheetHTML(o) {
@@ -1082,10 +1261,10 @@ function infoFor(src) {
   if (k === 'def') return ant('D', +b + 1);
   if (k === 'queen') return ant('Q', 1);
   if (k === 'inc') { const l = p.inc[+b]; return { front: larvaBack(), sheet: { name: 'Larva', sub: 'En incubación', color: '#8a5a35', stats: [['Nace en', l ? (l.s === 2 ? '1 turno' : '2 turnos') : '-'], ['Resiste', CFG.larvaPoder]], desc: 'Está boca abajo: nadie sabe qué hormiga será hasta que nazca. Si una ola enemiga supera todas las larvas de la incubadora, se las lleva.' } }; }
-  if (k === 'rpower') return { front: luckBack('poder'), sheet: { name: 'Poder oculto', sub: 'Carta de poder', color: '#6f4bc4', stats: [], desc: 'Tu rival guarda esta carta en secreto y puede usarla en su turno, o al defenderse si es un «Escudo de hojas».' } };
+  if (k === 'rpower') return { front: luckBack('poder'), sheet: { name: 'Poder oculto', sub: 'Carta de poder', color: '#6f4bc4', stats: [], desc: 'Tu rival guarda esta carta de poder en secreto. Puede usar un poder por turno, o un «Escudo de hojas» al defenderse.' } };
   if (k === 'power' || k === 'luck') {
-    const key = k === 'power' ? cur().powers[+a] : a, L = LUCK[key];
-    return { front: luckCard(key), sheet: { name: L.nombre, sub: L.tipo === 'poder' ? 'Poder · se guarda' : 'Cosecha · efecto inmediato', color: L.tipo === 'poder' ? '#6f4bc4' : '#c98a12', stats: [['Copias', L.n]], desc: L.texto + '.' } };
+    const pw0 = k === 'power' ? cur().powers[+a] : null, key = pw0 ? pw0.k : a, L = LUCK[key];
+    return { front: luckCard(key), sheet: { name: L.nombre, sub: L.tipo === 'poder' ? (L.mala ? 'Poder malo · se activa al salir' : pw0 && pw0.fresh ? 'Poder · nueva: úsala desde tu próximo turno' : 'Poder · se guarda') : 'Cosecha · efecto inmediato', color: L.tipo === 'poder' ? '#6f4bc4' : '#c98a12', stats: [['Copias', L.n]], desc: L.texto + '.' } };
   }
   return null;
 }
@@ -1108,20 +1287,16 @@ function render() {
   const pos = [[], ['top'], ['left', 'right'], ['left', 'top', 'right']][others.length];
   const seats = [[v, 'bottom'], ...others.map((x, i) => [x, pos[i]])];
   const oldList = app.querySelector('.logp .lst'), scroll = oldList ? oldList.scrollTop : 0;
-  app.innerHTML = `${UI.logOpen ? logHTML() : ''}<div class="wrap">
+  app.innerHTML = `${UI.logOpen ? logHTML() : ''}<div class="game">
     <header class="top"><div class="logo">Colonia<small>LA GUERRA DE LAS REINAS</small></div>
       <span class="pill">Ronda ${S.round}</span>
       <span class="pill">Turno de <b style="color:${p.color}">${esc(p.name)}</b></span>
-      ${S.round < CFG.rondaAtaque ? `<span class="pill hint">Ataques desde la ronda ${CFG.rondaAtaque}</span>` : ''}
+      ${S.round < CFG.rondaAtaque ? `<span class="pill">Ataques desde la ronda ${CFG.rondaAtaque}</span>` : ''}
       <div class="sp"></div><button class="logbtn" data-a="log" title="Ver lo que ha pasado en la partida">📜 Bitácora<span class="n">${S.log.length}</span></button><button data-a="rules">Cómo se juega</button><button data-a="menu">Nueva partida</button></header>
-    <div class="boardgame">
-      <div class="piles">${centerHTML()}</div>
-      <div class="table ${others.length === 1 ? 'two' : ''}">
-        ${seats.map(([x, ps]) => terrHTML(x, ps) + depoHTML(x, ps)).join('')}
-        ${tableHTML(seats)}
-      </div>
+    <div class="table">
+      ${seats.map(([x, ps]) => terrHTML(x, ps) + depoHTML(x, ps)).join('')}
+      ${tableHTML(seats)}
     </div>
-    <section class="bar">${barHTML(v)}</section>
   </div>`;
   const list = app.querySelector('.logp .lst'); if (list && oldList) list.scrollTop = scroll;
   renderOverlay();
@@ -1138,28 +1313,33 @@ function logHTML() {
     <div class="lst">${html || '<div class="none">Todavía no ha pasado nada.</div>'}</div></aside>`;
 }
 
+// Panel de cada colmena: reina, pasos del turno, atacantes y obreras. El tuyo (abajo) además trae botones, mano y poderes.
+// Tocar tu reina: comprar huevo. Tocar una obrera: muralla. Arrastrar una hormiga sobre otra del mismo tipo: fusionar.
 function terrHTML(p, pos) {
-  const active = S.cur === p.id && S.winner == null, me = pos === 'bottom';
-  const fan = (arr, t) => {
-    const cards = [];
-    for (let l = 2; l >= 0; l--) for (let i = 0; i < arr[l]; i++) cards.push(antCard(t, l + 1, { cls: 'sm click', attr: `data-a="info" data-src="${t === 'A' ? 'atk' : 'def'}:${p.id}:${l}"` }));
-    return `<div class="fan ${cards.length > 7 ? 'tight' : ''}">${cards.join('') || '<span class="empty">Ninguna</span>'}</div>`;
-  };
-  const obs = Array.from({ length: p.workers }, () => antCard('O', 1, { cls: 'sm click', attr: `data-a="info" data-src="ob:${p.id}"` })).join('');
-  const powers = me ? '' : `<div class="blk"><h4>Poderes <span>${p.powers.length}</span></h4><div class="fan">${p.powers.map(() => luckBack('poder', { cls: 'sm click', attr: `data-a="info" data-src="rpower:${p.id}"` })).join('') || '<span class="empty">Ninguno</span>'}</div></div>`;
+  const active = S.cur === p.id && S.winner == null, me = pos === 'bottom', mine = me && p === cur() && myTurn();
+  const idx = PHASES.findIndex(x => x[0] === S.phase);
+  const atks = [];
+  for (let l = 2; l >= 0; l--) for (let i = 0; i < p.atk[l]; i++) atks.push(antCard('A', l + 1, { cls: 'sm click', attr: `data-a="info" data-src="atk:${p.id}:${l}"${mine ? ` data-fz="A:${l}"` : ''}` }));
+  const obs = Array.from({ length: p.workers }, () => antCard('O', 1, { cls: 'sm click', attr: `data-a="info" data-src="ob:${p.id}"` }));
+  const fan = (cards, empty) => `<div class="fan ${cards.length > 4 ? 'tight' : ''}">${cards.join('') || `<span class="empty">${empty}</span>`}</div>`;
+  const phv = `<div class="phv">${PHASES.map(([k, n], i) => `<span class="ph ${active ? (i === idx ? 'on' : i < idx ? 'done' : '') : ''}">${i + 1}. ${n}</span>`).join('')}</div>`;
+  const status = !p.alive ? 'Eliminada' : p.bot ? 'Bot' : me ? 'Tú' : 'Humano';
+  const powers = me ? '' : `<div class="blk"><h4>Poderes <span>${p.powers.length}</span></h4>${fan(p.powers.map(() => luckBack('poder', { cls: 'sm click', attr: `data-a="info" data-src="rpower:${p.id}"` })), 'Ninguno')}</div>`;
   return `<div class="terr pos-${pos} ${me ? 'me' : ''} ${active ? 'active' : ''} ${p.alive ? '' : 'dead'}" style="--pc:${p.color}">
-    <div class="flag">${esc(p.name)}<small>${!p.alive ? 'Eliminada' : p.bot ? 'Bot' : me ? 'Tu colmena' : 'Humano'}</small>${active ? '<small>jugando</small>' : ''}</div>
-    <div class="blk queenblk">${antCard('Q', 1, { cls: 'sm click', hp: p.hp, attr: `data-a="info" data-src="queen:${p.id}"` })}
+    <div class="blk queenblk"><div class="qname">${esc(p.name)}<small>${status}</small>${active ? '<small>jugando</small>' : ''}</div>
+      <div class="qrow">${antCard('Q', 1, { cls: 'sm click', hp: p.hp, attr: `data-a="info" data-src="queen:${p.id}"` })}
       <div class="stats"><div class="hearts">${Array.from({ length: CFG.vida }, (_, i) => HEART(i < p.hp)).join('')}</div>
         <div class="foodc" title="Almacén de comida">${SUGAR}${p.food}</div>
-        <div class="walls" title="Murallas">${[0, 1, 2, 3].map(i => `<span class="brick ${i < p.walls ? '' : 'off'}"></span>`).join('')}</div>
-        <div class="chips">${p.sequia ? `<span class="chip bad">Sequía ${p.sequia}</span>` : ''}${p.half ? '<span class="chip good">Compra a mitad</span>' : ''}${!me ? `<span class="chip">Mano ${p.hand.length}</span>` : ''}<span class="chip">Escudo ${shield(p)}</span></div></div></div>
-    <div class="blk"><h4>Defensoras <span>${defPow(p.def)}</span></h4>${fan(p.def, 'D')}</div>
-    <div class="blk"><h4>Atacantes <span>${atkPow(p.atk)}${!sum(p.def) && sum(p.atk) ? ` · defienden ${pw(p.atk, CFG.defAtacante)}` : ''}</span></h4>${fan(p.atk, 'A')}</div>
-    <div class="blk"><h4>Obreras <span>${p.workers}</span></h4><div class="fan ${p.workers > 7 ? 'tight' : ''}">${obs || '<span class="empty">Ninguna</span>'}</div></div>
-    ${powers}
+        <div class="walls" title="Murallas">${[0, 1, 2, 3].map(i => `<span class="brick ${i < p.walls ? '' : 'off'}"></span>`).join('')}</div></div>
+      ${pos === 'left' || pos === 'right' ? '' : chipsOf(p, me)}${mine ? wallBtn(p) : ''}</div>${pos === 'left' || pos === 'right' ? chipsOf(p, me) : ''}</div>
+    ${phv}
+    <div class="blk"><h4>Obreras <span>${p.workers}</span></h4>${fan(obs, 'Ninguna')}</div>
+    ${powers}${me ? controlsHTML(p) : ''}
   </div>`;
 }
+const chipsOf = (p, me) => `<div class="chips">${p.sequia ? `<span class="chip bad">Sequía ${p.sequia}</span>` : ''}${p.panico ? '<span class="chip bad">Pánico</span>' : ''}${p.half ? '<span class="chip good">Reina a mitad</span>' : ''}${!me ? `<span class="chip">Mano ${p.hand.length}</span>` : ''}<span class="chip">Escudo ${shield(p)}</span><span class="chip">Def. ${sum(p.def)}/${CFG.maxDef}</span><span class="chip">Atac. ${sum(p.atk)}/${CFG.maxAtk} · ${atkPow(p.atk)}</span></div>`;
+const wallOpts = p => S.phase === 'colocar' ? [3, 4, 5, 6].filter(n => canWall(p, n)) : [];
+const wallBtn = p => `<button class="wallbtn" data-a="wallBtn" ${wallOpts(p).length ? '' : 'disabled'} title="3 a 6 obreras + comida">🧱 Construir muralla</button>`;
 
 // Depósito de larvas (incubadora) en la esquina de cada jugador
 const CORNER = { top: 'c1', right: 'c2', bottom: 'c3', left: 'c4' };
@@ -1167,85 +1347,138 @@ function depoHTML(p, pos) {
   const inc = p.inc.map((l, j) => larvaBack({ cls: 'sm click', attr: `data-a="info" data-src="inc:${p.id}:${j}"`, extra: `<span class="stage">${l.s === 2 ? '1 t.' : '2 t.'}</span>` })).join('');
   return `<div class="depo ${CORNER[pos]} ${p.alive ? '' : 'dead'}" style="--pc:${p.color}">
     <h4><span class="dot"></span>Incubadora <span class="n">${p.inc.length}</span></h4>
-    <div class="fan ${p.inc.length > 3 ? 'tight' : ''}">${inc || '<span class="empty">Vacía</span>'}</div></div>`;
+    <div class="fan ${p.inc.length > 2 ? 'tight' : ''}">${inc || '<span class="empty">Vacía</span>'}</div></div>`;
 }
 
-// El tablero cuadrado: comida infinita al centro y caminos curvos hacia cada colmena
-const ROT = { bottom: 0, left: 90, top: 180, right: 270 };
-const LANES = [[250, 80], [500, -70], [750, -80]]; // [x de salida, curva]
+// El tablero, rectangular a lo ancho: al centro un gran almacén de comida infinita con los 4 mazos,
+// 3 caminos curvos por colmena (el del centro en S, para que las recolectoras queden repartidas)
+// y 6 círculos de defensoras frente a cada colmena.
+const VBW = 2200, VBH = 1000, CX = VBW / 2, CY = VBH / 2;
+const FOOD = { w: 820, h: 380 }; // rectángulo central
+// Marco de cada lado: punto medio del borde (E), hacia adentro (n) y a lo largo del borde (t).
+// Cada camino es una lista de puntos (u a lo largo del borde, w hacia adentro); termina en el borde del almacén.
+const LONG = {
+  lanes: [[[-600, 0], [-560, 130], [-400, 230], [-260, 310]], [[0, 0], [190, 80], [190, 170], [-170, 215], [-170, 270], [0, 310]], [[600, 0], [560, 130], [400, 230], [260, 310]]],
+  defs: [[-700, 88], [-805, 88], [-910, 88], [700, 88], [805, 88], [910, 88]],
+  atks: [[-470, 48], [-400, 48], [-330, 48], [-470, 112], [-400, 112], [-330, 112], [300, 48], [370, 48], [440, 48], [300, 112], [370, 112], [440, 112]],
+  walls: [[-385, 168, 115], [-265, 168, 115], [295, 168, 115], [410, 168, 115]],
+};
+const SHORT = {
+  lanes: [[[-300, 0], [-330, 260], [-240, 500], [-120, 690]], [[0, 0], [50, 230], [-50, 460], [0, 690]], [[300, 0], [330, 260], [240, 500], [120, 690]]],
+  defs: [[-205, 80], [-120, 80], [120, 80], [205, 80], [-165, 170], [165, 170]],
+  atks: [[-235, 270], [-170, 270], [-105, 270], [-235, 335], [-170, 335], [-105, 335], [105, 270], [170, 270], [235, 270], [105, 335], [170, 335], [235, 335]],
+  walls: [[-215, 400, 80], [-130, 400, 80], [130, 400, 80], [215, 400, 80]],
+};
+const SIDES = {
+  bottom: { E: [CX, VBH], n: [0, -1], t: [1, 0], ...LONG },
+  top: { E: [CX, 0], n: [0, 1], t: [-1, 0], ...LONG },
+  left: { E: [0, CY], n: [1, 0], t: [0, -1], ...SHORT },
+  right: { E: [VBW, CY], n: [-1, 0], t: [0, 1], ...SHORT },
+};
+// Curva suave que pasa por todos los puntos (Catmull-Rom) y puntos repartidos a lo largo de ella
+function smooth(pts) {
+  const seg = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || pts[i + 1];
+    seg.push([p1, [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6], p2]);
+  }
+  const f = n => n.toFixed(1);
+  const d = `M${f(pts[0][0])} ${f(pts[0][1])}` + seg.map(s => ` C${f(s[1][0])} ${f(s[1][1])} ${f(s[2][0])} ${f(s[2][1])} ${f(s[3][0])} ${f(s[3][1])}`).join('');
+  const samp = [];
+  for (const s of seg) for (let k = 0; k <= 24; k++) { const t = k / 24; samp.push([bez(s[0][0], s[1][0], s[2][0], s[3][0], t), bez(s[0][1], s[1][1], s[2][1], s[3][1], t)]); }
+  const acc = [0];
+  for (let i = 1; i < samp.length; i++) acc.push(acc[i - 1] + Math.hypot(samp[i][0] - samp[i - 1][0], samp[i][1] - samp[i - 1][1]));
+  const at = fr => { const L = acc.at(-1) * fr; const i = acc.findIndex(a => a >= L); return samp[Math.max(0, i)]; };
+  return { d, at };
+}
 const bez = (a, b, c, d, t) => { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; };
 function tableHTML(seats) {
-  const R = 160, f = n => n.toFixed(1);
+  const f = n => n.toFixed(1), v = viewer();
   let g = '';
   for (const [p, pos] of seats) {
-    const rot = ROT[pos];
+    const S0 = SIDES[pos], { E, n: N, t: T } = S0, at = (u, w) => [E[0] + T[0] * u + N[0] * w, E[1] + T[1] * u + N[1] * w];
+    const mine = p === v && p === cur() && myTurn();
+    // el almacén queda a esta distancia del borde de cada lado
+    const depth = (pos === 'left' || pos === 'right') ? CX - FOOD.w / 2 : CY - FOOD.h / 2;
     let lanes = '';
-    p.paths.forEach((n, i) => {
-      const [sx, w] = LANES[i], dx = sx - 500, dy = 500, L = Math.hypot(dx, dy);
-      const ex = 500 + R * dx / L, ey = 500 + R * dy / L;
-      const P = [[sx, 1000], [sx + w, 800], [ex + dx / L * 190 - w, ey + dy / L * 190], [ex, ey]];
-      const d = `M${f(P[0][0])} ${f(P[0][1])} C${P.slice(1).map(q => `${f(q[0])} ${f(q[1])}`).join(' ')}`;
-      const full = n === 4;
+    p.paths.forEach((cnt, i) => {
+      const pts = S0.lanes[i].map(([u, w], k, a) => at(u, k === a.length - 1 ? depth : w));
+      const { d, at: on } = smooth(pts);
+      const full = cnt === 4;
       lanes += `<path d="${d}" class="rd-edge"/><path d="${d}" class="rd ${full ? 'full' : ''}"/><path d="${d}" class="rd-dash"/>`;
-      [.14, .35, .56, .77].forEach((t, j) => {
-        const x = bez(P[0][0], P[1][0], P[2][0], P[3][0], t), y = bez(P[0][1], P[1][1], P[2][1], P[3][1], t);
-        lanes += j < n
-          ? `<g class="spot on" transform="translate(${f(x)} ${f(y)}) rotate(${-rot})" data-a="info" data-src="path:${p.id}:${i}"><title>Recolectora · camino ${i + 1}</title><circle r="34"/><g transform="scale(.5) translate(-60 -56)">${antSVG('R', 1)}</g></g>`
-          : `<g class="spot" transform="translate(${f(x)} ${f(y)})"><circle r="24"/></g>`;
+      [.16, .38, .6, .82].forEach((fr, j) => {
+        const [x, y] = on(fr);
+        lanes += j < cnt
+          ? `<g class="spot on" transform="translate(${f(x)} ${f(y)})" data-a="info" data-src="path:${p.id}:${i}"><title>Recolectora · camino ${i + 1}</title><circle r="36"/><g transform="scale(.52) translate(-60 -56)">${antSVG('R', 1)}</g></g>`
+          : `<g class="spot" ${mine && j === cnt ? `data-drop="R:${i}"` : ''} transform="translate(${f(x)} ${f(y)})"><circle r="26"/></g>`;
       });
-      const bx = bez(P[0][0], P[1][0], P[2][0], P[3][0], .93), by = bez(P[0][1], P[1][1], P[2][1], P[3][1], .93);
-      if (full) lanes += `<g class="gain" transform="translate(${f(bx)} ${f(by)}) rotate(${-rot})"><circle r="22"/><text y="8">+2</text></g>`;
-      lanes += `<g class="lno" transform="translate(${f(sx)} 975) rotate(${-rot})"><circle r="17"/><text y="6">${i + 1}</text></g>`;
+      if (full) { const [bx, by] = on(.95); lanes += `<g class="gain" transform="translate(${f(bx)} ${f(by)})"><circle r="24"/><text y="8">+2</text></g>`; }
+      const [nx, ny] = at(S0.lanes[i][0][0], 26); lanes += `<g class="lno" transform="translate(${f(nx)} ${f(ny)})"><circle r="18"/><text y="7">${i + 1}</text></g>`;
     });
-    g += `<g class="seatlanes ${p.alive ? '' : 'dead'}" style="--pc:${p.color}" transform="rotate(${rot} 500 500)">${lanes}</g>`;
+    // defensoras desplegadas: de la más fuerte a la más débil
+    const defs = [];
+    for (let l = 2; l >= 0; l--) for (let k = 0; k < p.def[l]; k++) defs.push(l);
+    S0.defs.forEach(([u, w], j) => {
+      const [x, y] = at(u, w), l = defs[j];
+      lanes += l != null
+        ? `<g class="dspot on" transform="translate(${f(x)} ${f(y)})" data-a="info" data-src="def:${p.id}:${l}"${mine ? ` data-fz="D:${l}"` : ''}><title>${antName('D', l + 1)}</title><circle r="46"/><g transform="scale(.68) translate(-60 -58)">${antSVG('D', l + 1)}</g><g class="dv" transform="translate(34 -34)"><circle r="17"/><text y="7">${CFG.defensa[l]}</text></g></g>`
+        : `<g class="dspot" ${mine && j === defs.length ? 'data-drop="D"' : ''} transform="translate(${f(x)} ${f(y)})"><circle r="40"/><path class="shd" d="M0 -18 L15 -11 Q15 8 0 18 Q-15 8 -15 -11Z"/></g>`;
+    });
+    // murallas: detrás de las atacantes (hacia el centro)
+    S0.walls.forEach(([u, w, len], j) => {
+      const [x, y] = at(u, w), horiz = N[0] === 0, W = horiz ? len : 34, H = horiz ? 34 : len;
+      lanes += `<g class="wall ${j < p.walls ? 'on' : ''}" transform="translate(${f(x)} ${f(y)})"><rect x="${-W / 2}" y="${-H / 2}" width="${W}" height="${H}" rx="6"/>${j < p.walls ? (horiz ? `<path d="M${-W / 2} 0 H${W / 2} M${-W / 6} ${-H / 2} V0 M${W / 6} ${-H / 2} V0 M0 0 V${H / 2} M${-W / 3} 0 V${H / 2} M${W / 3} 0 V${H / 2}"/>` : `<path d="M0 ${-H / 2} V${H / 2} M${-W / 2} ${-H / 6} H0 M${-W / 2} ${H / 6} H0 M0 0 H${W / 2} M0 ${-H / 3} H${W / 2} M0 ${H / 3} H${W / 2}"/>`) : ''}</g>`;
+    });
+    // atacantes desplegadas (máximo 12): de la más fuerte a la más débil
+    const atks = [];
+    for (let l = 2; l >= 0; l--) for (let k = 0; k < p.atk[l]; k++) atks.push(l);
+    S0.atks.forEach(([u, w], j) => {
+      const [x, y] = at(u, w), l = atks[j];
+      lanes += l != null
+        ? `<g class="aspot on lv${l + 1}" transform="translate(${f(x)} ${f(y)})" data-a="info" data-src="atk:${p.id}:${l}"${mine ? ` data-fz="A:${l}"` : ''}><title>${antName('A', l + 1)}</title><circle r="31"/><g transform="scale(.44) translate(-60 -58)">${antSVG('A', l + 1)}</g>${l ? `<g class="dv" transform="translate(24 -24)"><circle r="13"/><text y="6">${CFG.ataque[l]}</text></g>` : ''}</g>`
+        : `<g class="aspot" ${mine && j === atks.length ? 'data-drop="A"' : ''} transform="translate(${f(x)} ${f(y)})"><circle r="${mine && j === atks.length ? 26 : 16}"/></g>`;
+    });
+    g += `<g class="seatlanes ${p.alive ? '' : 'dead'}" style="--pc:${p.color}">${lanes}</g>`;
   }
-  return `<div class="tablero"><svg viewBox="0 0 1000 1000" class="roads">${g}</svg>
-    <div class="plaza">${MOUND}<h3>Comida infinita</h3></div></div>`;
+  const x0 = CX - FOOD.w / 2, y0 = CY - FOOD.h / 2;
+  const mound = MOUND.replace('<svg ', `<svg x="${CX - 120}" y="${CY - 120}" width="240" height="165" `);
+  const plaza = `<rect x="${x0 - 22}" y="${y0 - 22}" width="${FOOD.w + 44}" height="${FOOD.h + 44}" rx="62" fill="#c4945a55"/>
+    <rect x="${x0}" y="${y0}" width="${FOOD.w}" height="${FOOD.h}" rx="44" fill="url(#plazaG)" stroke="${INK}" stroke-width="8"/>${mound}
+    <g transform="translate(${CX} ${CY + 78})"><rect x="-130" y="-22" width="260" height="44" rx="22" fill="#f2b81f" stroke="${INK}" stroke-width="5"/><text y="11" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="30" fill="${INK}">Comida infinita</text></g>`;
+  const box = `left:${x0 / VBW * 100}%;top:${y0 / VBH * 100}%;width:${FOOD.w / VBW * 100}%;height:${FOOD.h / VBH * 100}%`;
+  return `<div class="tablero"><svg viewBox="0 0 ${VBW} ${VBH}" class="roads"><defs><radialGradient id="plazaG"><stop offset="0" stop-color="#f6dcae"/><stop offset="1" stop-color="#d9a86a"/></radialGradient></defs>${g}${plaza}</svg>
+    <div class="cpiles" style="${box}">${pilesHTML()}</div></div>`;
 }
 
-function centerHTML() {
-  const L = S.luckL.at(-1), R = S.luckR.at(-1);
-  const canLuck = myTurn() && S.phase === 'suerte';
-  const canLarva = myTurn() && (S.phase === 'larvas' || S.phase === 'colocar');
-  return `<div class="side-stack">
-      <div class="pile"><div class="stack">${L ? luckCard(L, { cls: 'md click' + (canLuck ? ' glow' : ''), attr: canLuck ? 'data-a="luck" data-s="L"' : `data-a="info" data-src="luck:${L}"` }) : luckBack('cosecha', { cls: 'md dim' })}</div><span>Suerte visible · ${S.luckL.length}</span></div>
-      <div class="pile"><div class="stack">${R ? luckBack(LUCK[R].tipo, { cls: 'md' + (canLuck ? ' click glow' : ''), attr: canLuck ? 'data-a="luck" data-s="R"' : '' }) : luckBack('cosecha', { cls: 'md dim' })}</div><span>Suerte oculta · ${S.luckR.length}</span></div>
-    </div>
-    <div class="side-stack">
-      <div class="pile"><div class="stack">${larvaBack({ cls: 'md' + (canLarva ? ' click glow' : ''), attr: canLarva ? 'data-a="larva"' : '' })}</div><span>Larvas · ${S.deck.length}<br>${canLarva ? (S.t.free ? `otra: ${CFG.larvaExtra} de comida` : '¡toma la gratis!') : ''}</span></div>
-    </div>`;
+// Mazos dentro del almacén: a la izquierda las dos de cosecha (oculta y visible), a la derecha poder y larvas
+function pilesHTML() {
+  const L = S.luckL.at(-1), Rk = S.luckR.at(-1), me = myTurn(), p = cur();
+  const canLuck = me && S.phase === 'suerte';
+  const canLarva = me; // las larvas se toman en cualquier momento del turno
+  const canBuy = me && S.phase !== 'suerte' && canBuyPower(p);
+  return `<div class="cgrp"><div class="cp">${Rk ? luckBack('cosecha', { cls: canLuck ? 'click glow' : '', attr: canLuck ? 'data-a="luckInfo" data-s="R"' : '' }) : luckBack('cosecha', { cls: 'dim' })}<span>Oculta · ${S.luckR.length}</span></div>
+    <div class="cp">${L ? luckCard(L, { cls: 'click' + (canLuck ? ' glow' : ''), attr: canLuck ? 'data-a="luckInfo" data-s="L"' : `data-a="info" data-src="luck:${L}"` }) : luckBack('cosecha', { cls: 'dim' })}<span>Visible · ${S.luckL.length}</span></div></div>
+    <div class="cgrp"><div class="cp">${luckBack('poder', { cls: (S.pdeck.length + S.pdiscard.length ? '' : 'dim') + (canBuy ? ' click glow' : ''), attr: canBuy ? 'data-a="buyPower"' : '' })}<span>Poder · ${CFG.poderPrecio} 🍪</span></div>
+    <div class="cp">${larvaBack({ cls: canLarva ? 'click glow' : '', attr: canLarva ? 'data-a="larva"' : '' })}<span>Larvas · ${S.deck.length}${canLarva ? `<br>${S.t.free ? `otra: ${CFG.larvaExtra}` : '¡gratis!'}` : ''}</span></div></div>`;
 }
 
-function barHTML(v) {
+// Tus botones del turno, tu mano y tus poderes (dentro de tu panel)
+function controlsHTML(v) {
   const p = cur();
-  const idx = PHASES.findIndex(x => x[0] === S.phase);
-  const steps = `<div class="phases">${PHASES.map(([k, n], i) => `<span class="ph ${i === idx ? 'on' : i < idx ? 'done' : ''}">${i + 1}. ${n}</span>`).join('')}</div>`;
-  if (S.curtain && !p.bot) return `${steps}<div class="actions"><div class="msg">Esperando a ${esc(p.name)}…</div></div>`;
-  let act;
-  if (S.winner != null) act = `<div class="msg">🏆 ${esc(S.players[S.winner].name)} gana la partida.</div><button class="go" data-a="menu">Nueva partida</button>`;
-  else if (p.bot) act = `<div class="msg">${esc(p.name)} está jugando su turno…</div>`;
-  else if (S.phase === 'suerte') act = `<div class="msg">Toca una carta de suerte junto al tablero. La visible la conoces; de la oculta solo ves si es cosecha (ámbar) o poder (violeta). La otra se la das a un rival.</div>`;
-  else if (S.phase === 'larvas') {
-    const qo = queenCost(p, 'R'), qa = queenCost(p, 'A');
-    act = `<div class="msg">${S.t.free ? `Toca el mazo de larvas para comprar otra (${CFG.larvaExtra} de comida), o compra un huevo de reina.` : 'Toca el mazo de larvas para tomar tu larva gratis.'}</div>
-      <div class="grp"><button data-a="buyQueen" ${!S.t.queen && p.food >= qo ? '' : 'disabled'}>Huevo de reina · ${qo} (atacante ${qa})</button></div>
-      <button class="go" data-a="next" ${S.t.free || (!S.deck.length && !S.discard.length) ? '' : 'disabled'}>Colocar →</button>`;
-  } else if (S.phase === 'colocar') {
-    const fz = ['A', 'D'].map(k => Object.keys(RECIPES).filter(r => canFuse(p, k, r)).map(r => `<button class="sm" data-a="fuse" data-k="${k}" data-r="${r}">${k === 'A' ? 'Atacantes' : 'Defensoras'}: ${RECIPES[r].txt}</button>`).join('')).join('');
-    const wl = p.walls < CFG.maxMurallas ? [3, 4, 5, 6].filter(n => p.workers >= n).map(n => `<button class="sm" data-a="wall" data-n="${n}" ${canWall(p, n) ? '' : 'disabled'}>Muralla: ${n} obreras + ${wallCost(n)}</button>`).join('') : '';
-    const qo = queenCost(p, 'R'), qa = queenCost(p, 'A');
-    act = `<div class="msg">Toca cartas de tu mano y elige «Colocar» (${S.t.slots} ${plural(S.t.slots, 'colocación', 'colocaciones')}). Las fusiones necesitan una carta bajada en este turno. Aún puedes comprar larvas en el mazo de larvas (${CFG.larvaExtra} de comida).</div>
-      <div class="grp"><button class="sm" data-a="buyQueen" ${!S.t.queen && p.food >= qo ? '' : 'disabled'}>Huevo de reina · ${qo} (atacante ${qa})</button></div>
-      ${fz ? `<div class="grp">${fz}</div>` : ''}${wl ? `<div class="grp">${wl}</div>` : ''}
-      <button class="go" data-a="next">${canAttack(p) ? 'Atacar →' : 'Terminar turno'}</button>`;
-  } else act = attackHTML(p);
+  let act = '';
+  if (S.winner != null) act = `<button class="go" data-a="menu">Nueva partida</button>`;
+  else if (S.curtain && !p.bot) act = `<span class="msg">Esperando a ${esc(p.name)}…</span>`;
+  else if (p !== v || p.bot) act = `<span class="msg">${esc(p.name)} está jugando…</span>`;
+  else if (S.phase === 'colocar') act = `<button class="go" data-a="next">${canAttack(p) ? 'Atacar →' : 'Terminar turno'}</button>`;
+  else if (S.phase === 'atacar') act = `<button class="go" data-a="reopenAtk">Preparar ataque</button>`;
   const mine = v === p && myTurn();
-  const hand = v.hand.map((t, i) => antCard(t, 1, { cls: 'md click', attr: `data-a="info" data-src="hand:${i}"` })).join('');
-  const powers = v.powers.map((k, i) => luckCard(k, { cls: 'md click', text: false, attr: mine ? `data-a="info" data-src="power:${i}"` : `data-a="info" data-src="luck:${k}"` })).join('');
-  return `${steps}<div class="actions">${act}</div>
-    <div class="trays"><div><h4>Mano · ${v.hand.length}</h4><div class="cards">${hand || '<span class="empty">Vacía. Las larvas llegan a la mano al nacer.</span>'}</div></div>
-    <div><h4>Poderes · ${v.powers.length}</h4><div class="cards">${powers || '<span class="empty">Sin cartas de poder.</span>'}</div></div></div>`;
+  const hand = v.hand.map((t, i) => antCard(t, 1, { cls: 'click', attr: `data-a="info" data-src="hand:${i}"${mine && S.phase === 'colocar' ? ` data-hand="${i}"` : ''}` }));
+  const powers = v.powers.map((x, i) => luckCard(x.k, { cls: 'click', text: false, extra: x.fresh ? '<span class="nuevo">Nueva</span>' : '', attr: mine ? `data-a="info" data-src="power:${i}"` : `data-a="info" data-src="luck:${x.k}"` }));
+  return `<div class="acts">${act}</div>
+    <div class="tray"><h4>Mano · ${v.hand.length}</h4><div class="cards ${hand.length > 5 ? 'tight' : ''}">${hand.join('') || '<span class="empty">Vacía</span>'}</div></div>
+    <div class="tray"><h4>Poderes · ${v.powers.length}${S.t.powerUsed && p === v ? ' · ya usaste uno' : ''}</h4><div class="cards ${powers.length > 4 ? 'tight' : ''}">${powers.join('') || '<span class="empty">Ninguno</span>'}</div></div>`;
 }
+
 
 function attackHTML(p) {
   const A = UI.atk, q = S.players[A.rival];
@@ -1255,14 +1488,13 @@ function attackHTML(p) {
     ${[0, 1, 2].filter(l => p.atk[l]).map(l => `<div class="stepper"><span class="lv">${lv[l]}</span>
       <button class="sm" data-a="step" data-w="${wi}" data-l="${l}" data-d="-1" ${w[l] ? '' : 'disabled'}>−</button><span class="v">${w[l]}</span>
       <button class="sm" data-a="step" data-w="${wi}" data-l="${l}" data-d="1" ${used(l) < p.atk[l] ? '' : 'disabled'}>+</button></div>`).join('')}</div>`).join('');
-  const splits = [['dividir2', 2], ['dividir3', 3]].filter(([k]) => p.powers.includes(k));
-  return `<div style="display:flex;flex-direction:column;gap:6px;width:100%">
-    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><b>Atacar a:</b>${rivalsOf(p).map(r => `<button class="sm ${r.id === A.rival ? 'go' : ''}" data-a="rival" data-id="${r.id}">${esc(r.name)} · ♥${r.hp}</button>`).join('')}
-      ${splits.length ? `<b style="margin-left:10px">Olas:</b><button class="sm ${A.waves.length === 1 ? 'go' : ''}" data-a="split" data-n="1">Una</button>${splits.map(([k, n]) => `<button class="sm ${A.waves.length === n ? 'go' : ''}" data-a="split" data-n="${n}">${LUCK[k].nombre} (${n})</button>`).join('')}` : ''}</div>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start"><div class="waves">${waves}</div>
-      <div class="defn">Escudo de ${esc(q.name)}: ${shieldTxt(q)} = <b>${shield(q)}</b><br>
-      Detrás, 4 cartas boca abajo: reina (pierde lo que llegue) · incubadora (${q.inc.length} larvas = ${CFG.larvaPoder * q.inc.length}) · caminos (el más largo, ${Math.max(...q.paths)}) · almacén (${q.food} de comida)</div></div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="sm" data-a="allin">Todas a la ola 1</button><button class="go" data-a="attack">¡Atacar!</button><button data-a="end">No atacar y terminar</button></div></div>`;
+  const splits = S.t.powerUsed ? [] : [['dividir2', 2], ['dividir3', 3]].filter(([k]) => usable(p, k));
+  return `<h3 class="atkq">¿A quién atacas?</h3><div class="rivals">${rivalsOf(p).map(r => `<div class="rival ${r.id === A.rival ? 'on' : ''}" style="--pc:${r.color}" data-a="rival" data-id="${r.id}">${antCard('Q', 1, { cls: 'md', hp: r.hp })}<b>${esc(r.name)}</b><span>♥ ${r.hp} · escudo ${shield(r)}</span><span>defensoras ${sum(r.def)} · murallas ${r.walls}</span>${r.id === A.rival ? '<em>¡A esta!</em>' : ''}</div>`).join('')}</div>
+    <div class="row">
+      ${splits.length ? `<b>Olas:</b><button class="${A.waves.length === 1 ? 'go' : ''}" data-a="split" data-n="1">Una</button>${splits.map(([k, n]) => `<button class="${A.waves.length === n ? 'go' : ''}" data-a="split" data-n="${n}">${LUCK[k].nombre} (${n})</button>`).join('')}` : ''}</div>
+    <div class="row" style="align-items:flex-start"><div class="waves">${waves}</div>
+      <div class="defn">Escudo de ${esc(q.name)}: ${shieldTxt(q)} = <b>${shield(q)}</b><br>Objetivos: reina · incubadora (${q.inc.length}) · caminos (${Math.max(...q.paths)}) · almacén (${q.food})</div></div>
+    <div class="row"><button data-a="allin">Todas a la ola 1</button><button class="go" data-a="attack">¡Atacar!</button><button data-a="end">No atacar y terminar</button></div>`;
 }
 
 function setupHTML() {
@@ -1287,9 +1519,9 @@ const RULES = `<div class="rules">
 <h3>Preparación</h3><p>Cada colonia empieza con ${CFG.comida} de comida, 2 recolectoras en su primer camino y 2 obreras.</p>
 <h3>Tu turno</h3><ol>
 <li><b>Inicio (automático):</b> las larvas avanzan y las de «1 t.» nacen en tu mano. Recibes ${CFG.comidaTurno} de comida gratis, más ${CFG.comidaCamino} por cada camino completo.</li>
-<li><b>Suerte:</b> toma la carta visible o la oculta; la otra va al rival que elijas. Las de <b>cosecha</b> se aplican al instante. Las de <b>poder</b> se guardan en secreto y se usan en tu turno.</li>
-<li><b>Larvas:</b> toca el mazo para tomar 1 larva gratis; cada larva más cuesta ${CFG.larvaExtra}. También puedes comprar 1 huevo de reina por turno: eliges la hormiga y va directo a tu mano por ${CFG.reina} de comida (${CFG.reinaAtacante} si es atacante). Puedes seguir comprando larvas y el huevo de reina durante la fase de colocar.</li>
-<li><b>Colocar:</b> baja hasta ${CFG.colocar} hormigas (3 o 4 con las cartas «Marcha de tres» y «Gran marcha»). Fusiona y construye murallas sin gastar colocaciones.</li>
+<li><b>Suerte:</b> toma la carta de cosecha visible (esquina de arriba a la derecha del tablero) o la oculta (arriba a la izquierda); la otra va al rival que elijas. Se aplican al instante: hay buenas y malas.</li>
+<li><b>Larvas (en cualquier momento de tu turno):</b> toca el mazo de larvas para tomar 1 gratis; cada larva más cuesta ${CFG.larvaExtra}. Si terminas el turno sin tomarla, tu larva gratis llega sola a la incubadora. También puedes comprar 1 huevo de reina por turno (toca tu reina): eliges la hormiga y va directo a tu mano por ${CFG.reina} de comida (${CFG.reinaAtacante} si es atacante).</li>
+<li><b>Colocar:</b> arrastra las hormigas de tu mano al tablero, todas las que quieras. Ojo: en la mano están a salvo, pero en el tablero pueden morir. Recolectoras a los caminos, defensoras a sus ${CFG.maxDef} círculos y atacantes a sus ${CFG.maxAtk} bolitas (máximo ${CFG.maxDef} defensoras y ${CFG.maxAtk} atacantes desplegadas). Para <b>fusionar</b>, arrastra una hormiga del tablero sobre otra del mismo tipo. Para construir <b>murallas</b>, usa el botón «Construir muralla» junto a tu reina: las murallas se ven en el tablero detrás de tus atacantes.</li>
 <li><b>Atacar (desde la ronda ${CFG.rondaAtaque}):</b> una ola por turno.</li></ol>
 <p><b>Vender:</b> desde la fase de larvas, toca una hormiga tuya y véndela por la mitad de lo que cuesta: normal ${CFG.venta[0]}, nivel 2 ${CFG.venta[1]}, súper ${CFG.venta[2]}.</p>
 <h3>Hormigas</h3><table><tr><th>Nivel</th><th>Receta</th><th>Ataque</th><th>Defensa</th></tr>
@@ -1308,9 +1540,11 @@ const RULES = `<div class="rules">
 <li>Solo el saldo que pasa el escudo llega al objetivo. Lo que sobra vuelve como atacantes normales (en el almacén vuelve la mitad).</li>
 <li><b>Sin defensa:</b> si el rival no tiene a nadie que lo defienda ni murallas y la ola gana contra la reina, la incubadora o el almacén, tus atacantes vuelven intactas a tu colmena.</li>
 <li><b>Todo ataque cuesta:</b> siempre pierdes al menos tu atacante más débil de la ola, aunque no haya habido enfrentamiento.</li></ol>
-<p>La «Emboscada» también respeta a las defensoras: si el rival tiene defensoras normales, cae sobre una de ellas.</p>
-<h3>Cartas de poder</h3><ul>${Object.values(LUCK).filter(l => l.tipo === 'poder').map(l => `<li><b>${l.nombre} (${l.n}):</b> ${l.texto}.</li>`).join('')}</ul>
-<h3>Cartas de cosecha</h3><ul>${Object.values(LUCK).filter(l => l.tipo === 'cosecha').map(l => `<li><b>${l.nombre} (${l.n}):</b> ${l.texto}.</li>`).join('')}</ul></div>`;
+
+<h3>Cartas de poder</h3><p>Tienen su propio mazo (esquina de abajo a la izquierda del tablero). Se consiguen de tres formas: <b>completando un camino</b> de 4 recolectoras (1 carta cada vez que se completa), <b>comprándola</b> por ${CFG.poderPrecio} de comida en cualquier momento de tu turno, o con el «Mapa del tesoro». Las <b>buenas</b> se guardan en secreto: una carta nueva no se puede usar hasta tu siguiente turno y solo puedes usar <b>un poder por turno</b> (el «Escudo de hojas» se usa al defenderte y no cuenta para ese límite). Las <b>malas</b> se activan en el acto contra quien las saca.</p>
+<p><b>Buenas:</b></p><ul>${Object.values(LUCK).filter(l => l.tipo === 'poder' && !l.mala).map(l => `<li><b>${l.nombre} (${l.n}):</b> ${l.texto}.</li>`).join('')}</ul>
+<p><b>Malas:</b></p><ul>${Object.values(LUCK).filter(l => l.tipo === 'poder' && l.mala).map(l => `<li><b>${l.nombre} (${l.n}):</b> ${l.texto}.</li>`).join('')}</ul>
+<h3>Cartas de cosecha</h3><ul>${Object.values(LUCK).filter(l => l.tipo === 'cosecha').map(l => `<li><b>${l.nombre} (${l.n})${l.mala ? ' · mala' : ''}:</b> ${l.texto}.</li>`).join('')}</ul></div>`;
 
 function renderOverlay() {
   const ov = document.getElementById('ov');
@@ -1351,12 +1585,26 @@ function renderOverlay() {
       const l = k === 'atk' || k === 'def' ? +I.src.split(':')[2] : 0;
       acts.push(`<button data-a="sell" data-src="${I.src}">Vender por ${CFG.venta[l]}</button>`);
     }
-    if (mine && k === 'power' && p.powers[+a] !== 'escudo') acts.push(`<button class="go" data-a="power" data-i="${a}">Usar ahora</button>`);
+    if (mine && k === 'queen' && +a === p.id && S.phase === 'colocar') {
+      const qo = queenCost(p, 'R');
+      acts.push(`<button class="go" data-a="buyQueen" ${!S.t.queen && p.food >= qo ? '' : 'disabled'}>${S.t.queen ? 'Ya compraste un huevo este turno' : `Comprar huevo de reina · ${qo} (atacante ${queenCost(p, 'A')})`}</button>`);
+    }
+    if (mine && k === 'ob' && +a === p.id && S.phase === 'colocar' && p.walls < CFG.maxMurallas)
+      acts.push(...[3, 4, 5, 6].filter(n => p.workers >= n).map(n => `<button data-a="wall" data-n="${n}" ${canWall(p, n) ? '' : 'disabled'}>Muralla: ${n} obreras + ${wallCost(n)} de comida</button>`));
+    if (mine && k === 'power' && p.powers[+a] && p.powers[+a].k !== 'escudo') {
+      const x = p.powers[+a], why = x.fresh ? 'Es nueva: úsala desde tu próximo turno' : S.t.powerUsed ? 'Ya usaste un poder este turno' : '';
+      acts.push(why ? `<button disabled>${why}</button>` : `<button class="go" data-a="power" data-i="${a}">Usar ahora</button>`);
+    }
     ov.innerHTML = `<div class="ov" data-a="closeInfo"><div class="dlg" style="text-align:center;max-width:380px" onclick="event.stopPropagation()">
       <div class="flip"><div class="in"><div class="face">${I.d.front}</div><div class="rev">${sheetHTML(I.d.sheet)}</div></div></div>
       <div class="info-acts">${acts.join('')}<button data-a="closeInfo">Cerrar</button></div></div></div>`;
     ov.querySelector('.dlg').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) act(b.dataset.a, b.dataset); });
     requestAnimationFrame(() => requestAnimationFrame(() => { const f = ov.querySelector('.flip'); if (f) setTimeout(() => f.classList.add('on'), 250); }));
+    return;
+  }
+  // Preparar el ataque: en una ventana
+  if (S && S.winner == null && !S.curtain && !busy && !cur().bot && S.phase === 'atacar' && UI.atk && !UI.atkHidden) {
+    ov.innerHTML = `<div class="ov"><div class="dlg atkdlg"><h2>Preparar ataque</h2>${attackHTML(cur())}<div class="row" style="margin-top:6px"><button data-a="hideAtk">Ver el tablero</button></div></div></div>`;
     return;
   }
   if (S && S.winner != null && !UI.winSeen) {
@@ -1388,9 +1636,9 @@ async function humanLuck(side) {
   if (rival == null) return;
   const { mine, other, dp } = chooseLuck(side, rival);
   render();
-  const hidden = side === 'L' && LUCK[other].tipo === 'poder';
-  await ask('Cartas de suerte', `<div class="res news">${luckCard(mine, { cls: 'md' })}<div>Te quedas con <b>${LUCK[mine].nombre}</b>.<br>${LUCK[mine].tipo === 'poder' ? 'Se guarda en tus poderes.' : `${LUCK[mine].texto}.`}${chipsHTML(dp, 'En tu colmena:')}</div></div>
-    <div class="res">${hidden ? luckBack('poder', { cls: 'md' }) : luckCard(other, { cls: 'md' })}<div>${esc(S.players[rival].name)} recibe ${hidden ? 'una <b>carta de poder</b> secreta.' : `<b>${LUCK[other].nombre}</b>.`}</div></div>`, [{ label: 'Seguir', value: 1, cls: 'go' }], false);
+  const hidden = false; // al repartir se muestra también lo que le tocó al rival
+  await ask('Cartas de cosecha', `<div class="res news">${luckCard(mine, { cls: 'md' })}<div>Te quedas con <b>${LUCK[mine].nombre}</b>.<br>${LUCK[mine].texto}.${chipsHTML(dp, 'En tu colmena:')}</div></div>
+    <div class="res">${luckCard(other, { cls: 'md' })}<div>${esc(S.players[rival].name)} recibe ${side === 'L' ? 'la carta oculta: ' : ''}<b>${LUCK[other].nombre}</b>: ${LUCK[other].texto.toLowerCase()}.</div></div>`, [{ label: 'Seguir', value: 1, cls: 'go' }], false);
   render();
 }
 async function humanQueen() {
@@ -1402,10 +1650,38 @@ async function humanQueen() {
   const t = await ask('Huevo de reina', '<p>Eliges la hormiga en secreto y va directo a tu mano: puedes colocarla en este mismo turno.</p>', opts);
   if (t && buyQueen(t)) render();
 }
+async function luckPreview(side) {
+  const L = S.luckL.at(-1);
+  const card = side === 'L' ? luckCard(L, { cls: 'md' }) : luckBack('cosecha', { cls: 'md' });
+  const txt = side === 'L' ? `<b>${LUCK[L].nombre}</b>: ${LUCK[L].texto}.${LUCK[L].mala ? ' <b>Es una carta mala.</b>' : ''}` : 'Es la carta <b>oculta</b>: nadie sabe qué es hasta que se reparte. Puede ser buena o mala.';
+  const ok = await ask(side === 'L' ? 'Cosecha visible' : 'Cosecha oculta', `<div class="res news">${card}<div>${txt}<br><small>La otra carta se la das a un rival.</small></div></div>`, [{ label: 'Elegir esta', value: 1, cls: 'go' }]);
+  if (ok) humanLuck(side);
+}
+async function humanWall() {
+  const p = cur(), o = wallOpts(p);
+  if (!o.length) return;
+  let n = o[0];
+  if (o.length > 1) {
+    n = await ask('Construir muralla', '<p>Con más obreras gastas menos comida.</p>', o.map(k => ({ label: `${k} obreras + ${wallCost(k)} de comida`, value: k, html: antCard('O', 1, { cls: 'sm' }) })));
+    if (!n) return;
+  }
+  buildWall(n); render();
+}
+async function humanBuyPower() {
+  const p = cur();
+  if (!canBuyPower(p)) return toast(`Una carta de poder cuesta ${CFG.poderPrecio} de comida.`);
+  const ok = await ask('¿Comprar una carta de poder?', `<div class="res">${luckBack('poder', { cls: 'md' })}<div>Cuesta <b>${CFG.poderPrecio} de comida</b>. Sale boca abajo del mazo de poder: si es buena la guardas (podrás usarla desde tu próximo turno); si es mala, se activa en el acto contra ti.</div></div>`,
+    [{ label: `Sí, comprar por ${CFG.poderPrecio}`, value: 1, cls: 'go' }]);
+  if (!ok) return;
+  buyPower(); render(); flushNews();
+}
 async function humanPower(i) {
-  const p = cur(), key = p.powers[i];
+  const p = cur(), x = p.powers[i]; if (!x) return;
+  const key = x.k;
   const sel = (title, opts) => ask(title, '', opts);
-  const done = m => { if (m) toast(m); render(); };
+  const done = m => { if (m) toast(m); render(); flushNews(); };
+  if (x.fresh) return toast('Esta carta es nueva: podrás usarla desde tu próximo turno.');
+  if (S.t.powerUsed) return toast('Ya usaste un poder este turno: solo se puede uno por turno.');
   if (key === 'dividir2' || key === 'dividir3') return toast('Esta carta se usa en la fase de ataque: elige cuántas olas.');
   if (key === 'escudo') return toast('Esta carta se usa sola: cuando un rival te ataque, te preguntaré si quieres usarla.', 4000);
   if (key === 'marcha3' || key === 'marcha4') {
@@ -1417,23 +1693,46 @@ async function humanPower(i) {
     if (p.half) return toast('Ya tienes una compra a mitad de precio lista.');
     return done(usePowerKey(p, key, {}));
   }
-  if (key === 'larvas2' || key === 'larvas3') return done(usePowerKey(p, key, {}));
-  if (key === 'aguijon' || key === 'sequia' || key === 'robar') {
-    const r = await chooseRival(p, key === 'aguijon' ? '¿A qué reina picas?' : key === 'sequia' ? '¿A quién le mandas la sequía?' : '¿A quién le robas larvas?');
+  if (key === 'refuerzo') {
+    if (sum(p.def) >= CFG.maxDef) return toast(`Ya tienes ${CFG.maxDef} defensoras en el tablero.`);
+    if (!available('D')) return toast('No quedan defensoras en el mazo.');
+    return done(usePowerKey(p, key, {}));
+  }
+  if (key === 'murallabarro') { if (p.walls >= CFG.maxMurallas) return toast('Tu muralla ya está completa.'); return done(usePowerKey(p, key, {})); }
+  if (key === 'larvas2' || key === 'larvas3' || key === 'mapa' || key === 'legion') return done(usePowerKey(p, key, {}));
+  const RQ = { aguijon: '¿A qué reina picas?', sequia: '¿A quién le mandas la sequía?', robar: '¿A quién le robas larvas?', nube: '¿Sobre quién haces llover?',
+    robocomida: '¿A quién le robas comida?', desercion: '¿De quién se pasa una atacante?', panico: '¿A quién le lanzas la feromona de pánico?', espia: '¿A quién espías?' };
+  if (RQ[key]) {
+    const r = await chooseRival(p, RQ[key]);
     if (r == null) return;
-    if (key === 'robar' && !S.players[r].inc.length) return toast('Esa colonia no tiene larvas.');
-    return done(usePowerKey(p, key, { rival: r }));
+    const q = S.players[r];
+    if (key === 'robar' && !q.inc.length) return toast('Esa colonia no tiene larvas.');
+    if (key === 'desercion' && !q.atk[0]) return toast('Esa colonia no tiene atacantes normales.');
+    const m = usePowerKey(p, key, { rival: r });
+    if (key === 'espia') {
+      render();
+      await ask(`La colonia de ${esc(q.name)}`, `<p><b>Mano (${q.hand.length}):</b></p><div class="opts">${q.hand.map(t => antCard(t, 1, { cls: 'sm' })).join('') || 'Vacía'}</div>
+        <p style="margin-top:8px"><b>Poderes (${q.powers.length}):</b></p><div class="opts">${q.powers.map(y => luckCard(y.k, { cls: 'sm', text: false })).join('') || 'Ninguno'}</div>`, [{ label: 'Listo', value: 1, cls: 'go' }], false);
+    }
+    return done(m);
   }
   if (key === 'emboscada') {
     const r = await chooseRival(p, '¿A qué colonia emboscas?'); if (r == null) return;
     const o = ambushOptions(S.players[r]);
-    if (!o.length) return toast('Esa colonia no tiene hormigas normales.');
-    const tg = await sel('¿Qué hormiga eliminas?', o.map(x => ({ label: x.label, value: x, html: antCard(x.k, 1, { cls: 'sm' }) })));
+    if (!o.length) return toast('Esa colonia no tiene hormigas que no sean súper.');
+    const tg = await sel('¿Qué hormiga matas?', o.map(y => ({ label: y.label, value: y, html: antCard(y.k, (y.l || 0) + 1, { cls: 'sm' }) })));
     if (tg) done(usePowerKey(p, key, { rival: r, target: tg }));
     return;
   }
+  if (key === 'langostas') {
+    const r = await chooseRival(p, '¿Sobre qué colonia cae la plaga?'); if (r == null) return;
+    const q = S.players[r], n = { R: foragers(q), O: q.workers, A: sum(q.atk), D: sum(q.def) };
+    const t = await sel('¿Qué tipo de hormiga se come la plaga?', ['R', 'O', 'A', 'D'].map(t => ({ label: `${TIPO[t]}s · ${n[t]}`, value: t, disabled: !n[t], html: antCard(t, 1, { cls: 'sm' }) })));
+    if (t) done(usePowerKey(p, key, { rival: r, type: t }));
+    return;
+  }
   if (key === 'trampa') {
-    const rs = rivalsOf(p).filter(x => x.atk[2] || x.def[2]);
+    const rs = rivalsOf(p).filter(r => r.atk[2] || r.def[2]);
     if (!rs.length) return toast('Ningún rival tiene súper hormigas todavía.');
     const opts = rs.flatMap(r => [['atk', 'A'], ['def', 'D']].filter(([k]) => r[k][2]).map(([k, t]) => ({ label: `${esc(r.name)}: súper ${t === 'A' ? 'atacante' : 'defensora'}`, value: { rival: r.id, target: k }, html: antCard(t, 3, { cls: 'sm' }) })));
     const v = await sel('¿Qué súper atrapas?', opts);
@@ -1450,7 +1749,7 @@ async function humanPower(i) {
 }
 function startAttackUI(p) {
   const r = rivalsOf(p).sort((a, b) => a.hp - b.hp)[0];
-  UI.atk = { rival: r.id, waves: [p.atk.slice()] };
+  UI.atk = { rival: r.id, waves: [p.atk.slice()] }; UI.atkHidden = false;
 }
 async function humanAttack() {
   const p = cur(), A = UI.atk, q = S.players[A.rival];
@@ -1459,7 +1758,7 @@ async function humanAttack() {
   if (A.waves.length > 1) {
     if (waves.length < 2) return toast('Reparte tus atacantes en al menos 2 olas, o ataca con una sola.');
     const key = A.waves.length === 2 ? 'dividir2' : 'dividir3';
-    p.powers.splice(p.powers.indexOf(key), 1); S.luckDiscard.push(key);
+    takePow(p, key); S.t.powerUsed = true;
   }
   busy = true;
   await attackFlow(p, q, waves);
@@ -1492,16 +1791,20 @@ async function act(a, d) {
   switch (a) {
     case 'luck': return humanLuck(d.s);
     case 'larva': if (!takeLarva()) toast(S.t.free ? `Necesitas ${CFG.larvaExtra} de comida.` : 'No quedan larvas.'); break;
-    case 'buyQueen': return humanQueen();
+    case 'buyQueen': UI.info = null; renderOverlay(); return humanQueen();
+    case 'hideAtk': UI.atkHidden = true; break;
+    case 'reopenAtk': UI.atkHidden = false; break;
+    case 'buyPower': return humanBuyPower();
+    case 'luckInfo': return luckPreview(d.s);
+    case 'wallBtn': return humanWall();
     case 'next':
-      if (S.phase === 'larvas') S.phase = 'colocar';
-      else if (S.phase === 'colocar') { if (canAttack(p)) { S.phase = 'atacar'; startAttackUI(p); } else return endTurn(); }
+      if (S.phase === 'colocar') { if (canAttack(p)) { S.phase = 'atacar'; startAttackUI(p); } else return endTurn(); }
       break;
     case 'place': UI.info = null; place(+d.i); break;
     case 'sell': { UI.info = null; const g = sell(d.src); if (g) toast(`Vendiste una hormiga por ${g} de comida.`); break; }
     case 'power': UI.info = null; renderOverlay(); return humanPower(+d.i);
     case 'fuse': fuse(d.k, d.r); break;
-    case 'wall': buildWall(+d.n); break;
+    case 'wall': UI.info = null; buildWall(+d.n); break;
     case 'rival': UI.atk.rival = +d.id; break;
     case 'split': { const n = +d.n; UI.atk.waves = Array.from({ length: n }, (_, i) => i === 0 ? p.atk.slice() : [0, 0, 0]); break; }
     case 'allin': UI.atk.waves = UI.atk.waves.map((_, i) => i === 0 ? p.atk.slice() : [0, 0, 0]); break;
@@ -1510,6 +1813,7 @@ async function act(a, d) {
     case 'end': return endTurn();
   }
   render();
+  flushNews();
 }
 
 document.addEventListener('click', e => {
@@ -1521,11 +1825,98 @@ document.addEventListener('click', e => {
     return;
   }
   if (e.target.closest('#ov .dlg') && UI.info) return; // la ficha maneja sus propios botones
+  if (UI.dragEnd && Date.now() - UI.dragEnd < 350) return; // venía de arrastrar para fusionar
   const b = e.target.closest('[data-a]');
   if (!b || b.disabled) return;
   act(b.dataset.a, b.dataset);
 });
 document.addEventListener('input', e => { if (e.target.matches('.seat input')) UI.setup.seats[+e.target.dataset.i].name = e.target.value; });
+// Fusionar arrastrando: suelta una atacante sobre otra atacante (o una defensora sobre otra defensora del tablero)
+let drag = null;
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest('[data-fz],[data-hand]');
+  if (!el || !S || !myTurn()) return;
+  const hand = el.dataset.hand != null;
+  drag = { el, hand, src: hand ? el.dataset.hand : el.dataset.fz, x: e.clientX, y: e.clientY, on: false, ghost: null, over: null };
+});
+document.addEventListener('pointermove', e => {
+  if (!drag) return;
+  if (!drag.on) {
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
+    drag.on = true;
+    let html;
+    if (drag.hand) { drag.t = cur().hand[+drag.src]; html = antCard(drag.t, 1, { cls: 'md' }); document.getElementById('app').classList.add('drag' + drag.t); }
+    else { const [k, l] = drag.src.split(':'); html = antCard(k, +l + 1, { cls: 'md' }); }
+    drag.ghost = document.createElement('div'); drag.ghost.className = 'ghost'; drag.ghost.innerHTML = html;
+    document.body.appendChild(drag.ghost);
+  }
+  const s = (UI.scale || 1) * 1.1;
+  drag.ghost.style.transform = `translate(${e.clientX}px,${e.clientY}px) rotate(${UI.rot ? 90 : 0}deg) scale(${s}) translate(-50%,-50%)`;
+  const under = document.elementFromPoint(e.clientX, e.clientY);
+  let t = null;
+  if (drag.hand) t = under?.closest(`[data-drop^="${drag.t}"]`) || under?.closest('.tablero');
+  else { t = under?.closest('[data-fz]'); if (t === drag.el) t = null; }
+  if (drag.over && drag.over !== t) drag.over.classList.remove('fz-over', 'drop-over');
+  drag.over = t;
+  if (t) t.classList.add(drag.hand ? 'drop-over' : 'fz-over');
+});
+function endDrag(e) {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (!d.on) return;
+  d.ghost.remove(); if (d.over) d.over.classList.remove('fz-over', 'drop-over');
+  document.getElementById('app').classList.remove('dragR', 'dragO', 'dragA', 'dragD');
+  UI.dragEnd = Date.now(); // evita que el soltar cuente como clic
+  if (e.type !== 'pointerup' || !d.over) return;
+  if (d.hand) dropFromHand(+d.src, d.t, d.over.dataset.drop);
+  else tryFuse(d.src, d.over.dataset.fz);
+}
+// Bajar una hormiga de la mano arrastrándola al tablero (a su bolita, o a cualquier parte del tablero)
+function dropFromHand(i, t, spot) {
+  const p = cur();
+  if (S.phase !== 'colocar') return toast('Las hormigas se bajan en la fase de colocar.');
+  if (!canPlace(p, t)) return toast(t === 'D' ? `Ya tienes ${CFG.maxDef} defensoras en el tablero.` : t === 'A' ? `Ya tienes ${CFG.maxAtk} atacantes en el tablero.` : t === 'R' ? 'Tus 3 caminos ya están completos.' : 'No se puede colocar.');
+  const lane = spot && spot.startsWith('R:') ? +spot.slice(2) : null;
+  place(i, lane); render(); flushNews();
+}
+document.addEventListener('pointerup', endDrag);
+document.addEventListener('pointercancel', endDrag);async function tryFuse(a, b) {
+  const [k, l1] = a.split(':'), [k2, l2] = b.split(':');
+  const name = k === 'A' ? 'atacantes' : 'defensoras', p = cur();
+  if (k !== k2) return toast('Solo se fusionan hormigas del mismo tipo.');
+  if (S.phase !== 'colocar') return toast('Las fusiones se hacen en la fase de colocar.');
+  if (fuseBudget(k) <= 0) return toast(`Para fusionar ${name} necesitas haber bajado una ${k === 'A' ? 'atacante' : 'defensora'} de tu mano en este turno.`, 4000);
+  const lv = [+l1, +l2].sort().join('');
+  const arr = k === 'A' ? p.atk : p.def;
+  let opts = lv === '00' ? ['n2', 'sup5'] : lv === '01' ? ['sup21'] : [];
+  if (!opts.length) return toast(lv.includes('2') ? 'Una súper ya no se puede fusionar más.' : 'Dos de nivel 2 se fusionan con una normal: arrastra una normal sobre una de nivel 2.', 4000);
+  opts = opts.filter(r => RECIPES[r].ok(arr));
+  if (!opts.length) return toast(lv === '01' ? 'Para una súper necesitas 2 de nivel 2 y 1 normal.' : 'Necesitas 2 normales.');
+  let r = opts[0];
+  if (opts.length > 1) {
+    r = await ask(`Fusionar ${name}`, '', [
+      { label: '2 normales → nivel 2', value: 'n2', html: antCard(k, 2, { cls: 'sm' }) },
+      { label: '5 normales → súper', value: 'sup5', html: antCard(k, 3, { cls: 'sm' }) }]);
+    if (!r) return;
+  }
+  fuse(k, r); render();
+  toast(`¡Fusión! ${RECIPES[r].txt}.`);
+}
+// Siempre horizontal: el escenario de 1440×810 se escala a la pantalla; si el teléfono está vertical, se dibuja acostado.
+function fit() {
+  const root = document.getElementById('root'), sc = document.getElementById('scaler');
+  const vw = innerWidth, vh = innerHeight, rot = vh > vw;
+  const aw = rot ? vh : vw, ah = rot ? vw : vh;
+  root.style.width = aw + 'px'; root.style.height = ah + 'px';
+  root.style.transform = rot ? `translate(${vw}px,0) rotate(90deg)` : '';
+  root.classList.toggle('short', ah < 600);
+  const s = Math.min(aw / 1440, ah / 810);
+  UI.scale = s; UI.rot = rot;
+  sc.style.transform = `translate(${(aw - 1440 * s) / 2}px,${(ah - 810 * s) / 2}px) scale(${s})`;
+}
+addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 200));
+fit();
+try { screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {}); } catch (e) {}
 render();
 // App instalable: funciona sin internet una vez abierta
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
