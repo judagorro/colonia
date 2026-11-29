@@ -1,0 +1,17 @@
+{
+  "name": "Colonia · La guerra de las reinas",
+  "short_name": "Colonia",
+  "description": "Juego de cartas de hormigas: junta comida, incuba larvas y derriba a las reinas rivales.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#7d4a26",
+  "theme_color": "#7d4a26",
+  "lang": "es",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
