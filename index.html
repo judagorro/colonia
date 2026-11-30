@@ -181,6 +181,10 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
 .dragR [data-drop^="R"]>circle,.dragD [data-drop="D"]>circle,.dragA [data-drop="A"]>circle{stroke:var(--gold)!important;stroke-width:7!important;stroke-dasharray:none!important;fill:#f2b81f44!important}
 .drop-over>circle{fill:#f2b81fcc!important}
 .wallbtn{padding:2px 7px!important;font-size:11px!important;border-radius:8px!important;box-shadow:0 2px 0 var(--ink)!important;align-self:center}
+.atkbtn{background:#ef7a64!important;color:#fff!important;font-family:var(--display)!important;text-shadow:1px 1px 0 #0006}
+.glowbtn{animation:glowb 1.4s ease-in-out infinite}@keyframes glowb{50%{box-shadow:0 2px 0 var(--ink),0 0 0 4px var(--gold),0 0 16px var(--gold)}}
+.flip{cursor:pointer;margin-bottom:6px}.flip-hint{font-size:11px;opacity:.7;margin-top:2px}
+.sheet{overflow:auto}
 .acts{display:flex;flex-direction:column;gap:5px;justify-content:center;align-items:stretch;min-width:110px}
 .acts .msg{font-size:11px;opacity:.75;max-width:130px}
 .acts button{padding:4px 10px;font-size:12.5px;border-radius:9px;box-shadow:0 2px 0 var(--ink)}
@@ -250,6 +254,7 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
 .defn{font-size:12px;line-height:1.5}
 
 /* Ventanas */
+.ov.curtain{background:#2b160c} /* opaca: no deja ver la mano del siguiente jugador */
 .ov{position:fixed;inset:0;background:#1a0c05c2;display:grid;place-items:center;z-index:50;padding:16px;animation:fade .2s}
 @keyframes fade{from{opacity:0}}
 .dlg{background:var(--cream);border:3px solid var(--ink);border-radius:22px;box-shadow:0 8px 0 #0006;max-width:min(780px,96%);max-height:100%;overflow:auto;padding:16px 18px}
@@ -357,9 +362,9 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
 'use strict';
 /* ===================== Reglas y números ===================== */
 const CFG = {
-  vida: 10, comida: 8, comidaTurno: 2, comidaCamino: 2, colocar: 2, rondaAtaque: 3,
+  vida: 8, comida: 8, comidaTurno: 2, comidaCamino: 2, colocar: 2, rondaAtaque: 3,
   mazo: { R: 26, O: 14, A: 32, D: 14 },
-  ataque: [1, 3, 8], defensa: [2, 5, 12], defAtacante: [1, 2, 4], corazon: 2, venta: [2, 4, 8], larvaPoder: 2,
+  ataque: [1, 3, 8], defensa: [2, 4, 8], defAtacante: [1, 2, 4], corazon: 2, venta: [2, 4, 8], larvaPoder: 2,
   larvaExtra: 2, reina: 4, reinaAtacante: 6, muralla: 5, maxMurallas: 4, sequia: 3,
   poderPrecio: 5, maxDef: 6, maxAtk: 12,
 };
@@ -435,7 +440,7 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const plural = (n, a, b) => n === 1 ? a : b;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-let S = null, busy = false;
+let S = null, busy = false, GID = 0; // GID: número de partida, para que un turno viejo no siga jugando en una partida nueva
 const UI = { setup: { n: 2, seats: [{ name: 'Jugador 1', bot: false }, { name: BOTNAMES[1], bot: true }, { name: BOTNAMES[2], bot: true }, { name: BOTNAMES[3], bot: true }] }, modal: null, atk: null, attack: null, info: null, toastT: 0, winSeen: false };
 
 /* ===================== Estado ===================== */
@@ -507,7 +512,7 @@ function newGame() {
       hp: CFG.vida, food: CFG.comida, hand: [], powers: [], inc: [], paths: [0, 0, 0], workers: 0, atk: [0, 0, 0], def: [0, 0, 0], walls: 0,
       alive: true, half: false, sequia: 0, panico: false, news: [] })),
     deck, discard: [], luckL: luck.filter((_, i) => i % 2 === 0), luckR: luck.filter((_, i) => i % 2 === 1), luckDiscard: [], pdeck, pdiscard: [],
-    round: 1, cur: 0, phase: 'suerte', t: {}, winner: null, curtain: false, lastHuman: null, log: [],
+    round: 1, cur: 0, phase: 'suerte', t: {}, winner: null, curtain: false, lastHuman: null, log: [], gid: ++GID,
   };
   UI.logOpen = false;
   for (const p of S.players) {
@@ -544,7 +549,8 @@ function startTurn() {
   S.lastStart = { born, food };
   log(`Empieza su turno: +${food} de comida${born.length ? ` · ${plural(born.length, 'nace 1 hormiga', `nacen ${born.length} hormigas`)} en su mano` : ''}${p.sequia ? ' · sequía activa' : ''}.`);
   ensureLuck();
-  S.phase = (S.luckL.length && S.luckR.length) ? 'suerte' : 'colocar';
+  // turno libre: cosecha, colocar y atacar en el orden que quieras
+  S.phase = 'colocar'; S.t.luck = !(S.luckL.length && S.luckR.length);
   if (!p.bot) {
     S.curtain = humans().filter(x => x.alive).length > 1 && S.lastHuman !== p.id;
     S.lastHuman = p.id;
@@ -587,7 +593,7 @@ function chooseLuck(side, rivalId) {
   const say = (x, k) => `${x.name} recibe «${LUCK[k].nombre}»: ${LUCK[k].texto.toLowerCase()}.`;
   log(`Toma una carta de suerte y le da la otra a ${q.name}. ${say(p, mine)} ${say(q, other)}`);
   checkWin();
-  S.phase = 'colocar';
+  S.t.luck = true;
   return { mine, other, dp };
 }
 function receive(p, key) {
@@ -748,7 +754,7 @@ function buildWall(n) {
   log(`Construye un bloque de muralla con ${n} obreras y ${wallCost(n)} de comida.`);
   p.workers -= n; discardN('O', n); p.food -= wallCost(n); p.walls++;
 }
-const canSell = () => S.phase !== 'suerte';
+const canSell = () => true;
 function sell(src) {
   const p = cur(), [k, a, b] = src.split(':');
   let gain = 0;
@@ -839,6 +845,8 @@ function applyWave(p, q, cards, r) {
   if (r.steal) { q.food -= r.steal; p.food += r.steal; txt.push(`Roba ${r.steal} de comida.`); }
   if (r.counter) { p.food -= r.counter; q.food += r.counter; txt.push(`${q.name} le roba ${r.counter} de comida a ${p.name}.`); }
   if (r.surv) r.surv = Math.min(r.surv, CFG.maxAtk - sum(p.atk)); // máximo 12 atacantes en la mesa
+  // las que vuelven salen del mazo (no se crean de la nada): si no quedan atacantes en el mazo, vuelven menos
+  if (r.surv) { let n = 0; while (n < r.surv && takeType('A')) n++; r.surv = n; }
   if (r.surv) { p.atk[0] += r.surv; txt.push(`${plural(r.surv, 'Vuelve', 'Vuelven')} ${r.surv} ${plural(r.surv, 'atacante normal', 'atacantes normales')}.`); }
   if (r.intact) txt.push(`No había quién defendiera: el ataque cuesta 1 atacante ${names[low]}${sum(cards) > 1 ? ' y las demás vuelven intactas a su colmena' : ''}.`);
   return txt.join(' ');
@@ -880,8 +888,9 @@ async function shieldCheck(p, q, waves) {
   return true;
 }
 async function attackFlow(p, q, waves) {
-  const watch = !p.bot || !q.bot;
-  if (await shieldCheck(p, q, waves)) { UI.attack = null; S.t.attacked = true; render(); return; }
+  const watch = !p.bot || !q.bot, g = S.gid, gone = () => !S || S.gid !== g;
+  const blocked = await shieldCheck(p, q, waves); if (gone()) return;
+  if (blocked) { UI.attack = null; S.t.attacked = true; render(); return; }
   for (let wi = 0; wi < waves.length; wi++) {
     if (!q.alive) break;
     const W = atkPow(waves[wi]);
@@ -891,6 +900,7 @@ async function attackFlow(p, q, waves) {
     let idx;
     if (p.bot) { await sleep(watch ? 1300 : 0); idx = Math.floor(rnd() * 4); }
     else idx = await new Promise(res => { UI.attack.pick = res; });
+    if (gone()) return;
     const r = resolve(p, q, order[idx], W, CFG.ataque[[0, 1, 2].find(l => waves[wi][l] > 0)]);
     const bp = snap(p), bq = snap(q);
     const text = applyWave(p, q, waves[wi], r);
@@ -900,6 +910,7 @@ async function attackFlow(p, q, waves) {
     Object.assign(UI.attack, { stage: 'reveal', chosen: idx, text, win: !r.lost && r.rest > 0 && !r.empty, killed: !q.alive });
     render();
     if (watch) await new Promise(res => { UI.attack.next = res; });
+    if (gone()) return;
   }
   UI.attack = null;
   S.t.attacked = true;
@@ -1042,22 +1053,23 @@ function botPowers(p) {
 }
 async function botTurn() {
   busy = true;
-  const p = cur(), pause = humans().length ? 700 : 0;
-  await sleep(pause);
-  if (S.phase === 'suerte') {
+  const p = cur(), pause = humans().length ? 700 : 0, g = S.gid;
+  const gone = () => !S || S.gid !== g; // se empezó otra partida mientras el bot jugaba
+  await sleep(pause); if (gone()) return;
+  if (!S.t.luck) {
     const L = S.luckL.at(-1);
     const q = strongest(p);
     chooseLuck(LUCK[L].mala ? 'R' : 'L', q.id);
-    render(); await flushNews(); await sleep(pause);
+    render(); await flushNews(); await sleep(pause); if (gone()) return;
   }
-  if (S.winner == null) { const ms = botPowers(p); if (ms.length && humans().length) { toast(ms.join(' '), 4000); render(); await flushNews(); await sleep(pause * 1.5); } render(); }
+  if (S.winner == null) { const ms = botPowers(p); if (ms.length && humans().length) { toast(ms.join(' '), 4000); render(); await flushNews(); await sleep(pause * 1.5); if (gone()) return; } render(); }
   if (S.winner == null) {
     takeLarva();
     const need = botNeed(p);
     if (p.food >= queenCost(p, need) && available(need)) buyQueen(need);
     while (p.food >= CFG.larvaExtra + 5 && p.inc.length < 4 && p.hand.length + p.inc.length < 7 && takeLarva());
     if (p.food >= CFG.poderPrecio + 7) buyPower();
-    S.phase = 'colocar'; render(); await flushNews(); await sleep(pause);
+    S.phase = 'colocar'; render(); await flushNews(); await sleep(pause); if (gone()) return;
     for (;;) {
       let done = false;
       for (const t of ['D', 'R', 'A', 'O']) {
@@ -1070,12 +1082,12 @@ async function botTurn() {
     if (p.walls < 2) { const n = Math.min(p.workers, 6); if (n >= 3 && canWall(p, n)) buildWall(n); }
     // lo que ya no se puede bajar (caminos llenos, 6 defensoras) se vende
     for (let i = p.hand.length - 1; i >= 0; i--) if (!canPlace(p, p.hand[i])) sell('hand:' + i);
-    render(); await flushNews(); await sleep(pause);
+    render(); await flushNews(); await sleep(pause); if (gone()) return;
     if (canAttack(p)) {
       let a = botChoose(p);
       // con un ejército grande, ataca aunque la cuenta no salga perfecta: al rival con menos escudo
       if (!a && atkPow(p.atk) >= 10) { const q = rivalsOf(p).sort((x, y) => shield(x) - shield(y))[0]; if (q && atkPow(p.atk) > shield(q)) a = { q, cards: p.atk.slice() }; }
-      if (a) { S.phase = 'atacar'; render(); await attackFlow(p, a.q, [a.cards]); }
+      if (a) { S.phase = 'atacar'; render(); await attackFlow(p, a.q, [a.cards]); if (gone()) return; }
     }
   }
   busy = false;
@@ -1254,7 +1266,7 @@ function infoFor(src) {
   const ant = (t, l) => ({ front: antCard(t, l, t === 'Q' ? { hp: p.hp } : {}), sheet: { name: antName(t, l), sub: t === 'Q' ? 'La reina' : `Hormiga · ${l === 3 ? 'súper' : 'nivel ' + l}`, color: TCOLOR[t],
     stats: (t === 'A' ? [['Ataque', CFG.ataque[l - 1]]] : t === 'D' ? [['Defensa', CFG.defensa[l - 1]]] : t === 'Q' ? [['Vida', p.hp]] : []).concat(t === 'Q' ? [] : [['Venta', CFG.venta[l - 1]]]),
     desc: DESC[t] + (l === 1 && (t === 'A' || t === 'D') ? ' Fusiones: 2 normales → nivel 2; 5 normales, o 2 de nivel 2 + 1 normal → súper.' : '') } });
-  if (k === 'hand') return ant(cur().hand[+a], 1);
+  if (k === 'hand') { const t = viewer().hand[+a]; return t ? ant(t, 1) : null; } // tu mano, aunque sea el turno de otro
   if (k === 'path') return ant('R', 1);
   if (k === 'ob') return ant('O', 1);
   if (k === 'atk') return ant('A', +b + 1);
@@ -1322,7 +1334,7 @@ function terrHTML(p, pos) {
   for (let l = 2; l >= 0; l--) for (let i = 0; i < p.atk[l]; i++) atks.push(antCard('A', l + 1, { cls: 'sm click', attr: `data-a="info" data-src="atk:${p.id}:${l}"${mine ? ` data-fz="A:${l}"` : ''}` }));
   const obs = Array.from({ length: p.workers }, () => antCard('O', 1, { cls: 'sm click', attr: `data-a="info" data-src="ob:${p.id}"` }));
   const fan = (cards, empty) => `<div class="fan ${cards.length > 4 ? 'tight' : ''}">${cards.join('') || `<span class="empty">${empty}</span>`}</div>`;
-  const phv = `<div class="phv">${PHASES.map(([k, n], i) => `<span class="ph ${active ? (i === idx ? 'on' : i < idx ? 'done' : '') : ''}">${i + 1}. ${n}</span>`).join('')}</div>`;
+
   const status = !p.alive ? 'Eliminada' : p.bot ? 'Bot' : me ? 'Tú' : 'Humano';
   const powers = me ? '' : `<div class="blk"><h4>Poderes <span>${p.powers.length}</span></h4>${fan(p.powers.map(() => luckBack('poder', { cls: 'sm click', attr: `data-a="info" data-src="rpower:${p.id}"` })), 'Ninguno')}</div>`;
   return `<div class="terr pos-${pos} ${me ? 'me' : ''} ${active ? 'active' : ''} ${p.alive ? '' : 'dead'}" style="--pc:${p.color}">
@@ -1332,7 +1344,7 @@ function terrHTML(p, pos) {
         <div class="foodc" title="Almacén de comida">${SUGAR}${p.food}</div>
         <div class="walls" title="Murallas">${[0, 1, 2, 3].map(i => `<span class="brick ${i < p.walls ? '' : 'off'}"></span>`).join('')}</div></div>
       ${pos === 'left' || pos === 'right' ? '' : chipsOf(p, me)}${mine ? wallBtn(p) : ''}</div>${pos === 'left' || pos === 'right' ? chipsOf(p, me) : ''}</div>
-    ${phv}
+
     <div class="blk"><h4>Obreras <span>${p.workers}</span></h4>${fan(obs, 'Ninguna')}</div>
     ${powers}${me ? controlsHTML(p) : ''}
   </div>`;
@@ -1453,9 +1465,9 @@ function tableHTML(seats) {
 // Mazos dentro del almacén: a la izquierda las dos de cosecha (oculta y visible), a la derecha poder y larvas
 function pilesHTML() {
   const L = S.luckL.at(-1), Rk = S.luckR.at(-1), me = myTurn(), p = cur();
-  const canLuck = me && S.phase === 'suerte';
+  const canLuck = me && !S.t.luck;
   const canLarva = me; // las larvas se toman en cualquier momento del turno
-  const canBuy = me && S.phase !== 'suerte' && canBuyPower(p);
+  const canBuy = me && canBuyPower(p);
   return `<div class="cgrp"><div class="cp">${Rk ? luckBack('cosecha', { cls: canLuck ? 'click glow' : '', attr: canLuck ? 'data-a="luckInfo" data-s="R"' : '' }) : luckBack('cosecha', { cls: 'dim' })}<span>Oculta · ${S.luckR.length}</span></div>
     <div class="cp">${L ? luckCard(L, { cls: 'click' + (canLuck ? ' glow' : ''), attr: canLuck ? 'data-a="luckInfo" data-s="L"' : `data-a="info" data-src="luck:${L}"` }) : luckBack('cosecha', { cls: 'dim' })}<span>Visible · ${S.luckL.length}</span></div></div>
     <div class="cgrp"><div class="cp">${luckBack('poder', { cls: (S.pdeck.length + S.pdiscard.length ? '' : 'dim') + (canBuy ? ' click glow' : ''), attr: canBuy ? 'data-a="buyPower"' : '' })}<span>Poder · ${CFG.poderPrecio} 🍪</span></div>
@@ -1469,8 +1481,7 @@ function controlsHTML(v) {
   if (S.winner != null) act = `<button class="go" data-a="menu">Nueva partida</button>`;
   else if (S.curtain && !p.bot) act = `<span class="msg">Esperando a ${esc(p.name)}…</span>`;
   else if (p !== v || p.bot) act = `<span class="msg">${esc(p.name)} está jugando…</span>`;
-  else if (S.phase === 'colocar') act = `<button class="go" data-a="next">${canAttack(p) ? 'Atacar →' : 'Terminar turno'}</button>`;
-  else if (S.phase === 'atacar') act = `<button class="go" data-a="reopenAtk">Preparar ataque</button>`;
+  else act = `<button class="atkbtn" data-a="atk">⚔️ Atacar</button><button class="go ${S.t.luck ? 'glowbtn' : ''}" data-a="end" ${S.t.luck ? '' : 'disabled title="Primero elige una carta de cosecha"'}>Terminar turno</button>`;
   const mine = v === p && myTurn();
   const hand = v.hand.map((t, i) => antCard(t, 1, { cls: 'click', attr: `data-a="info" data-src="hand:${i}"${mine && S.phase === 'colocar' ? ` data-hand="${i}"` : ''}` }));
   const powers = v.powers.map((x, i) => luckCard(x.k, { cls: 'click', text: false, extra: x.fresh ? '<span class="nuevo">Nueva</span>' : '', attr: mine ? `data-a="info" data-src="power:${i}"` : `data-a="info" data-src="luck:${x.k}"` }));
@@ -1494,14 +1505,14 @@ function attackHTML(p) {
       ${splits.length ? `<b>Olas:</b><button class="${A.waves.length === 1 ? 'go' : ''}" data-a="split" data-n="1">Una</button>${splits.map(([k, n]) => `<button class="${A.waves.length === n ? 'go' : ''}" data-a="split" data-n="${n}">${LUCK[k].nombre} (${n})</button>`).join('')}` : ''}</div>
     <div class="row" style="align-items:flex-start"><div class="waves">${waves}</div>
       <div class="defn">Escudo de ${esc(q.name)}: ${shieldTxt(q)} = <b>${shield(q)}</b><br>Objetivos: reina · incubadora (${q.inc.length}) · caminos (${Math.max(...q.paths)}) · almacén (${q.food})</div></div>
-    <div class="row"><button data-a="allin">Todas a la ola 1</button><button class="go" data-a="attack">¡Atacar!</button><button data-a="end">No atacar y terminar</button></div>`;
+    <div class="row"><button data-a="allin">Todas a la ola 1</button><button class="go" data-a="attack">¡Atacar!</button><button data-a="cancelAtk">Cancelar</button></div>`;
 }
 
 function setupHTML() {
   const st = UI.setup;
   return `<div class="wrap"><div class="setup">
     <div><div class="big-logo">Colonia<small>LA GUERRA DE LAS REINAS</small></div>
-      <div class="hero" style="margin-top:34px">${antCard('A', 3, { cls: 'lg' })}${antCard('Q', 1, { cls: 'lg', hp: 10 })}${antCard('D', 2, { cls: 'lg' })}</div></div>
+      <div class="hero" style="margin-top:34px">${antCard('A', 3, { cls: 'lg' })}${antCard('Q', 1, { cls: 'lg', hp: CFG.vida })}${antCard('D', 2, { cls: 'lg' })}</div></div>
     <div class="panel">
       <h2 style="font-size:26px">Nueva partida</h2>
       <p style="margin:6px 0 10px">Junta comida, incuba larvas, fusiona hormigas y derriba a las reinas rivales. Gana la última reina en pie.</p>
@@ -1517,7 +1528,7 @@ function setupHTML() {
 const RULES = `<div class="rules">
 <p><b>Objetivo:</b> ser la última jugadora con la reina viva. Cada reina tiene ${CFG.vida} de vida.</p>
 <h3>Preparación</h3><p>Cada colonia empieza con ${CFG.comida} de comida, 2 recolectoras en su primer camino y 2 obreras.</p>
-<h3>Tu turno</h3><ol>
+<h3>Tu turno</h3><p>Haz estas cosas <b>en el orden que quieras</b>: elegir una carta de cosecha (obligatorio), bajar hormigas de tu mano y atacar (opcional, una vez por turno). «Terminar turno» se activa cuando ya elegiste tu cosecha.</p><ol>
 <li><b>Inicio (automático):</b> las larvas avanzan y las de «1 t.» nacen en tu mano. Recibes ${CFG.comidaTurno} de comida gratis, más ${CFG.comidaCamino} por cada camino completo.</li>
 <li><b>Suerte:</b> toma la carta de cosecha visible (esquina de arriba a la derecha del tablero) o la oculta (arriba a la izquierda); la otra va al rival que elijas. Se aplican al instante: hay buenas y malas.</li>
 <li><b>Larvas (en cualquier momento de tu turno):</b> toca el mazo de larvas para tomar 1 gratis; cada larva más cuesta ${CFG.larvaExtra}. Si terminas el turno sin tomarla, tu larva gratis llega sola a la incubadora. También puedes comprar 1 huevo de reina por turno (toca tu reina): eliges la hormiga y va directo a tu mano por ${CFG.reina} de comida (${CFG.reinaAtacante} si es atacante).</li>
@@ -1537,7 +1548,7 @@ const RULES = `<div class="rules">
 <li><b>Incubadora:</b> cada larva vale ${CFG.larvaPoder}. Si las igualas o superas, te las llevas todas; si no, tus atacantes mueren.</li>
 <li><b>Caminos:</b> atacas su camino más largo. Si lo igualas o superas, lo destruyes y robas 1 de comida por punto sobrante.</li>
 <li><b>Almacén:</b> robas 1 de comida por punto que llega.</li></ul></li>
-<li>Solo el saldo que pasa el escudo llega al objetivo. Lo que sobra vuelve como atacantes normales (en el almacén vuelve la mitad).</li>
+<li>Solo el saldo que pasa el escudo llega al objetivo. Lo que sobra vuelve como atacantes normales (en el almacén vuelve la mitad), tomadas del mazo de larvas: si ya no quedan atacantes en el mazo, vuelven menos.</li>
 <li><b>Sin defensa:</b> si el rival no tiene a nadie que lo defienda ni murallas y la ola gana contra la reina, la incubadora o el almacén, tus atacantes vuelven intactas a tu colmena.</li>
 <li><b>Todo ataque cuesta:</b> siempre pierdes al menos tu atacante más débil de la ola, aunque no haya habido enfrentamiento.</li></ol>
 
@@ -1596,15 +1607,17 @@ function renderOverlay() {
       acts.push(why ? `<button disabled>${why}</button>` : `<button class="go" data-a="power" data-i="${a}">Usar ahora</button>`);
     }
     ov.innerHTML = `<div class="ov" data-a="closeInfo"><div class="dlg" style="text-align:center;max-width:380px" onclick="event.stopPropagation()">
-      <div class="flip"><div class="in"><div class="face">${I.d.front}</div><div class="rev">${sheetHTML(I.d.sheet)}</div></div></div>
+      <div class="flip"><div class="in"><div class="face">${I.d.front}</div><div class="rev">${sheetHTML(I.d.sheet)}</div></div></div><div class="flip-hint">Toca la carta para darle la vuelta</div>
       <div class="info-acts">${acts.join('')}<button data-a="closeInfo">Cerrar</button></div></div></div>`;
-    ov.querySelector('.dlg').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) act(b.dataset.a, b.dataset); });
-    requestAnimationFrame(() => requestAnimationFrame(() => { const f = ov.querySelector('.flip'); if (f) setTimeout(() => f.classList.add('on'), 250); }));
+    const dlg = ov.querySelector('.dlg');
+    dlg.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && dlg.contains(b) && !b.disabled) act(b.dataset.a, b.dataset); });
+    // la carta solo se voltea si la tocas
+    const fl = ov.querySelector('.flip'); if (fl) fl.addEventListener('click', () => fl.classList.toggle('on'));
     return;
   }
   // Preparar el ataque: en una ventana
-  if (S && S.winner == null && !S.curtain && !busy && !cur().bot && S.phase === 'atacar' && UI.atk && !UI.atkHidden) {
-    ov.innerHTML = `<div class="ov"><div class="dlg atkdlg"><h2>Preparar ataque</h2>${attackHTML(cur())}<div class="row" style="margin-top:6px"><button data-a="hideAtk">Ver el tablero</button></div></div></div>`;
+  if (S && S.winner == null && !S.curtain && !busy && !cur().bot && UI.atk) {
+    ov.innerHTML = `<div class="ov"><div class="dlg atkdlg"><h2>Preparar ataque</h2>${attackHTML(cur())}</div></div>`;
     return;
   }
   if (S && S.winner != null && !UI.winSeen) {
@@ -1614,7 +1627,7 @@ function renderOverlay() {
   }
   if (S && S.curtain && S.winner == null && !cur().bot) {
     const p = cur();
-    ov.innerHTML = `<div class="ov"><div class="dlg" style="text-align:center"><h2 style="color:${p.color}">Turno de ${esc(p.name)}</h2><p>Pasa el dispositivo. Los demás, ¡no miren la mano!</p>
+    ov.innerHTML = `<div class="ov curtain"><div class="dlg" style="text-align:center"><h2 style="color:${p.color}">Turno de ${esc(p.name)}</h2><p>Pasa el dispositivo. Los demás, ¡no miren la mano!</p>
       <div style="margin:12px 0;display:flex;justify-content:center">${antCard('Q', 1, { cls: 'lg', hp: p.hp })}</div><button class="go" data-a="curtain">Ver mi colmena</button></div></div>`;
     return;
   }
@@ -1761,10 +1774,12 @@ async function humanAttack() {
     takePow(p, key); S.t.powerUsed = true;
   }
   busy = true;
+  UI.atk = null;
+  const g = S.gid;
   await attackFlow(p, q, waves);
+  if (!S || S.gid !== g) return;
   busy = false;
-  if (S.winner != null) return render();
-  endTurn();
+  render(); flushNews(); // después de atacar sigues tu turno: puedes colocar, elegir cosecha o terminar
 }
 
 async function act(a, d) {
@@ -1792,14 +1807,15 @@ async function act(a, d) {
     case 'luck': return humanLuck(d.s);
     case 'larva': if (!takeLarva()) toast(S.t.free ? `Necesitas ${CFG.larvaExtra} de comida.` : 'No quedan larvas.'); break;
     case 'buyQueen': UI.info = null; renderOverlay(); return humanQueen();
-    case 'hideAtk': UI.atkHidden = true; break;
-    case 'reopenAtk': UI.atkHidden = false; break;
+    case 'cancelAtk': UI.atk = null; break;
     case 'buyPower': return humanBuyPower();
     case 'luckInfo': return luckPreview(d.s);
     case 'wallBtn': return humanWall();
-    case 'next':
-      if (S.phase === 'colocar') { if (canAttack(p)) { S.phase = 'atacar'; startAttackUI(p); } else return endTurn(); }
-      break;
+    case 'atk': {
+      const why = S.t.attacked ? 'Ya atacaste en este turno (un ataque por turno).' : S.round < CFG.rondaAtaque ? `Los ataques empiezan en la ronda ${CFG.rondaAtaque} (ahora es la ${S.round}).` : S.t.panico ? 'La feromona de pánico no te deja atacar en este turno.' : !atkPow(p.atk) ? 'No tienes atacantes en el tablero: arrastra atacantes de tu mano a sus bolitas.' : !rivalsOf(p).length ? 'No quedan rivales.' : '';
+      if (why) { toast(why, 4000); return; }
+      startAttackUI(p); break;
+    }
     case 'place': UI.info = null; place(+d.i); break;
     case 'sell': { UI.info = null; const g = sell(d.src); if (g) toast(`Vendiste una hormiga por ${g} de comida.`); break; }
     case 'power': UI.info = null; renderOverlay(); return humanPower(+d.i);
@@ -1810,7 +1826,7 @@ async function act(a, d) {
     case 'allin': UI.atk.waves = UI.atk.waves.map((_, i) => i === 0 ? p.atk.slice() : [0, 0, 0]); break;
     case 'step': { const w = UI.atk.waves[+d.w], l = +d.l; w[l] = Math.max(0, w[l] + +d.d); const tot = sum(UI.atk.waves.map(x => x[l])); if (tot > p.atk[l]) w[l] -= tot - p.atk[l]; break; }
     case 'attack': return humanAttack();
-    case 'end': return endTurn();
+    case 'end': if (!S.t.luck) return toast('Primero elige una carta de cosecha (visible u oculta).'); UI.atk = null; return endTurn();
   }
   render();
   flushNews();
