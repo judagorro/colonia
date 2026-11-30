@@ -363,7 +363,7 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
 /* ===================== Reglas y números ===================== */
 const CFG = {
   vida: 8, comida: 8, comidaTurno: 2, comidaCamino: 2, colocar: 2, rondaAtaque: 3,
-  mazo: { R: 26, O: 14, A: 32, D: 14 },
+  mazo: { R: 48, O: 14, A: 32, D: 14 },
   ataque: [1, 3, 8], defensa: [2, 4, 8], defAtacante: [1, 2, 4], corazon: 2, venta: [2, 4, 8], larvaPoder: 2,
   larvaExtra: 2, reina: 4, reinaAtacante: 6, muralla: 5, maxMurallas: 4, sequia: 3,
   poderPrecio: 5, maxDef: 6, maxAtk: 12,
@@ -381,6 +381,8 @@ const LUCK = {
   nido:      { tipo: 'cosecha', n: 3, nombre: 'Nido abandonado', texto: 'Encuentras una larva y la pones a incubar' },
   reclutas:  { tipo: 'cosecha', n: 4, nombre: 'Reclutas', texto: 'Llegan 2 atacantes a tu mano' },
   soleado:   { tipo: 'cosecha', n: 3, nombre: 'Día soleado', texto: 'Tus caminos completos vuelven a dar su comida' },
+  exploradoras: { tipo: 'cosecha', n: 4, nombre: 'Exploradoras', texto: 'Llegan 2 recolectoras a tu mano' },
+  guardianas:{ tipo: 'cosecha', n: 4, nombre: 'Guardianas', texto: 'Llega 1 defensora a tu mano' },
   despensa:  { tipo: 'cosecha', mala: true, n: 4, nombre: 'Despensa rota', texto: '−3 de comida' },
   moho:      { tipo: 'cosecha', mala: true, n: 2, nombre: 'Plaga de moho', texto: '−5 de comida' },
   pisoton:   { tipo: 'cosecha', mala: true, n: 3, nombre: 'Pisotón', texto: 'Pierdes 1 bloque de muralla' },
@@ -412,6 +414,7 @@ const LUCK = {
   larvas3:   { tipo: 'poder', n: 1, nombre: 'Puesta triple', texto: 'Pones 3 larvas nuevas a incubar' },
   dividir2:  { tipo: 'poder', n: 2, nombre: 'Ataque en pinza', texto: 'Divide tu ataque en 2 olas' },
   dividir3:  { tipo: 'poder', n: 1, nombre: 'Ataque en abanico', texto: 'Divide tu ataque en 3 olas' },
+  directo:   { tipo: 'poder', n: 2, nombre: 'Asalto real', texto: 'Al atacar: tu ola salta todas las defensas y va directo a la reina, pero hace la mitad del daño' },
   escudo:    { tipo: 'poder', n: 3, nombre: 'Escudo de hojas', texto: 'Cuando te ataquen: detiene todo el ataque y las atacantes vuelven a su colmena' },
   tormenta:  { tipo: 'poder', mala: true, n: 4, nombre: 'Tormenta', texto: 'Cada camino tuyo pierde 2 recolectoras' },
   hongo:     { tipo: 'poder', mala: true, n: 4, nombre: 'Hongo en la colmena', texto: 'Mueren 3 hormigas tuyas al azar' },
@@ -425,6 +428,7 @@ const TARGETS = {
 };
 const COLORS = ['#d84a35', '#2f7fd0', '#5b9e2f', '#c78a12'];
 const BOTNAMES = ['Hormiguita', 'Don Grano', 'Capitana Miga', 'Reina Azúcar'];
+const COSECHA_PRIMERO = 'Primero elige tu carta de cosecha: es lo primero de cada turno.';
 const PHASES = [['suerte', 'Suerte'], ['colocar', 'Colocar'], ['atacar', 'Atacar']];
 
 /* ===================== Utilidades ===================== */
@@ -525,19 +529,26 @@ function draw() {
   if (!S.deck.length) { S.deck = shuffle(S.discard); S.discard = []; }
   return S.deck.pop();
 }
+// Reserva garantizada: 4 jugadores × 3 caminos × 4 espacios
+const ESPACIOS_R = 4 * 3 * 4;
+function stockR() {
+  for (let n = ESPACIOS_R - sum(S.players.map(foragers)) - countType('R'); n > 0; n--) S.discard.push('R');
+}
 function takeType(t) {
+  if (t === 'R') stockR();
   let i = S.deck.indexOf(t);
   if (i < 0 && S.discard.includes(t)) { S.deck.push(...S.discard); S.discard = []; shuffle(S.deck); i = S.deck.indexOf(t); }
   if (i < 0) return false;
   S.deck.splice(i, 1); shuffle(S.deck); return true;
 }
-const available = t => S.deck.filter(x => x === t).length + S.discard.filter(x => x === t).length;
+const countType = t => S.deck.filter(x => x === t).length + S.discard.filter(x => x === t).length;
+const available = t => { if (t === 'R') stockR(); return countType(t); };
 function discardN(t, n) { for (let i = 0; i < n; i++) S.discard.push(t); }
 
 /* ===================== Turno ===================== */
 function startTurn() {
   const p = cur();
-  S.t = { slots: CFG.colocar, limit: CFG.colocar, pA: 0, pD: 0, fA: 0, fD: 0, queen: false, attacked: false, free: false, powerUsed: false, panico: p.panico };
+  S.t = { slots: CFG.colocar, limit: CFG.colocar, pA: 0, pD: 0, fA: 0, fD: 0, attacked: false, free: false, powerUsed: false, panico: p.panico };
   p.panico = false;
   for (const x of p.powers) x.fresh = false; // las cartas del turno pasado ya se pueden usar
   UI.atk = null;
@@ -549,7 +560,7 @@ function startTurn() {
   S.lastStart = { born, food };
   log(`Empieza su turno: +${food} de comida${born.length ? ` · ${plural(born.length, 'nace 1 hormiga', `nacen ${born.length} hormigas`)} en su mano` : ''}${p.sequia ? ' · sequía activa' : ''}.`);
   ensureLuck();
-  // turno libre: cosecha, colocar y atacar en el orden que quieras
+  // la cosecha va primero (decide tu comida); después, el resto en el orden que quieras
   S.phase = 'colocar'; S.t.luck = !(S.luckL.length && S.luckR.length);
   if (!p.bot) {
     S.curtain = humans().filter(x => x.alive).length > 1 && S.lastHuman !== p.id;
@@ -561,7 +572,7 @@ function startTurn() {
 }
 function startToast(p) {
   const { born, food } = S.lastStart;
-  toast(`Tu turno · +${food} de comida${born.length ? ' · nacen: ' + born.map(t => TIPO[t].toLowerCase()).join(', ') : ''}${p.sequia ? ' · sequía activa' : ''}`);
+  toast(`Tu turno: elige primero tu cosecha · +${food} de comida${born.length ? ' · nacen: ' + born.map(t => TIPO[t].toLowerCase()).join(', ') : ''}${p.sequia ? ' · sequía activa' : ''}`);
 }
 function ensureLuck() {
   if (S.luckL.length && S.luckR.length) return;
@@ -606,6 +617,8 @@ function receive(p, key) {
     case 'fruta': gain(6); break;
     case 'soleado': gain(CFG.comidaCamino * complete(p)); break;
     case 'obrera': if (takeType('O')) p.workers++; break;
+    case 'exploradoras': for (let k = 0; k < 2; k++) if (takeType('R')) p.hand.push('R'); break;
+    case 'guardianas': if (takeType('D')) p.hand.push('D'); break;
     case 'reclutas': for (let k = 0; k < 2; k++) if (takeType('A')) p.hand.push('A'); break;
     case 'nido': { const c = draw(); if (c) p.inc.push({ t: c, s: 1 }); break; }
     case 'despensa': gain(-3); break;
@@ -692,7 +705,7 @@ function applyBad(p, k) {
   return '';
 }
 function buyPower() {
-  const p = cur(); if (!canBuyPower(p)) return false;
+  const p = cur(); if (!S.t.luck || !canBuyPower(p)) return false;
   p.food -= CFG.poderPrecio;
   drawPower(p, `Compra una carta de poder por ${CFG.poderPrecio} de comida`, 'Compraste una carta de poder');
   return true;
@@ -701,6 +714,7 @@ function buyPower() {
 /* --- Larvas --- */
 function takeLarva() {
   const p = cur();
+  if (!S.t.luck) return false;
   if (S.t.free && p.food < CFG.larvaExtra) return false;
   const c = draw(); if (!c) return false;
   log(S.t.free ? `Compra una larva por ${CFG.larvaExtra} de comida.` : 'Toma su larva gratis.');
@@ -711,8 +725,8 @@ function takeLarva() {
 const queenCost = (p, t) => { const c = t === 'A' ? CFG.reinaAtacante : CFG.reina; return p.half ? Math.ceil(c / 2) : c; };
 function buyQueen(t) {
   const p = cur(), cost = queenCost(p, t);
-  if (S.t.queen || p.food < cost || !takeType(t)) return false;
-  p.food -= cost; p.half = false; p.hand.push(t); S.t.queen = true;
+  if (!S.t.luck || p.food < cost || !takeType(t)) return false;
+  p.food -= cost; p.half = false; p.hand.push(t);
   log(`Compra un huevo de reina por ${cost} de comida.`);
   return true;
 }
@@ -720,7 +734,7 @@ function buyQueen(t) {
 /* --- Colocar, fusionar, construir, vender --- */
 function bestPath(p) { let k = -1; p.paths.forEach((n, i) => { if (n < 4 && (k < 0 || n > p.paths[k])) k = i; }); return k; }
 // Se pueden bajar todas las hormigas que quieras por turno (en la mano están a salvo; en la mesa pueden morir)
-function canPlace(p, t) { return S.phase === 'colocar' && (t !== 'R' || bestPath(p) >= 0) && (t !== 'D' || sum(p.def) < CFG.maxDef) && (t !== 'A' || sum(p.atk) < CFG.maxAtk); }
+function canPlace(p, t) { return S.t.luck && S.phase === 'colocar' && (t !== 'R' || bestPath(p) >= 0) && (t !== 'D' || sum(p.def) < CFG.maxDef) && (t !== 'A' || sum(p.atk) < CFG.maxAtk); }
 function place(i, lane) {
   const p = cur(), t = p.hand[i];
   if (!canPlace(p, t)) return false;
@@ -740,7 +754,7 @@ const RECIPES = {
   sup21: { txt: '2 nivel 2 + 1 normal → súper', ok: a => a[1] >= 2 && a[0] >= 1, go: (a, k) => { a[1] -= 2; a[0]--; a[2]++; discardN(k, 1); } },
 };
 const fuseBudget = k => k === 'A' ? S.t.pA - S.t.fA : S.t.pD - S.t.fD;
-function canFuse(p, k, r) { return S.phase === 'colocar' && fuseBudget(k) > 0 && RECIPES[r].ok(k === 'A' ? p.atk : p.def); }
+function canFuse(p, k, r) { return S.t.luck && S.phase === 'colocar' && fuseBudget(k) > 0 && RECIPES[r].ok(k === 'A' ? p.atk : p.def); }
 function fuse(k, r) {
   const p = cur(); if (!canFuse(p, k, r)) return;
   RECIPES[r].go(k === 'A' ? p.atk : p.def, k);
@@ -748,7 +762,7 @@ function fuse(k, r) {
   log(`Fusiona ${k === 'A' ? 'atacantes' : 'defensoras'}: ${RECIPES[r].txt}.`);
 }
 const wallCost = n => CFG.muralla - (n - 3);
-function canWall(p, n) { return S.phase === 'colocar' && p.walls < CFG.maxMurallas && p.workers >= n && p.food >= wallCost(n); }
+function canWall(p, n) { return S.t.luck && S.phase === 'colocar' && p.walls < CFG.maxMurallas && p.workers >= n && p.food >= wallCost(n); }
 function buildWall(n) {
   const p = cur(); if (!canWall(p, n)) return;
   log(`Construye un bloque de muralla con ${n} obreras y ${wallCost(n)} de comida.`);
@@ -757,6 +771,7 @@ function buildWall(n) {
 const canSell = () => true;
 function sell(src) {
   const p = cur(), [k, a, b] = src.split(':');
+  if (!S.t.luck) return 0;
   let gain = 0;
   if (k === 'hand') { const t = p.hand[+a]; if (!t) return 0; p.hand.splice(+a, 1); S.discard.push(t); gain = CFG.venta[0]; }
   else if (+a !== p.id) return 0;
@@ -769,29 +784,32 @@ function sell(src) {
 }
 
 /* --- Combate ---
-   Toda ola choca SIEMPRE primero con las defensoras (de la más débil a la más fuerte) y luego con las murallas.
-   Cada una que la ola iguala o supera muere y le resta su valor. Si una resiste, la ola muere ahí.
+   Toda ola choca en este orden: 1) murallas, 2) defensoras y 3) atacantes que se quedaron en casa
+   (dentro de cada línea, de la más débil a la más fuerte). Cada una que la ola iguala o supera cae y le
+   resta su valor. Si una resiste, la ola muere ahí.
    Solo el saldo que queda pasa al objetivo, elegido entre 4 cartas boca abajo.
-   Si el rival no tiene escudo (ni defensoras ni murallas) y la ola gana contra la reina, la incubadora
-   o el almacén, las atacantes vuelven intactas a su colmena. */
-// La primera línea son las defensoras; si no hay ninguna, las atacantes salen a defender (valen menos).
-function guard(q) {
-  return sum(q.def) ? { k: 'def', arr: q.def, vals: CFG.defensa, name: 'defensora' } : { k: 'atk', arr: q.atk, vals: CFG.defAtacante, name: 'atacante' };
-}
-const guardPow = q => { const g = guard(q); return pw(g.arr, g.vals); };
-function shield(q) { return guardPow(q) + q.walls * CFG.muralla; }
-const shieldTxt = q => `${guard(q).k === 'def' ? 'defensoras' : 'atacantes defendiendo'} ${guardPow(q)} + murallas ${q.walls}×${CFG.muralla}`;
+   Contra la reina, el poder que se gasta en quitarle vida se pierde: esas atacantes no vuelven.
+   Si el rival no tiene ninguna defensa y la ola gana contra la incubadora o el almacén, las atacantes vuelven intactas.
+   «Asalto real» salta las tres líneas y va directo a la reina, con la mitad del daño. */
+const homePow = q => pw(q.atk, CFG.defAtacante);
+function shield(q) { return q.walls * CFG.muralla + defPow(q.def) + homePow(q); }
+const shieldTxt = q => `murallas ${q.walls}×${CFG.muralla} → defensoras ${defPow(q.def)} → atacantes en casa ${homePow(q)}`;
+// Poder que cuesta quitar 1 de vida (el doble con «Asalto real», porque hace la mitad del daño)
+const heartCost = direct => CFG.corazon * (direct ? 2 : 1);
 // lowVal = poder de la atacante más débil de la ola: todo ataque cuesta al menos esa hormiga
-function resolve(p, q, tk, W, lowVal = 1) {
-  const g = guard(q), D = g.vals, bare = shield(q) === 0;
-  const r = { tk, W, lowVal, line: g.k, defs: [0, 0, 0], walls: 0, block: null, rest: 0, steal: 0, surv: 0, counter: 0, dmg: 0, path: -1, pathN: 0, larvas: 0, lost: false, empty: false, need: 0, intact: false };
+function resolve(p, q, tk, W, lowVal = 1, direct = false) {
+  const bare = shield(q) === 0;
+  const r = { tk, W, lowVal, direct, defs: [0, 0, 0], home: [0, 0, 0], walls: 0, block: null, rest: 0, steal: 0, surv: 0, counter: 0, dmg: 0, spent: 0, path: -1, pathN: 0, larvas: 0, lost: false, empty: false, need: 0, intact: false };
   let rest = W;
-  const left = g.arr.slice();
-  outer: for (let l = 0; l < 3; l++) while (left[l]) {
-    if (rest >= D[l]) { left[l]--; r.defs[l]++; rest -= D[l]; } else { r.block = { k: g.name, need: D[l] }; break outer; }
-  }
-  if (!r.block) for (let w = q.walls; w > 0; w--) {
-    if (rest >= CFG.muralla) { r.walls++; rest -= CFG.muralla; } else { r.block = { k: 'muralla', need: CFG.muralla }; break; }
+  if (!direct) {
+    for (let w = q.walls; w > 0; w--) {
+      if (rest >= CFG.muralla) { r.walls++; rest -= CFG.muralla; } else { r.block = { k: 'muralla', need: CFG.muralla }; break; }
+    }
+    for (const [arr, vals, dead, name] of [[q.def, CFG.defensa, r.defs, 'defensora'], [q.atk, CFG.defAtacante, r.home, 'atacante']]) {
+      for (let l = 0; l < 3 && !r.block; l++) for (let n = 0; n < arr[l]; n++) {
+        if (rest >= vals[l]) { dead[l]++; rest -= vals[l]; } else { r.block = { k: name, need: vals[l] }; break; }
+      }
+    }
   }
   r.rest = rest;
   if (r.block) { r.lost = true; r.counter = Math.min(r.block.need - rest, p.food); return r; }
@@ -807,8 +825,12 @@ function resolve(p, q, tk, W, lowVal = 1) {
     if (!L) { r.surv = rest; r.empty = true; }
     else if (rest >= L) { r.larvas = q.inc.length; r.surv = rest - L; }
     else { r.lost = true; r.need = L; }
-  } else r.dmg = Math.floor(rest / CFG.corazon); // cada corazón resiste 2 de poder
-  if (bare && !r.lost && tk !== 'caminos') { r.intact = true; r.surv = 0; }
+  } else {
+    r.dmg = Math.min(q.hp, Math.floor(rest / heartCost(direct)));
+    r.spent = r.dmg * heartCost(direct);
+    r.surv = rest - r.spent;
+  }
+  if (bare && !r.lost && (tk === 'almacen' || tk === 'incubadora')) { r.intact = true; r.surv = 0; }
   else r.surv = Math.min(r.surv, Math.max(0, W - lowVal)); // nunca vuelven todas: se pierde al menos la más débil
   return r;
 }
@@ -820,16 +842,17 @@ function applyWave(p, q, cards, r) {
     for (let l = 0; l < 3; l++) p.atk[l] -= cards[l];
     discardN('A', cards[0]);
   } else { p.atk[low]--; if (low === 0) discardN('A', 1); } // sin enfrentamiento igual cuesta 1 atacante
-  if (sum(r.defs)) {
-    const def = r.line === 'def';
-    txt.push(`Caen ${def ? 'defensoras' : 'atacantes que defendían la colonia'}: ` + r.defs.map((n, l) => n ? `${n} ${names[l]}` : '').filter(Boolean).join(', ') + '.');
-    for (let l = 0; l < 3; l++) q[r.line][l] -= r.defs[l];
-    discardN(def ? 'D' : 'A', r.defs[0]);
-  }
   if (r.walls) { q.walls -= r.walls; txt.push(`Derriba ${r.walls} ${plural(r.walls, 'bloque', 'bloques')} de muralla.`); }
+  for (const [k, t, dead, label] of [['def', 'D', r.defs, 'defensoras'], ['atk', 'A', r.home, 'atacantes que defendían la colonia']]) {
+    if (!sum(dead)) continue;
+    txt.push(`Caen ${label}: ` + dead.map((n, l) => n ? `${n} ${names[l]}` : '').filter(Boolean).join(', ') + '.');
+    for (let l = 0; l < 3; l++) q[k][l] -= dead[l];
+    discardN(t, dead[0]);
+  }
   if (r.block) txt.push(`Una ${r.block.k} resiste: a la ola le quedaban ${r.rest} de poder contra ${r.block.need}. La ola muere.`);
-  else if (!r.rest) txt.push('La ola gasta todo su poder en el escudo y no llega al objetivo.');
-  else if (r.W > r.rest) txt.push(`El escudo absorbe ${r.W - r.rest} de poder: solo llegan ${r.rest} al objetivo.`);
+  else if (!r.rest) txt.push('La ola gasta todo su poder en las defensas y no llega al objetivo.');
+  else if (r.W > r.rest) txt.push(`Las defensas absorben ${r.W - r.rest} de poder: solo llegan ${r.rest} al objetivo.`);
+  if (r.direct) txt.push('Asalto real: la ola salta todas las defensas y hace la mitad del daño.');
   if (r.block || !r.rest) { /* la ola no llegó al objetivo */ }
   else if (r.tk === 'almacen') txt.push(r.steal ? `Llega al almacén con ${r.rest} de poder.` : 'El almacén estaba vacío.');
   else if (r.tk === 'caminos') txt.push(r.empty ? 'No había caminos que atacar.' : r.lost ? `El camino tiene ${r.need} recolectoras y la ola llega con ${r.rest}: la ola muere.` : `Destruye el camino ${r.path + 1} (${r.pathN} ${plural(r.pathN, 'recolectora', 'recolectoras')}).`);
@@ -839,7 +862,7 @@ function applyWave(p, q, cards, r) {
     else { const got = q.inc.splice(0); p.inc.push(...got); txt.push(`¡Se lleva ${r.larvas} ${plural(r.larvas, 'larva', 'larvas')} a su incubadora!`); }
   } else {
     q.hp -= r.dmg;
-    txt.push(r.dmg ? `¡La ola llega a la reina con ${r.rest} de poder y le quita ${r.dmg} de vida! (cada corazón resiste ${CFG.corazon})` : `La ola llega a la reina con ${r.rest} de poder, pero no alcanza para quitarle un corazón (cada uno resiste ${CFG.corazon}).`);
+    txt.push(r.dmg ? `¡La ola llega a la reina con ${r.rest} de poder y le quita ${r.dmg} de vida! Gasta ${r.spent} de poder, que se pierde.` : `La ola llega a la reina con ${r.rest} de poder, pero no alcanza para quitarle un corazón (cuesta ${heartCost(r.direct)}).`);
   }
   if (r.path >= 0) { q.paths[r.path] = 0; discardN('R', r.pathN); }
   if (r.steal) { q.food -= r.steal; p.food += r.steal; txt.push(`Roba ${r.steal} de comida.`); }
@@ -864,17 +887,17 @@ function checkWin() {
   const a = alive();
   if (a.length === 1 && S.winner == null) { S.winner = a[0].id; log(`🏆 ${a[0].name} gana la partida.`, a[0].id); }
 }
-const canAttack = p => S.round >= CFG.rondaAtaque && !S.t.attacked && !S.t.panico && atkPow(p.atk) > 0 && rivalsOf(p).length > 0;
+const canAttack = p => S.t.luck && S.round >= CFG.rondaAtaque && !S.t.attacked && !S.t.panico && atkPow(p.atk) > 0 && rivalsOf(p).length > 0;
 
 // Antes del ataque: si el defensor guarda un «Escudo de hojas», se le avisa y decide si lo usa.
-async function shieldCheck(p, q, waves) {
+async function shieldCheck(p, q, waves, direct) {
   if (!usable(q, 'escudo')) return false; // el escudo no cuenta para el límite de un poder por turno
   const W = sum(waves.map(atkPow)), sh = shield(q);
   let use;
-  if (q.bot) use = W > sh && W >= 3;
+  if (q.bot) use = direct ? W >= heartCost(true) : W > sh && W >= 3;
   else {
     use = await ask(`¡${esc(q.name)}, te van a atacar!`,
-      `<p><b>${esc(p.name)}</b> lanza ${waves.length > 1 ? `${waves.length} olas` : 'un ataque'} con poder total <b>${W}</b> contra tu escudo de <b>${sh}</b> (${shieldTxt(q)}).</p>
+      `<p><b>${esc(p.name)}</b> lanza ${waves.length > 1 ? `${waves.length} olas` : 'un ataque'} con poder total <b>${W}</b> ${direct ? `<b>directo a tu reina</b> (Asalto real: ignora tus defensas y hace la mitad del daño).` : `contra tu escudo de <b>${sh}</b> (${shieldTxt(q)}).`}</p>
       <div class="res">${luckCard('escudo', { cls: 'md' })}<div>¿Quieres usar <b>${LUCK.escudo.nombre}</b>? El ataque se detiene por completo y las atacantes de ${esc(p.name)} vuelven a su colmena sin hacer daño.</div></div>`,
       [{ label: 'Sí, usar el escudo', value: 1, cls: 'go' }, { label: 'No, que ataquen', value: 2 }], false) === 1;
   }
@@ -887,25 +910,25 @@ async function shieldCheck(p, q, waves) {
   else toast(msg, 4000);
   return true;
 }
-async function attackFlow(p, q, waves) {
+async function attackFlow(p, q, waves, direct = false) {
   const watch = !p.bot || !q.bot, g = S.gid, gone = () => !S || S.gid !== g;
-  const blocked = await shieldCheck(p, q, waves); if (gone()) return;
+  const blocked = await shieldCheck(p, q, waves, direct); if (gone()) return;
   if (blocked) { UI.attack = null; S.t.attacked = true; render(); return; }
   for (let wi = 0; wi < waves.length; wi++) {
     if (!q.alive) break;
     const W = atkPow(waves[wi]);
-    const order = shuffle(Object.keys(TARGETS));
-    UI.attack = { p, q, wi, n: waves.length, W, shield: shield(q), order, stage: 'pick', chosen: -1, text: '', auto: p.bot };
+    const order = direct ? ['reina'] : shuffle(Object.keys(TARGETS));
+    UI.attack = { p, q, wi, n: waves.length, W, direct, shield: shield(q), order, stage: 'pick', chosen: -1, text: '', auto: p.bot || direct };
     renderOverlay();
     let idx;
-    if (p.bot) { await sleep(watch ? 1300 : 0); idx = Math.floor(rnd() * 4); }
+    if (p.bot || direct) { await sleep(watch ? 1300 : 0); idx = Math.floor(rnd() * order.length); }
     else idx = await new Promise(res => { UI.attack.pick = res; });
     if (gone()) return;
-    const r = resolve(p, q, order[idx], W, CFG.ataque[[0, 1, 2].find(l => waves[wi][l] > 0)]);
+    const r = resolve(p, q, order[idx], W, CFG.ataque[[0, 1, 2].find(l => waves[wi][l] > 0)], direct);
     const bp = snap(p), bq = snap(q);
     const text = applyWave(p, q, waves[wi], r);
     UI.attack.dp = diff(bp, snap(p)); UI.attack.dq = diff(bq, snap(q));
-    log(`Ataca a ${q.name}${waves.length > 1 ? ` (ola ${wi + 1} de ${waves.length})` : ''} con poder ${W} contra un escudo de ${UI.attack.shield} → ${TARGETS[order[idx]].n}. ${text}`, p.id);
+    log(`Ataca a ${q.name}${waves.length > 1 ? ` (ola ${wi + 1} de ${waves.length})` : ''} con poder ${W} ${direct ? 'con Asalto real' : `contra un escudo de ${UI.attack.shield}`} → ${TARGETS[order[idx]].n}. ${text}`, p.id);
     checkWin();
     Object.assign(UI.attack, { stage: 'reveal', chosen: idx, text, win: !r.lost && r.rest > 0 && !r.empty, killed: !q.alive });
     render();
@@ -919,7 +942,7 @@ async function attackFlow(p, q, waves) {
 
 /* --- Cartas de poder --- */
 function usePowerKey(p, key, a) {
-  if (S.t.powerUsed || !takePow(p, key)) return '';
+  if (!S.t.luck || S.t.powerUsed || !takePow(p, key)) return '';
   S.t.powerUsed = true; // un solo poder por turno
   const q = a.rival != null ? S.players[a.rival] : null;
   const before = new Map(S.players.map(x => [x, snap(x)]));
@@ -986,7 +1009,7 @@ const LOCUST = { R: q => foragers(q) * 1.5, O: q => q.workers, A: q => atkPow(q.
 
 /* ===================== Bots ===================== */
 function botValue(p, q, r) {
-  let v = (r.intact ? -r.lowVal : r.surv - r.W) * 2 + r.steal * 1.5 - r.counter * 1.5 + pw(r.defs, r.line === 'def' ? CFG.defensa : CFG.defAtacante) * 1.6 + r.walls * 7
+  let v = (r.intact ? -r.lowVal : r.surv - r.W) * 2 + r.steal * 1.5 - r.counter * 1.5 + (pw(r.defs, CFG.defensa) + pw(r.home, CFG.defAtacante)) * 1.6 + r.walls * 7
     + r.pathN * 3 + (r.pathN === 4 ? 6 : 0) + r.larvas * 4 + r.dmg * 6;
   if (r.dmg >= q.hp) v += 500;
   return v;
@@ -1001,6 +1024,10 @@ function botChoose(p) {
     const lowVal = CFG.ataque[[0, 1, 2].find(l => cards[l] > 0)];
     const ev = sum(Object.keys(TARGETS).map(tk => botValue(p, q, resolve(p, q, tk, W, lowVal)))) / 4 + rnd() * 0.01;
     if (ev > 0 && (!best || ev > best.ev)) best = { ev, q, cards };
+    if (!S.t.powerUsed && usable(p, 'directo')) {
+      const r = resolve(p, q, 'reina', W, lowVal, true), dv = botValue(p, q, r) + rnd() * 0.01;
+      if (r.dmg && dv > 0 && (!best || dv > best.ev)) best = { ev: dv, q, cards, direct: true };
+    }
   }
   return best;
 }
@@ -1065,8 +1092,11 @@ async function botTurn() {
   if (S.winner == null) { const ms = botPowers(p); if (ms.length && humans().length) { toast(ms.join(' '), 4000); render(); await flushNews(); await sleep(pause * 1.5); if (gone()) return; } render(); }
   if (S.winner == null) {
     takeLarva();
-    const need = botNeed(p);
-    if (p.food >= queenCost(p, need) && available(need)) buyQueen(need);
+    // compra huevos mientras le sobre comida
+    for (let n = 0; n < 6 && p.hand.length < 8; n++) {
+      const need = botNeed(p);
+      if (p.food < queenCost(p, need) + (n ? 5 : 0) || !available(need) || !buyQueen(need)) break;
+    }
     while (p.food >= CFG.larvaExtra + 5 && p.inc.length < 4 && p.hand.length + p.inc.length < 7 && takeLarva());
     if (p.food >= CFG.poderPrecio + 7) buyPower();
     S.phase = 'colocar'; render(); await flushNews(); await sleep(pause); if (gone()) return;
@@ -1087,7 +1117,8 @@ async function botTurn() {
       let a = botChoose(p);
       // con un ejército grande, ataca aunque la cuenta no salga perfecta: al rival con menos escudo
       if (!a && atkPow(p.atk) >= 10) { const q = rivalsOf(p).sort((x, y) => shield(x) - shield(y))[0]; if (q && atkPow(p.atk) > shield(q)) a = { q, cards: p.atk.slice() }; }
-      if (a) { S.phase = 'atacar'; render(); await attackFlow(p, a.q, [a.cards]); if (gone()) return; }
+      if (a) { S.phase = 'atacar'; render(); if (a.direct) { takePow(p, 'directo'); S.t.powerUsed = true; }
+        await attackFlow(p, a.q, [a.cards], a.direct); if (gone()) return; }
     }
   }
   busy = false;
@@ -1170,6 +1201,9 @@ const ICON = {
   larvas3: `${LARVA(-18, 0, .7)}${LARVA(14, 4, .7)}${LARVA(-2, 30, .7)}${PLUS(3)}`,
   sequia: `<circle cx="84" cy="32" r="16" fill="#ffa000" ${sk(2.5)}/><path d="M14 84 L106 84 L100 104 L20 104Z" fill="#d7b98e" ${sk()}/><path d="M30 86 l8 8 l-6 8 M60 86 l-6 10 l8 6 M86 86 l6 8 l-8 8" fill="none" ${sk(2)}/><path d="M30 50 l14-8 l14 8 v14 l-14 8 l-14-8z" fill="#fffaf0" ${sk(2.5)}/><path d="M24 40 L66 78 M66 40 L24 78" stroke="#e53935" stroke-width="7" stroke-linecap="round"/>`,
   escudo: `<path d="M60 16 L98 30 Q98 78 60 104 Q22 78 22 30Z" fill="#7cc142" ${sk()}/><path d="M60 22 V98 M60 42 l-20 -9 M60 42 l20 -9 M60 60 l-24 -9 M60 60 l24 -9 M60 78 l-18 -9 M60 78 l18 -9" stroke="#3b6e17" stroke-width="2.8" fill="none" stroke-linecap="round"/>`,
+  exploradoras: `<g transform="translate(-14 18) scale(.7)">${antSVG('R')}</g><g transform="translate(30 14) scale(.7)">${antSVG('R')}</g>`,
+  guardianas: `<g transform="translate(6 10) scale(.9)">${antSVG('D')}</g>`,
+  directo: `<path d="M32 74 L36 36 L48 52 L60 28 L72 52 L84 36 L88 74Z" fill="url(#gold)" ${sk()}/><path d="M10 108 L52 66" stroke="#e53935" stroke-width="9" stroke-linecap="round"/><path d="M62 56 L38 62 L56 80Z" fill="#e53935" ${sk(2)}/>`,
   reclutas: `<g transform="translate(-14 18) scale(.7)">${antSVG('A')}</g><g transform="translate(30 14) scale(.7)">${antSVG('A')}</g>`,
   legion: `<g transform="translate(-10 16) scale(.82)">${antSVG('A')}</g><circle cx="94" cy="26" r="17" fill="#e53935" ${sk(2.5)}/><text x="94" y="34" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="22" fill="#fff">+4</text>`,
   marcha3: MARCH(3),
@@ -1252,9 +1286,9 @@ const MOUND = `<svg viewBox="0 0 220 150">
 const DESC = {
   R: 'Forma caminos desde tu colmena hasta la comida infinita. Un camino de 4 recolectoras da 2 de comida en cada turno.',
   O: 'Construye murallas: 3 obreras y 5 de comida por bloque; cada obrera extra (hasta 6) baja 1 el costo. La muralla protege toda la colonia y resiste 5.',
-  A: 'Ataca colonias rivales; lo que sobra de la ola vuelve como atacantes normales. Si el rival no tiene defensoras ni murallas, vuelven intactas (salvo contra caminos).',
-  D: 'Protege toda tu colonia desde el tablero (máximo  desplegadas): cada ola enemiga debe vencerla primero. Si la igualan o superan, muere.',
-  Q: 'Si pierde toda su vida, tu colonia queda fuera. La protegen tus defensoras (o tus atacantes si no tienes defensoras) y murallas. Cada corazón resiste 2 de poder.',
+  A: 'Ataca colonias rivales; lo que sobra de la ola vuelve como atacantes normales. Si el rival no tiene ninguna defensa, vuelven intactas de la incubadora y del almacén. El poder gastado en quitarle vida a una reina se pierde. En casa son la última línea de defensa.',
+  D: 'Protege toda tu colonia desde el tablero (máximo  desplegadas): es la segunda línea, después de las murallas. Si una ola la iguala o supera, muere.',
+  Q: 'Si pierde toda su vida, tu colonia queda fuera. La protegen, en orden, tus murallas, tus defensoras y tus atacantes. Cada corazón resiste 2 de poder.',
 };
 function sheetHTML(o) {
   return `<div class="sheet" style="--tc:${o.color}"><div class="hd"><small>${o.sub}</small>${o.name}</div>
@@ -1466,8 +1500,8 @@ function tableHTML(seats) {
 function pilesHTML() {
   const L = S.luckL.at(-1), Rk = S.luckR.at(-1), me = myTurn(), p = cur();
   const canLuck = me && !S.t.luck;
-  const canLarva = me; // las larvas se toman en cualquier momento del turno
-  const canBuy = me && canBuyPower(p);
+  const canLarva = me && S.t.luck; // las larvas se toman en cualquier momento, después de la cosecha
+  const canBuy = me && S.t.luck && canBuyPower(p);
   return `<div class="cgrp"><div class="cp">${Rk ? luckBack('cosecha', { cls: canLuck ? 'click glow' : '', attr: canLuck ? 'data-a="luckInfo" data-s="R"' : '' }) : luckBack('cosecha', { cls: 'dim' })}<span>Oculta · ${S.luckR.length}</span></div>
     <div class="cp">${L ? luckCard(L, { cls: 'click' + (canLuck ? ' glow' : ''), attr: canLuck ? 'data-a="luckInfo" data-s="L"' : `data-a="info" data-src="luck:${L}"` }) : luckBack('cosecha', { cls: 'dim' })}<span>Visible · ${S.luckL.length}</span></div></div>
     <div class="cgrp"><div class="cp">${luckBack('poder', { cls: (S.pdeck.length + S.pdiscard.length ? '' : 'dim') + (canBuy ? ' click glow' : ''), attr: canBuy ? 'data-a="buyPower"' : '' })}<span>Poder · ${CFG.poderPrecio} 🍪</span></div>
@@ -1481,7 +1515,7 @@ function controlsHTML(v) {
   if (S.winner != null) act = `<button class="go" data-a="menu">Nueva partida</button>`;
   else if (S.curtain && !p.bot) act = `<span class="msg">Esperando a ${esc(p.name)}…</span>`;
   else if (p !== v || p.bot) act = `<span class="msg">${esc(p.name)} está jugando…</span>`;
-  else act = `<button class="atkbtn" data-a="atk">⚔️ Atacar</button><button class="go ${S.t.luck ? 'glowbtn' : ''}" data-a="end" ${S.t.luck ? '' : 'disabled title="Primero elige una carta de cosecha"'}>Terminar turno</button>`;
+  else act = `${S.t.luck ? '<button class="atkbtn" data-a="atk">⚔️ Atacar</button>' : '<span class="msg">🌾 Primero elige tu cosecha</span>'}<button class="go ${S.t.luck ? 'glowbtn' : ''}" data-a="end" ${S.t.luck ? '' : 'disabled title="Primero elige una carta de cosecha"'}>Terminar turno</button>`;
   const mine = v === p && myTurn();
   const hand = v.hand.map((t, i) => antCard(t, 1, { cls: 'click', attr: `data-a="info" data-src="hand:${i}"${mine && S.phase === 'colocar' ? ` data-hand="${i}"` : ''}` }));
   const powers = v.powers.map((x, i) => luckCard(x.k, { cls: 'click', text: false, extra: x.fresh ? '<span class="nuevo">Nueva</span>' : '', attr: mine ? `data-a="info" data-src="power:${i}"` : `data-a="info" data-src="luck:${x.k}"` }));
@@ -1500,11 +1534,13 @@ function attackHTML(p) {
       <button class="sm" data-a="step" data-w="${wi}" data-l="${l}" data-d="-1" ${w[l] ? '' : 'disabled'}>−</button><span class="v">${w[l]}</span>
       <button class="sm" data-a="step" data-w="${wi}" data-l="${l}" data-d="1" ${used(l) < p.atk[l] ? '' : 'disabled'}>+</button></div>`).join('')}</div>`).join('');
   const splits = S.t.powerUsed ? [] : [['dividir2', 2], ['dividir3', 3]].filter(([k]) => usable(p, k));
-  return `<h3 class="atkq">¿A quién atacas?</h3><div class="rivals">${rivalsOf(p).map(r => `<div class="rival ${r.id === A.rival ? 'on' : ''}" style="--pc:${r.color}" data-a="rival" data-id="${r.id}">${antCard('Q', 1, { cls: 'md', hp: r.hp })}<b>${esc(r.name)}</b><span>♥ ${r.hp} · escudo ${shield(r)}</span><span>defensoras ${sum(r.def)} · murallas ${r.walls}</span>${r.id === A.rival ? '<em>¡A esta!</em>' : ''}</div>`).join('')}</div>
+  const royal = !S.t.powerUsed && usable(p, 'directo');
+  const dmg = Math.min(q.hp, Math.floor(atkPow(A.waves[0]) / heartCost(true)));
+  return `<h3 class="atkq">¿A quién atacas?</h3><div class="rivals">${rivalsOf(p).map(r => `<div class="rival ${r.id === A.rival ? 'on' : ''}" style="--pc:${r.color}" data-a="rival" data-id="${r.id}">${antCard('Q', 1, { cls: 'md', hp: r.hp })}<b>${esc(r.name)}</b><span>♥ ${r.hp} · escudo ${shield(r)}</span><span>murallas ${r.walls} · defensoras ${sum(r.def)} · atacantes ${sum(r.atk)}</span>${r.id === A.rival ? '<em>¡A esta!</em>' : ''}</div>`).join('')}</div>
     <div class="row">
-      ${splits.length ? `<b>Olas:</b><button class="${A.waves.length === 1 ? 'go' : ''}" data-a="split" data-n="1">Una</button>${splits.map(([k, n]) => `<button class="${A.waves.length === n ? 'go' : ''}" data-a="split" data-n="${n}">${LUCK[k].nombre} (${n})</button>`).join('')}` : ''}</div>
+      ${splits.length || royal ? `<b>Ataque:</b><button class="${A.waves.length === 1 && !A.direct ? 'go' : ''}" data-a="split" data-n="1">Una ola</button>${splits.map(([k, n]) => `<button class="${A.waves.length === n ? 'go' : ''}" data-a="split" data-n="${n}">${LUCK[k].nombre} (${n})</button>`).join('')}${royal ? `<button class="${A.direct ? 'go' : ''}" data-a="royal">👑 ${LUCK.directo.nombre}</button>` : ''}` : ''}</div>
     <div class="row" style="align-items:flex-start"><div class="waves">${waves}</div>
-      <div class="defn">Escudo de ${esc(q.name)}: ${shieldTxt(q)} = <b>${shield(q)}</b><br>Objetivos: reina · incubadora (${q.inc.length}) · caminos (${Math.max(...q.paths)}) · almacén (${q.food})</div></div>
+      <div class="defn">${A.direct ? `<b>Asalto real:</b> salta las defensas y va directo a la reina.<br>Cada corazón cuesta ${heartCost(true)} de poder: le quitarías <b>${dmg}</b>.` : `Escudo de ${esc(q.name)}: ${shieldTxt(q)} = <b>${shield(q)}</b><br>Objetivos: reina · incubadora (${q.inc.length}) · caminos (${Math.max(...q.paths)}) · almacén (${q.food})`}</div></div>
     <div class="row"><button data-a="allin">Todas a la ola 1</button><button class="go" data-a="attack">¡Atacar!</button><button data-a="cancelAtk">Cancelar</button></div>`;
 }
 
@@ -1528,28 +1564,29 @@ function setupHTML() {
 const RULES = `<div class="rules">
 <p><b>Objetivo:</b> ser la última jugadora con la reina viva. Cada reina tiene ${CFG.vida} de vida.</p>
 <h3>Preparación</h3><p>Cada colonia empieza con ${CFG.comida} de comida, 2 recolectoras en su primer camino y 2 obreras.</p>
-<h3>Tu turno</h3><p>Haz estas cosas <b>en el orden que quieras</b>: elegir una carta de cosecha (obligatorio), bajar hormigas de tu mano y atacar (opcional, una vez por turno). «Terminar turno» se activa cuando ya elegiste tu cosecha.</p><ol>
+<h3>Tu turno</h3><p><b>Regla obligatoria: lo primero es la cosecha</b>, porque decide con cuánta comida cuentas. Hasta elegirla no puedes hacer nada más. Después, en el orden que quieras: larvas, huevos de reina, bajar hormigas y atacar (opcional, una vez por turno).</p><ol>
 <li><b>Inicio (automático):</b> las larvas avanzan y las de «1 t.» nacen en tu mano. Recibes ${CFG.comidaTurno} de comida gratis, más ${CFG.comidaCamino} por cada camino completo.</li>
 <li><b>Suerte:</b> toma la carta de cosecha visible (esquina de arriba a la derecha del tablero) o la oculta (arriba a la izquierda); la otra va al rival que elijas. Se aplican al instante: hay buenas y malas.</li>
-<li><b>Larvas (en cualquier momento de tu turno):</b> toca el mazo de larvas para tomar 1 gratis; cada larva más cuesta ${CFG.larvaExtra}. Si terminas el turno sin tomarla, tu larva gratis llega sola a la incubadora. También puedes comprar 1 huevo de reina por turno (toca tu reina): eliges la hormiga y va directo a tu mano por ${CFG.reina} de comida (${CFG.reinaAtacante} si es atacante).</li>
+<li><b>Larvas (en cualquier momento de tu turno):</b> toca el mazo de larvas para tomar 1 gratis; cada larva más cuesta ${CFG.larvaExtra}. Si terminas el turno sin tomarla, tu larva gratis llega sola a la incubadora. También puedes comprar todos los huevos de reina que puedas pagar (toca tu reina): eliges la hormiga y va directo a tu mano por ${CFG.reina} de comida (${CFG.reinaAtacante} si es atacante). Las recolectoras no se agotan.</li>
 <li><b>Colocar:</b> arrastra las hormigas de tu mano al tablero, todas las que quieras. Ojo: en la mano están a salvo, pero en el tablero pueden morir. Recolectoras a los caminos, defensoras a sus ${CFG.maxDef} círculos y atacantes a sus ${CFG.maxAtk} bolitas (máximo ${CFG.maxDef} defensoras y ${CFG.maxAtk} atacantes desplegadas). Para <b>fusionar</b>, arrastra una hormiga del tablero sobre otra del mismo tipo. Para construir <b>murallas</b>, usa el botón «Construir muralla» junto a tu reina: las murallas se ven en el tablero detrás de tus atacantes.</li>
 <li><b>Atacar (desde la ronda ${CFG.rondaAtaque}):</b> una ola por turno.</li></ol>
 <p><b>Vender:</b> desde la fase de larvas, toca una hormiga tuya y véndela por la mitad de lo que cuesta: normal ${CFG.venta[0]}, nivel 2 ${CFG.venta[1]}, súper ${CFG.venta[2]}.</p>
 <h3>Hormigas</h3><table><tr><th>Nivel</th><th>Receta</th><th>Ataque</th><th>Defensa</th></tr>
 <tr><td>Normal</td><td>Nace o se compra</td><td>${CFG.ataque[0]}</td><td>${CFG.defensa[0]}</td></tr><tr><td>Nivel 2</td><td>2 normales</td><td>${CFG.ataque[1]}</td><td>${CFG.defensa[1]}</td></tr>
 <tr><td>Súper</td><td>5 normales, o 2 de nivel 2 + 1 normal</td><td>${CFG.ataque[2]}</td><td>${CFG.defensa[2]}</td></tr></table>
-<p>«Defensa» es lo que resiste una defensora. Si una colonia no tiene defensoras, sus atacantes salen a defenderla, pero resisten menos: ${CFG.defAtacante.join(' / ')} (normal / nivel 2 / súper).</p>
+<p>«Defensa» es lo que resiste una defensora. Las atacantes que se quedan en casa son la última línea de defensa y resisten menos: ${CFG.defAtacante.join(' / ')} (normal / nivel 2 / súper).</p>
 <p>Toda fusión necesita una carta bajada de la mano en ese turno. Caminos: máximo 3, de 4 recolectoras. Murallas: máximo 4.</p>
 <h3>Combate</h3><ol>
 <li>Elige a quién atacas y con cuántas atacantes. Suma su poder. Si el rival guarda un «Escudo de hojas», se le avisa y puede usarlo para detener todo el ataque.</li>
-<li><b>Escudo:</b> la ola choca siempre primero con las defensoras (de la más débil a la más fuerte); si no hay defensoras, con las atacantes que se quedaron en casa; y luego con las murallas (5 cada una). Cada una que igualas o superas muere y te cuesta su valor. Si una resiste, la ola muere ahí y el defensor te roba 1 de comida por cada punto que te faltó.</li>
+<li><b>Defensas, en este orden:</b> 1) murallas (${CFG.muralla} cada una), 2) defensoras y 3) solo en última instancia las atacantes que se quedaron en casa (dentro de cada línea, de la más débil a la más fuerte). Cada una que igualas o superas cae y te cuesta su valor. Si una resiste, la ola muere ahí y el defensor te roba 1 de comida por cada punto que te faltó.</li>
 <li>Con lo que queda, eliges una de 4 cartas boca abajo:<ul>
-<li><b>Reina:</b> cada corazón resiste ${CFG.corazon} de poder: pierde 1 de vida por cada ${CFG.corazon} puntos que llegan.</li>
+<li><b>Reina:</b> cada corazón resiste ${CFG.corazon} de poder: pierde 1 de vida por cada ${CFG.corazon} puntos que llegan. El poder que gastas en quitarle vida se pierde: esas atacantes no vuelven.</li>
 <li><b>Incubadora:</b> cada larva vale ${CFG.larvaPoder}. Si las igualas o superas, te las llevas todas; si no, tus atacantes mueren.</li>
 <li><b>Caminos:</b> atacas su camino más largo. Si lo igualas o superas, lo destruyes y robas 1 de comida por punto sobrante.</li>
 <li><b>Almacén:</b> robas 1 de comida por punto que llega.</li></ul></li>
 <li>Solo el saldo que pasa el escudo llega al objetivo. Lo que sobra vuelve como atacantes normales (en el almacén vuelve la mitad), tomadas del mazo de larvas: si ya no quedan atacantes en el mazo, vuelven menos.</li>
-<li><b>Sin defensa:</b> si el rival no tiene a nadie que lo defienda ni murallas y la ola gana contra la reina, la incubadora o el almacén, tus atacantes vuelven intactas a tu colmena.</li>
+<li><b>Asalto real (carta de poder):</b> tu ola salta todas las defensas y va directo a la reina, pero hace la mitad del daño (1 de vida por cada ${CFG.corazon * 2} puntos). El «Escudo de hojas» sí puede detenerlo.</li>
+<li><b>Sin defensa:</b> si el rival no tiene murallas, defensoras ni atacantes y la ola gana contra la incubadora o el almacén, tus atacantes vuelven intactas a tu colmena.</li>
 <li><b>Todo ataque cuesta:</b> siempre pierdes al menos tu atacante más débil de la ola, aunque no haya habido enfrentamiento.</li></ol>
 
 <h3>Cartas de poder</h3><p>Tienen su propio mazo (esquina de abajo a la izquierda del tablero). Se consiguen de tres formas: <b>completando un camino</b> de 4 recolectoras (1 carta cada vez que se completa), <b>comprándola</b> por ${CFG.poderPrecio} de comida en cualquier momento de tu turno, o con el «Mapa del tesoro». Las <b>buenas</b> se guardan en secreto: una carta nueva no se puede usar hasta tu siguiente turno y solo puedes usar <b>un poder por turno</b> (el «Escudo de hojas» se usa al defenderte y no cuenta para ese límite). Las <b>malas</b> se activan en el acto contra quien las saca.</p>
@@ -1562,7 +1599,7 @@ function renderOverlay() {
   if (!ov) return;
   const m = UI.modal;
   if (m) {
-    ov.innerHTML = `<div class="ov"><div class="dlg"><h2>${m.title}</h2>${m.body || ''}<div class="opts">${m.options.map((o, i) => `<button data-m="${i}" ${o.disabled ? 'disabled' : ''} class="${o.cls || ''}">${o.html || ''}<span>${o.label}</span></button>`).join('')}${m.cancel ? '<button data-m="-1">Cancelar</button>' : ''}</div></div></div>`;
+    ov.innerHTML = `<div class="ov"><div class="dlg"><h2>${m.title}</h2>${m.body || ''}<div class="opts">${m.options.map((o, i) => `<button data-m="${i}" ${o.disabled ? 'disabled' : ''} class="${o.cls || ''}">${o.html || ''}<span>${o.label}</span></button>`).join('')}${m.cancel ? `<button data-m="-1">${typeof m.cancel === 'string' ? m.cancel : 'Cancelar'}</button>` : ''}</div></div></div>`;
     return;
   }
   const A = UI.attack;
@@ -1572,7 +1609,7 @@ function renderOverlay() {
       <div class="in"><div class="face">${targetBack()}</div><div class="rev">${targetCard(k)}</div></div></div>`).join('');
     ov.innerHTML = `<div class="ov"><div class="dlg dark" style="max-width:660px">
       <h2>${esc(A.p.name)} ataca a ${esc(A.q.name)}</h2>
-      <p>${A.n > 1 ? `Ola ${A.wi + 1} de ${A.n} · ` : ''}poder <b>${A.W}</b> contra un escudo de <b>${A.shield}</b>${reveal ? '' : (A.auto ? ' · eligiendo carta…' : ' · elige una carta')}</p>
+      <p>${A.n > 1 ? `Ola ${A.wi + 1} de ${A.n} · ` : ''}poder <b>${A.W}</b> ${A.direct ? '· <b>Asalto real</b>, directo a la reina' : `contra un escudo de <b>${A.shield}</b>${reveal ? '' : (A.auto ? ' · eligiendo carta…' : ' · elige una carta')}`}</p>
       <div class="tpick">${cards}</div>
       ${reveal ? `<div class="res ${A.win ? 'win' : 'lose'}"><div><b>${TARGETS[A.order[A.chosen]].n}.</b> ${esc(A.text)}${A.killed ? `<br><b>👑 ¡La reina de ${esc(A.q.name)} ha caído!</b>` : ''}
         ${chipsHTML(A.dq || [], `${esc(A.q.name)}${A.q.bot ? '' : ' (tú)'}:`)}${chipsHTML(A.dp || [], `${esc(A.p.name)}${A.p.bot ? '' : ' (tú)'}:`)}</div></div>
@@ -1585,7 +1622,7 @@ function renderOverlay() {
   }
   const I = UI.info;
   if (I) {
-    const [k, a] = I.src.split(':'), p = cur(), mine = myTurn();
+    const [k, a] = I.src.split(':'), p = cur(), mine = myTurn() && S.t.luck;
     const acts = [];
     if (mine && k === 'hand') {
       const t = p.hand[+a];
@@ -1598,7 +1635,7 @@ function renderOverlay() {
     }
     if (mine && k === 'queen' && +a === p.id && S.phase === 'colocar') {
       const qo = queenCost(p, 'R');
-      acts.push(`<button class="go" data-a="buyQueen" ${!S.t.queen && p.food >= qo ? '' : 'disabled'}>${S.t.queen ? 'Ya compraste un huevo este turno' : `Comprar huevo de reina · ${qo} (atacante ${queenCost(p, 'A')})`}</button>`);
+      acts.push(`<button class="go" data-a="buyQueen" ${p.food >= qo ? '' : 'disabled'}>Comprar huevos de reina · ${qo} (atacante ${queenCost(p, 'A')})</button>`);
     }
     if (mine && k === 'ob' && +a === p.id && S.phase === 'colocar' && p.walls < CFG.maxMurallas)
       acts.push(...[3, 4, 5, 6].filter(n => p.workers >= n).map(n => `<button data-a="wall" data-n="${n}" ${canWall(p, n) ? '' : 'disabled'}>Muralla: ${n} obreras + ${wallCost(n)} de comida</button>`));
@@ -1655,13 +1692,18 @@ async function humanLuck(side) {
   render();
 }
 async function humanQueen() {
-  const p = cur();
-  const opts = ['R', 'O', 'A', 'D'].map(t => {
-    const c = queenCost(p, t), n = available(t);
-    return { label: `${TIPO[t]} · ${c} de comida${n ? '' : ' · agotada'}`, value: t, disabled: p.food < c || !n, html: antCard(t, 1, { cls: 'md' }) };
-  });
-  const t = await ask('Huevo de reina', '<p>Eliges la hormiga en secreto y va directo a tu mano: puedes colocarla en este mismo turno.</p>', opts);
-  if (t && buyQueen(t)) render();
+  const p = cur(), g = S.gid, bought = [];
+  // la ventana se queda abierta para comprar todos los huevos que quieras
+  while (S && S.gid === g) {
+    const opts = ['R', 'O', 'A', 'D'].map(t => {
+      const c = queenCost(p, t), n = available(t);
+      return { label: `${TIPO[t]} · ${c} de comida${n ? '' : ' · agotada'}`, value: t, disabled: p.food < c || !n, html: antCard(t, 1, { cls: 'md' }) };
+    });
+    const t = await ask('Huevos de reina', `<p>Compra todos los que puedas pagar: cada hormiga va directo a tu mano y puedes colocarla en este mismo turno.</p>
+      <p>Tienes <b>${p.food}</b> de comida${bought.length ? ` · comprados: <b>${bought.map(x => TIPO[x].toLowerCase()).join(', ')}</b>` : ''}.</p>`, opts, bought.length ? 'Listo' : true);
+    if (!t || !buyQueen(t)) break;
+    bought.push(t); render();
+  }
 }
 async function luckPreview(side) {
   const L = S.luckL.at(-1);
@@ -1696,6 +1738,7 @@ async function humanPower(i) {
   if (x.fresh) return toast('Esta carta es nueva: podrás usarla desde tu próximo turno.');
   if (S.t.powerUsed) return toast('Ya usaste un poder este turno: solo se puede uno por turno.');
   if (key === 'dividir2' || key === 'dividir3') return toast('Esta carta se usa en la fase de ataque: elige cuántas olas.');
+  if (key === 'directo') return toast('Esta carta se usa al atacar: abre «Atacar» y elige «Asalto real».', 4000);
   if (key === 'escudo') return toast('Esta carta se usa sola: cuando un rival te ataque, te preguntaré si quieres usarla.', 4000);
   if (key === 'marcha3' || key === 'marcha4') {
     const n = key === 'marcha3' ? 3 : 4;
@@ -1773,10 +1816,15 @@ async function humanAttack() {
     const key = A.waves.length === 2 ? 'dividir2' : 'dividir3';
     takePow(p, key); S.t.powerUsed = true;
   }
+  if (A.direct) {
+    if (atkPow(waves[0]) < heartCost(true)) return toast(`Con Asalto real necesitas al menos ${heartCost(true)} de poder para quitar un corazón.`, 4000);
+    if (S.t.powerUsed || !takePow(p, 'directo')) return;
+    S.t.powerUsed = true;
+  }
   busy = true;
   UI.atk = null;
   const g = S.gid;
-  await attackFlow(p, q, waves);
+  await attackFlow(p, q, waves, !!A.direct);
   if (!S || S.gid !== g) return;
   busy = false;
   render(); flushNews(); // después de atacar sigues tu turno: puedes colocar, elegir cosecha o terminar
@@ -1803,6 +1851,7 @@ async function act(a, d) {
   if (a === 'log') { if (S) { UI.logOpen = !UI.logOpen; render(); } return; }
   if (!myTurn()) return;
   const p = cur();
+  if (!S.t.luck && a !== 'luck' && a !== 'luckInfo') return toast(COSECHA_PRIMERO);
   switch (a) {
     case 'luck': return humanLuck(d.s);
     case 'larva': if (!takeLarva()) toast(S.t.free ? `Necesitas ${CFG.larvaExtra} de comida.` : 'No quedan larvas.'); break;
@@ -1822,7 +1871,8 @@ async function act(a, d) {
     case 'fuse': fuse(d.k, d.r); break;
     case 'wall': UI.info = null; buildWall(+d.n); break;
     case 'rival': UI.atk.rival = +d.id; break;
-    case 'split': { const n = +d.n; UI.atk.waves = Array.from({ length: n }, (_, i) => i === 0 ? p.atk.slice() : [0, 0, 0]); break; }
+    case 'royal': UI.atk.direct = true; UI.atk.waves = [p.atk.slice()]; break;
+    case 'split': { const n = +d.n; UI.atk.direct = false; UI.atk.waves = Array.from({ length: n }, (_, i) => i === 0 ? p.atk.slice() : [0, 0, 0]); break; }
     case 'allin': UI.atk.waves = UI.atk.waves.map((_, i) => i === 0 ? p.atk.slice() : [0, 0, 0]); break;
     case 'step': { const w = UI.atk.waves[+d.w], l = +d.l; w[l] = Math.max(0, w[l] + +d.d); const tot = sum(UI.atk.waves.map(x => x[l])); if (tot > p.atk[l]) w[l] -= tot - p.atk[l]; break; }
     case 'attack': return humanAttack();
@@ -1890,6 +1940,7 @@ function endDrag(e) {
 // Bajar una hormiga de la mano arrastrándola al tablero (a su bolita, o a cualquier parte del tablero)
 function dropFromHand(i, t, spot) {
   const p = cur();
+  if (!S.t.luck) return toast(COSECHA_PRIMERO);
   if (S.phase !== 'colocar') return toast('Las hormigas se bajan en la fase de colocar.');
   if (!canPlace(p, t)) return toast(t === 'D' ? `Ya tienes ${CFG.maxDef} defensoras en el tablero.` : t === 'A' ? `Ya tienes ${CFG.maxAtk} atacantes en el tablero.` : t === 'R' ? 'Tus 3 caminos ya están completos.' : 'No se puede colocar.');
   const lane = spot && spot.startsWith('R:') ? +spot.slice(2) : null;
@@ -1899,6 +1950,7 @@ document.addEventListener('pointerup', endDrag);
 document.addEventListener('pointercancel', endDrag);async function tryFuse(a, b) {
   const [k, l1] = a.split(':'), [k2, l2] = b.split(':');
   const name = k === 'A' ? 'atacantes' : 'defensoras', p = cur();
+  if (!S.t.luck) return toast(COSECHA_PRIMERO);
   if (k !== k2) return toast('Solo se fusionan hormigas del mismo tipo.');
   if (S.phase !== 'colocar') return toast('Las fusiones se hacen en la fase de colocar.');
   if (fuseBudget(k) <= 0) return toast(`Para fusionar ${name} necesitas haber bajado una ${k === 'A' ? 'atacante' : 'defensora'} de tu mano en este turno.`, 4000);
