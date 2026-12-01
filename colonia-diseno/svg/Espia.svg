@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="Espia__k11-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<radialGradient id="Espia__k11-light" cx="0.65" cy="0.55" r="0.55"><stop offset="0" stop-color="#d8f0ff" stop-opacity="0.9"></stop><stop offset="0.5" stop-color="#9ad0ff" stop-opacity="0.3"></stop><stop offset="1" stop-color="#9ad0ff" stop-opacity="0"></stop></radialGradient>
+<g id="Espia__k11-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#b9b1c2" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.35"></path></g>
+<path id="Espia__k11-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+<g id="Espia__k11-back"><rect x="-36" y="-52" width="72" height="104" rx="12" fill="#3a2266" stroke="#27323a" stroke-width="6"></rect><path d="M0-20L18-10V10L0 20L-18 10V-10Z" fill="#f2b81f" stroke="#27323a" stroke-width="4"></path></g>
+</defs>
+<g id="Espia__k11-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#2b282f" stroke="#e0a526" stroke-width="7"></rect>
+<g clip-path="url(#Espia__k11-win)">
+<rect x="22" y="22" width="356" height="356" fill="#5a5461"></rect>
+<g fill="#6c6574"><use href="#Espia__k11-hex" x="62" y="70"></use><use href="#Espia__k11-hex" x="154" y="70"></use><use href="#Espia__k11-hex" x="246" y="70"></use><use href="#Espia__k11-hex" x="338" y="70"></use></g>
+<g fill="#827b8b"><use href="#Espia__k11-hex" x="16" y="150"></use><use href="#Espia__k11-hex" x="108" y="150"></use><use href="#Espia__k11-hex" x="200" y="150"></use><use href="#Espia__k11-hex" x="292" y="150"></use><use href="#Espia__k11-hex" x="384" y="150"></use></g>
+<g fill="#47424e"><use href="#Espia__k11-hex" x="62" y="230"></use><use href="#Espia__k11-hex" x="154" y="230"></use><use href="#Espia__k11-hex" x="246" y="230"></use><use href="#Espia__k11-hex" x="338" y="230"></use></g>
+<g fill="#2c2832"><use href="#Espia__k11-hex" x="16" y="310"></use><use href="#Espia__k11-hex" x="108" y="310"></use><use href="#Espia__k11-hex" x="200" y="310"></use><use href="#Espia__k11-hex" x="292" y="310"></use><use href="#Espia__k11-hex" x="384" y="310"></use></g>
+<rect x="22" y="22" width="356" height="356" fill="url(#Espia__k11-light)"></rect>
+<g transform="matrix(0.8017 0 0 0.8017 39.66 -5.92)"><use href="#Espia__k11-back" transform="translate(262 128) rotate(-20)"></use></g>
+<g transform="matrix(0.8017 0 0 0.8017 39.66 -5.92)"><use href="#Espia__k11-back" transform="translate(308 118) rotate(2)"></use></g>
+<g transform="matrix(0.8017 0 0 0.8017 39.66 -5.92)"><use href="#Espia__k11-back" transform="translate(346 138) rotate(24)"></use></g>
+<g transform="matrix(0.8017 0 0 0.8017 39.66 -5.92)"><g transform="translate(132 220) scale(0.74) translate(-200 -190)">
+<ellipse cx="200" cy="320" rx="52" ry="58" fill="#a9763f" stroke="#27323a" stroke-width="9"></ellipse>
+<g fill="none" stroke="#27323a" stroke-width="12" stroke-linecap="round"><path d="M120 140Q74 126 66 92M280 140q46-14 54-48"></path></g>
+<g fill="#ffd23f" stroke="#27323a" stroke-width="7"><circle cx="64" cy="88" r="15"></circle><circle cx="336" cy="88" r="15"></circle></g>
+<use href="#Espia__k11-head" fill="#8a73a6" stroke="#27323a" stroke-width="10"></use>
+<g fill="#27153f"><ellipse cx="154" cy="196" rx="35" ry="40"></ellipse><ellipse cx="246" cy="196" rx="35" ry="40"></ellipse></g>
+<g fill="#ffffff"><circle cx="168" cy="184" r="13"></circle><circle cx="260" cy="184" r="13"></circle><circle cx="142" cy="210" r="6"></circle><circle cx="234" cy="210" r="6"></circle></g>
+<path d="M180 252q22 12 42-4" fill="none" stroke="#27323a" stroke-width="8" stroke-linecap="round"></path>
+<path d="M108 144C112 84 150 58 200 58S288 84 292 144Z" fill="#a9763f" stroke="#27323a" stroke-width="9" stroke-linejoin="round"></path>
+<path d="M72 146Q200 112 328 146Q330 164 308 164Q200 140 92 164Q70 164 72 146Z" fill="#8a5a35" stroke="#27323a" stroke-width="9" stroke-linejoin="round"></path>
+<path d="M118 112q82-20 164 0" fill="none" stroke="#5a3418" stroke-width="12"></path>
+</g></g>
+<g transform="matrix(0.8017 0 0 0.8017 39.66 -5.92)"><path d="M318 308L360 356" stroke="#27323a" stroke-width="30" stroke-linecap="round"></path></g><g transform="matrix(0.8017 0 0 0.8017 39.66 -5.92)"><path d="M318 308L360 356" stroke="#b97d3e" stroke-width="16" stroke-linecap="round"></path></g>
+<g transform="matrix(0.8017 0 0 0.8017 39.66 -5.92)"><circle cx="270" cy="254" r="70" fill="#cfeeff" stroke="#27323a" stroke-width="20"></circle></g>
+<g transform="matrix(0.8017 0 0 0.8017 39.66 -5.92)"><circle cx="270" cy="254" r="70" fill="none" stroke="#e0a526" stroke-width="9"></circle></g>
+<g transform="matrix(0.8017 0 0 0.8017 39.66 -5.92)"><path d="M222 254q48-52 96 0-48 52-96 0z" fill="#ffffff" stroke="#27323a" stroke-width="6" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.8017 0 0 0.8017 39.66 -5.92)"><circle cx="270" cy="254" r="20" fill="#246bb4" stroke="#27323a" stroke-width="5"></circle></g><g transform="matrix(0.8017 0 0 0.8017 39.66 -5.92)"><circle cx="270" cy="254" r="9" fill="#27153f"></circle></g><g transform="matrix(0.8017 0 0 0.8017 39.66 -5.92)"><circle cx="277" cy="247" r="5" fill="#ffffff"></circle></g>
+<g transform="matrix(0.8017 0 0 0.8017 39.66 -5.92)"><path d="M226 222q14-18 36-22" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"></path></g>
+<g transform="matrix(0.8017 0 0 0.8017 39.66 -5.92)"><g fill="#e45c44" stroke="#27323a" stroke-width="5"><circle cx="330" cy="322" r="17"></circle></g></g>
+</g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#e0a526" stroke-width="5"></rect>
+<rect x="270" y="34" width="96" height="30" rx="15" fill="#17151a" stroke="#e0a526" stroke-width="3"></rect>
+<text x="318" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#ffd66b">PODER</text>
+
+
+<rect x="30" y="304" width="340" height="68" rx="18" fill="#fffaf0" stroke="#e0a526" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="335" font-size="23">Ves la mano y los poderes</text><text x="200" y="360" font-size="23">de un rival.</text></g>
+<rect x="34" y="274" width="332" height="36" rx="18" fill="#17151a" stroke="#e0a526" stroke-width="4"></rect><text x="200" y="301" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#ffd66b">ESPÍA</text></g>
+</defs><use href="#Espia__k11-card"/></svg>

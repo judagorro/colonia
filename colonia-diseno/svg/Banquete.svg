@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="Banquete__c9-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<g id="Banquete__c9-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#fff6d0" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.6"></path></g>
+</defs>
+<g id="Banquete__c9-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#ffd23f" stroke="#8a5208" stroke-width="7"></rect>
+<g clip-path="url(#Banquete__c9-win)">
+<rect x="22" y="22" width="356" height="356" fill="#ffd45c"></rect>
+<g fill="#ffdf7a"><use href="#Banquete__c9-hex" x="62" y="70"></use><use href="#Banquete__c9-hex" x="154" y="70"></use><use href="#Banquete__c9-hex" x="246" y="70"></use><use href="#Banquete__c9-hex" x="338" y="70"></use></g>
+<g fill="#ffeaa0"><use href="#Banquete__c9-hex" x="16" y="150"></use><use href="#Banquete__c9-hex" x="108" y="150"></use><use href="#Banquete__c9-hex" x="200" y="150"></use><use href="#Banquete__c9-hex" x="292" y="150"></use><use href="#Banquete__c9-hex" x="384" y="150"></use></g>
+<g fill="#f7c234"><use href="#Banquete__c9-hex" x="62" y="230"></use><use href="#Banquete__c9-hex" x="154" y="230"></use><use href="#Banquete__c9-hex" x="246" y="230"></use><use href="#Banquete__c9-hex" x="338" y="230"></use></g>
+<g fill="#e6a81a"><use href="#Banquete__c9-hex" x="16" y="310"></use><use href="#Banquete__c9-hex" x="108" y="310"></use><use href="#Banquete__c9-hex" x="200" y="310"></use><use href="#Banquete__c9-hex" x="292" y="310"></use><use href="#Banquete__c9-hex" x="384" y="310"></use></g>
+<ellipse cx="200" cy="196" rx="150" ry="140" fill="#fffbe6" opacity="0.45"></ellipse>
+<g transform="matrix(0.9722 0 0 0.9722 5.56 -26.36)"><ellipse cx="200" cy="304" rx="160" ry="38" fill="#fffaf0" stroke="#27323a" stroke-width="7"></ellipse></g><g transform="matrix(0.9722 0 0 0.9722 5.56 -26.36)"><ellipse cx="200" cy="300" rx="120" ry="24" fill="none" stroke="#9fd0f0" stroke-width="6"></ellipse></g>
+<g transform="matrix(0.9722 0 0 0.9722 5.56 -26.36)"><g stroke="#27323a" stroke-width="7" stroke-linejoin="round">
+<path d="M66 190L236 100L342 174L170 216Z" fill="#ffe36a"></path>
+<path d="M66 190L170 216V300L66 266Z" fill="#f2b81f"></path>
+<path d="M170 216L342 174V256L170 300Z" fill="#ffcb2e"></path>
+</g></g>
+<g transform="matrix(0.9722 0 0 0.9722 5.56 -26.36)"><g fill="#c98a10" stroke="#27323a" stroke-width="4"><ellipse cx="108" cy="232" rx="17" ry="21"></ellipse><ellipse cx="144" cy="270" rx="9" ry="11"></ellipse><ellipse cx="222" cy="242" rx="21" ry="17"></ellipse><ellipse cx="296" cy="232" rx="14" ry="18"></ellipse><ellipse cx="258" cy="270" rx="9" ry="7"></ellipse><ellipse cx="190" cy="156" rx="22" ry="11"></ellipse><ellipse cx="268" cy="156" rx="13" ry="7"></ellipse></g></g>
+
+
+<g transform="translate(82.00 74.00) scale(0.85) translate(-82 -108)"><circle cx="82" cy="108" r="40" fill="#fffaf0" stroke="#27323a" stroke-width="6"></circle><text x="82" y="123" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="42" fill="#8a5208">+5</text></g></g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#8a5208" stroke-width="5"></rect>
+<rect x="250" y="34" width="116" height="30" rx="15" fill="#8a5208" stroke="#27323a" stroke-width="3"></rect>
+<text x="308" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#fff3c4">COSECHA</text>
+
+
+<rect x="30" y="329" width="340" height="43" rx="18" fill="#fffaf0" stroke="#8a5208" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="360" font-size="23">+5 de comida.</text></g>
+<rect x="34" y="299" width="332" height="36" rx="18" fill="#8a5208" stroke="#27323a" stroke-width="4"></rect><text x="200" y="326" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#fff3c4">BANQUETE</text></g>
+</defs><use href="#Banquete__c9-card"/></svg>

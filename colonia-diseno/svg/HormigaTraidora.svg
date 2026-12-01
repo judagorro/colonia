@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="HormigaTraidora__m6-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<radialGradient id="HormigaTraidora__m6-light" cx="0.5" cy="0.55" r="0.6"><stop offset="0" stop-color="#e0b4ff" stop-opacity="0.45"></stop><stop offset="0.6" stop-color="#b06ae0" stop-opacity="0.18"></stop><stop offset="1" stop-color="#b06ae0" stop-opacity="0"></stop></radialGradient>
+<g id="HormigaTraidora__m6-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#b86a6a" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.25"></path></g>
+<path id="HormigaTraidora__m6-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+</defs>
+<g id="HormigaTraidora__m6-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#3a0f14" stroke="#ff6a55" stroke-width="7"></rect>
+<g clip-path="url(#HormigaTraidora__m6-win)">
+<rect x="22" y="22" width="356" height="356" fill="#5c2029"></rect>
+<g fill="#6e2a33"><use href="#HormigaTraidora__m6-hex" x="62" y="70"></use><use href="#HormigaTraidora__m6-hex" x="154" y="70"></use><use href="#HormigaTraidora__m6-hex" x="246" y="70"></use><use href="#HormigaTraidora__m6-hex" x="338" y="70"></use></g>
+<g fill="#82343c"><use href="#HormigaTraidora__m6-hex" x="16" y="150"></use><use href="#HormigaTraidora__m6-hex" x="108" y="150"></use><use href="#HormigaTraidora__m6-hex" x="200" y="150"></use><use href="#HormigaTraidora__m6-hex" x="292" y="150"></use><use href="#HormigaTraidora__m6-hex" x="384" y="150"></use></g>
+<g fill="#4a1820"><use href="#HormigaTraidora__m6-hex" x="62" y="230"></use><use href="#HormigaTraidora__m6-hex" x="154" y="230"></use><use href="#HormigaTraidora__m6-hex" x="246" y="230"></use><use href="#HormigaTraidora__m6-hex" x="338" y="230"></use></g>
+<g fill="#2e0d13"><use href="#HormigaTraidora__m6-hex" x="16" y="310"></use><use href="#HormigaTraidora__m6-hex" x="108" y="310"></use><use href="#HormigaTraidora__m6-hex" x="200" y="310"></use><use href="#HormigaTraidora__m6-hex" x="292" y="310"></use><use href="#HormigaTraidora__m6-hex" x="384" y="310"></use></g>
+<rect x="22" y="22" width="356" height="356" fill="url(#HormigaTraidora__m6-light)"></rect>
+<g transform="matrix(0.7350 0 0 0.7350 53.00 -4.29)"><path d="M60 158C80 60 240 36 308 116" fill="none" stroke="#27323a" stroke-width="26" stroke-linecap="round"></path></g><g transform="matrix(0.7350 0 0 0.7350 53.00 -4.29)"><path d="M60 158C80 60 240 36 308 116" fill="none" stroke="#b06ae0" stroke-width="14" stroke-linecap="round"></path></g>
+<g transform="matrix(0.7350 0 0 0.7350 53.00 -4.29)"><path d="M342 164L284 138L328 90Z" fill="#b06ae0" stroke="#27323a" stroke-width="6" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.7350 0 0 0.7350 53.00 -4.29)"><ellipse cx="190" cy="352" rx="110" ry="13" fill="#12040a" opacity="0.5"></ellipse></g>
+<g transform="matrix(0.7350 0 0 0.7350 53.00 -4.29)"><g transform="translate(190 242) rotate(10) scale(0.62) translate(-200 -240)">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M180 350L130 394L110 424M220 350l50 44 46 18M180 296Q100 300 78 250M220 296q60 24 96-6M180 322Q120 346 128 374" stroke="#27323a" stroke-width="34"></path><path d="M180 350L130 394L110 424M220 350l50 44 46 18M180 296Q100 300 78 250M220 296q60 24 96-6M180 322Q120 346 128 374" stroke="#d84a35" stroke-width="17"></path></g>
+<g fill="#5a1a10" stroke="#27323a" stroke-width="9"><ellipse cx="106" cy="428" rx="25" ry="15"></ellipse><ellipse cx="322" cy="416" rx="25" ry="15"></ellipse></g>
+<ellipse cx="200" cy="320" rx="42" ry="50" fill="#e45c44" stroke="#27323a" stroke-width="10"></ellipse>
+<path d="M300 300L392 208" stroke="#27323a" stroke-width="26" stroke-linecap="round"></path><path d="M300 300L392 208" stroke="#b97d3e" stroke-width="12" stroke-linecap="round"></path><path d="M422 178C428 220 408 240 372 236C368 200 386 176 422 178Z" fill="#dfe7ec" stroke="#27323a" stroke-width="9" stroke-linejoin="round"></path>
+<g fill="#e45c44" stroke="#27323a" stroke-width="9"><circle cx="78" cy="248" r="22"></circle><circle cx="318" cy="290" r="22"></circle><circle cx="128" cy="376" r="19"></circle></g>
+<g fill="none" stroke="#27323a" stroke-width="12" stroke-linecap="round"><path d="M128 132Q84 128 62 104M272 132q34-18 36-50"></path></g>
+<g fill="#ffd23f" stroke="#27323a" stroke-width="7"><circle cx="60" cy="100" r="15"></circle><circle cx="308" cy="80" r="15"></circle></g>
+<use href="#HormigaTraidora__m6-head" fill="#e45c44" stroke="#27323a" stroke-width="11"></use>
+<g fill="#27153f" stroke="#27323a" stroke-width="7"><ellipse cx="156" cy="196" rx="36" ry="42"></ellipse><ellipse cx="244" cy="196" rx="36" ry="42"></ellipse></g>
+<g fill="#a83220"><circle cx="170" cy="206" r="21"></circle><circle cx="258" cy="206" r="21"></circle></g>
+<g fill="#ffffff"><circle cx="180" cy="196" r="9"></circle><circle cx="268" cy="196" r="9"></circle><circle cx="159" cy="217" r="5"></circle><circle cx="247" cy="217" r="5"></circle></g>
+<path d="M116 190Q120 148 156 148T196 178Q156 166 116 190ZM204 178Q208 148 244 148T284 190Q244 166 204 178Z" fill="#e45c44" stroke="#27323a" stroke-width="8" stroke-linejoin="round"></path>
+<path d="M164 244Q210 274 248 232" fill="none" stroke="#27323a" stroke-width="11" stroke-linecap="round"></path>
+<path d="M104 152C104 90 148 66 200 66S296 90 296 152Q200 120 104 152Z" fill="#c23a28" stroke="#27323a" stroke-width="10" stroke-linejoin="round"></path>
+<path d="M200 70C190 40 214 18 252 30C232 34 226 46 236 56C222 52 212 58 212 70Z" fill="#b06ae0" stroke="#27323a" stroke-width="8" stroke-linejoin="round"></path>
+</g></g>
+<g transform="matrix(0.7350 0 0 0.7350 53.00 -4.29)"><text x="76" y="270" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="56" fill="#fffaf0" stroke="#27323a" stroke-width="10" stroke-linejoin="round" paint-order="stroke">?</text></g>
+</g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#ff6a55" stroke-width="5"></rect>
+<rect x="226" y="34" width="140" height="30" rx="15" fill="#1f070a" stroke="#ff6a55" stroke-width="3"></rect>
+<text x="296" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#ffb4a8">PODER MALO</text>
+
+
+<rect x="30" y="304" width="340" height="68" rx="18" fill="#fffaf0" stroke="#ff6a55" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="335" font-size="23">Una atacante tuya se pasa</text><text x="200" y="360" font-size="23">a un rival al azar.</text></g>
+<rect x="34" y="274" width="332" height="36" rx="18" fill="#1f070a" stroke="#ff6a55" stroke-width="4"></rect><text x="200" y="301" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#ffb4a8">HORMIGA TRAIDORA</text></g>
+</defs><use href="#HormigaTraidora__m6-card"/></svg>

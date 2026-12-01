@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 26 380 368"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<pattern id="Corazon__hf-grain" width="120" height="34" patternUnits="userSpaceOnUse"><path d="M0 8q30-8 60 0t60 0M0 22q40 8 70 0t50 0" fill="none" stroke="#4a0808" stroke-width="2" opacity="0.18"/></pattern>
+<path id="Corazon__hf-shape" d="M200 366C82 292 20 224 20 140C20 80 64 36 118 36C156 36 186 58 200 90C214 58 244 36 282 36C336 36 380 80 380 140C380 224 318 292 200 366Z"/>
+<clipPath id="Corazon__hf-clip"><use href="#Corazon__hf-shape"/></clipPath>
+</defs>
+<g id="Corazon__hf-token">
+<use href="#Corazon__hf-shape" y="18" fill="#8e1c1a" stroke="#27323a" stroke-width="10" stroke-linejoin="round"/>
+<use href="#Corazon__hf-shape" fill="#e53935"/>
+<g clip-path="url(#Corazon__hf-clip)" fill="none" stroke="#ffffff" stroke-width="5" opacity="0.14">
+<path d="M70 62l34 20v40l-34 20-34-20V82zM330 62l34 20v40l-34 20-34-20V82zM104 182l34 20v40l-34 20-34-20v-40zM296 182l34 20v40l-34 20-34-20v-40zM200 282l34 20v40l-34 20-34-20v-40z"/>
+</g>
+<use href="#Corazon__hf-shape" fill="url(#Corazon__hf-grain)"/>
+<path d="M200 338C104 276 48 214 48 142C48 96 80 62 120 62C156 62 182 86 200 120C218 86 244 62 280 62C320 62 352 96 352 142C352 214 296 276 200 338Z" fill="none" stroke="#ff8a80" stroke-width="5" opacity="0.8"/>
+<use href="#Corazon__hf-shape" fill="none" stroke="#27323a" stroke-width="10" stroke-linejoin="round"/>
+<path d="M60 128q4-46 46-60" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+<text x="196" y="212" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="136" fill="#fffaf0" stroke="#27323a" stroke-width="16" stroke-linejoin="round" paint-order="stroke">+2</text>
+<text x="200" y="278" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="58" letter-spacing="4" fill="#ffd23f" stroke="#27323a" stroke-width="12" stroke-linejoin="round" paint-order="stroke">DEF</text>
+</g>
+</defs><use href="#Corazon__hf-token"/></svg>

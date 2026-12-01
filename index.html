@@ -15,6 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Colonia">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="colonia-diseno/tema.css">
 <style>
 /* Tablero de tierra con colmenas por jugador, cartas ilustradas con marco crema y contorno de tinta */
 :root{
@@ -334,6 +335,27 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
 .short .news .card.md{--cw:62px}.short .news p{font-size:13px}
 .short .dlg .opts{gap:5px;margin-top:6px}.short .dlg .opts .card{--cw:48px}
 .short .rules{font-size:12px}
+/* ===== Diseño nuevo: cartas cuadradas del arte (colonia-diseno/) ===== */
+:root{--ink:#27323a;--display:"Rubik",system-ui,sans-serif;--body:"Rubik",system-ui,sans-serif}
+.card{aspect-ratio:1/1;padding:0;border:0;background:none;box-shadow:none;border-radius:0;position:relative}
+.card.nueva{width:var(--cw)}
+.card.lv2,.card.lv3,.card.cosecha,.card.poder,.card.mala{background:none;box-shadow:none}
+.card>svg.arte{display:block;width:100%;height:100%}
+.card .ttl,.card .txt,.card .art,.card .badge,.card .kind{display:none}
+.card.click:hover{transform:translateY(-4px);box-shadow:none;filter:drop-shadow(0 6px 6px #0006)}
+.card.fz-over{box-shadow:none!important;filter:drop-shadow(0 0 4px var(--gold)) drop-shadow(0 0 3px var(--gold))!important}
+.card.glow{animation:glowd 1.4s ease-in-out infinite}
+@keyframes glowd{50%{filter:drop-shadow(0 0 8px var(--gold))}}
+.hpb{position:absolute;right:-3px;bottom:-3px;background:#fff;border:2px solid var(--ink);border-radius:999px;font:800 13px/1 var(--display);padding:2px 6px;color:var(--Q)}
+.hrt{display:inline-block;width:15px;height:15px}.hrt svg{width:100%;height:100%;display:block}.hrt.off{opacity:.25;filter:grayscale(1)}
+.spot>circle,.dspot>circle,.aspot>circle{pointer-events:all;fill:#fff5;stroke:#27323a88;stroke-width:3;stroke-dasharray:7 6}
+.spot.on>circle,.dspot.on>circle,.aspot.on>circle{fill:none;stroke:var(--pc);stroke-width:4;stroke-dasharray:none}
+.wslot{fill:#fff5;stroke:#27323a88;stroke-width:3;stroke-dasharray:7 6}
+.rd-edge{stroke:#27323a;stroke-width:92}
+.rd{stroke:#e2b77c;stroke-width:79}
+.rd.full{stroke:#b9e27f}
+.cgrp.v{flex-direction:column;align-items:center;gap:6px}
+.cp{width:56px}.cp .card{--cw:44px}
 </style>
 </head>
 <body>
@@ -358,8 +380,11 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700}
   </defs>
 </svg>
 <div id="root"><div id="scaler"><div id="app"></div></div><div id="ov"></div></div>
+<script src="colonia-diseno/colonia-arte.js"></script>
+<script src="colonia-diseno/tablero-geometria.js"></script>
 <script>
 'use strict';
+ARTE.montar();
 /* ===================== Reglas y números ===================== */
 const CFG = {
   vida: 8, comida: 8, comidaTurno: 2, comidaCamino: 2, colocar: 2, rondaAtaque: 3,
@@ -1126,161 +1151,34 @@ async function botTurn() {
   endTurn();
 }
 
-/* ===================== Ilustraciones ===================== */
-const INK = '#2b160c';
+/* ===================== Arte: cartas cuadradas (colonia-diseno/colonia-arte.js) ===================== */
+const INK = '#27323a';
+const TB = window.TABLERO;
+// fichas un 30 % más grandes que el dibujo de referencia, para que se lean en pantalla
+const RAD = Object.fromEntries(Object.entries(TB.radios).map(([k, v]) => [k, Math.round(v * 1.3)]));
+const CX = TB.centro.x, CY = TB.centro.y;
 const sk = (w = 2.5) => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
-const SCN = { R: ['R', 'G'], O: ['O', 'S'], A: ['A', 'S'], D: ['D', 'G'], Q: ['Q', 'P'], C: ['C', 'G'], P: ['P', 'P'], T: ['T', 'S'], L: ['L', 'E'] };
-function scene(k) {
-  const [sky, hill] = SCN[k];
-  return `<rect width="120" height="120" fill="url(#sky${sky})"/>
-  <circle cx="20" cy="20" r="10" fill="#fff6c2" opacity=".9"/>
-  <path d="M72 22 q5-8 13-3 q7-5 12 2 q7 1 4 8 h-30 q-6-3 1-7z" fill="#fff" opacity=".75"/>
-  <path d="M-2 96 Q28 80 60 92 T122 86 V122 H-2Z" fill="url(#hill${hill})" ${sk(2)}/>
-  <path d="M14 98 l2-7 l2 7 M24 102 l2-6 l2 6 M96 96 l2-7 l2 7 M106 100 l2-6 l2 6" stroke="${INK}" stroke-width="1.5" fill="none" opacity=".45"/>`;
-}
-function antSVG(k, lvl = 1) {
-  const s = sk(), angry = k === 'A';
-  let back = '', front = '';
-  const abd = k === 'Q' ? [27, 21] : lvl === 3 ? [25, 19] : [23, 18];
-  if (k === 'Q') back += `<ellipse cx="48" cy="38" rx="22" ry="10" transform="rotate(-28 48 38)" fill="#eaf7ff" opacity=".9" ${sk(2)}/><ellipse cx="60" cy="34" rx="19" ry="9" transform="rotate(-55 60 34)" fill="#eaf7ff" opacity=".9" ${sk(2)}/>`;
-  if (k === 'R') back += `<path d="M10 54 C6 22 42 4 68 26 C56 46 32 56 10 54Z" fill="#7cc142" ${s}/><path d="M13 51 C28 38 46 30 66 27" stroke="#3b6e17" stroke-width="2.2" fill="none"/><path d="M28 43 l-6-9 M40 37 l-4-11 M52 31 l-1-10" stroke="#3b6e17" stroke-width="1.6" fill="none"/>`;
-  if ((k === 'A' || k === 'D') && lvl === 3) back += `<path d="M60 54 Q30 64 18 104 L64 96 Z" fill="${k === 'A' ? '#c62828' : '#1565c0'}" ${s}/>`;
-  const legs = `<g ${sk(3.2)} fill="none"><path d="M58 68 L46 86 L38 92"/><path d="M64 71 L64 91 L57 99"/><path d="M70 68 L81 86 L89 90"/></g>`;
-  const body = `<ellipse cx="38" cy="66" rx="${abd[0]}" ry="${abd[1]}" fill="url(#antB)" ${s}/>
-    <path d="M30 51 Q25 66 30 81 M42 49 Q37 66 42 83" stroke="${INK}" stroke-width="2" fill="none" opacity=".45"/>
-    <ellipse cx="30" cy="58" rx="7" ry="4" fill="#fff" opacity=".25"/>
-    <ellipse cx="64" cy="62" rx="12" ry="10" fill="url(#antB)" ${s}/>
-    <path d="M80 31 Q72 14 62 12 M93 30 Q100 13 110 12" ${sk(2.5)} fill="none"/>
-    <circle cx="62" cy="12" r="3.6" fill="#4a1f12" ${sk(1.5)}/><circle cx="110" cy="12" r="3.6" fill="#4a1f12" ${sk(1.5)}/>
-    <circle cx="86" cy="46" r="17" fill="url(#antB)" ${s}/>
-    <ellipse cx="80" cy="45" rx="5.5" ry="6.5" fill="#fff" ${sk(1.5)}/><ellipse cx="93" cy="45" rx="5.5" ry="6.5" fill="#fff" ${sk(1.5)}/>
-    <circle cx="81.5" cy="46" r="3" fill="${INK}"/><circle cx="94.5" cy="46" r="3" fill="${INK}"/>
-    <circle cx="82.5" cy="44.6" r="1" fill="#fff"/><circle cx="95.5" cy="44.6" r="1" fill="#fff"/>
-    <circle cx="76" cy="54" r="3" fill="#ff8a80" opacity=".6"/><circle cx="98" cy="54" r="3" fill="#ff8a80" opacity=".6"/>
-    ${angry ? `<path d="M74 36 L85 40 M99 36 L88 40" ${sk(3)}/><path d="M81 57 Q87 53 93 57" ${sk(2.2)} fill="none"/>` : `<path d="M81 55 Q87 61 93 55" ${sk(2.2)} fill="none"/>`}`;
-  if (k === 'O') front += `<path d="M69 37 Q86 14 103 37 Z" fill="#ffca28" ${s}/><rect x="66" y="34" width="41" height="6" rx="3" fill="#ffa000" ${s}/><rect x="84" y="76" width="24" height="14" rx="2" fill="#d4643f" ${s}/><path d="M84 83 H108 M96 76 V83 M90 83 V90 M102 83 V90" stroke="${INK}" stroke-width="1.5"/>`;
-  if (k === 'A') {
-    front += `<path d="M106 106 L113 44" stroke="#8d6e63" stroke-width="5" stroke-linecap="round"/><path d="M113 28 L120 46 L106 44Z" fill="#cfd8dc" ${sk(2)}/>`;
-    front += lvl === 3 ? `<path d="M68 39 Q86 12 104 39Z" fill="url(#gold)" ${s}/><path d="M86 16 Q92 2 104 4 Q96 10 90 18" fill="#e53935" ${sk(2)}/>`
-      : `<path d="M69 37 Q86 25 103 37 L101 43 Q86 32 71 43Z" fill="#e53935" ${s}/>${lvl === 2 ? `<path d="M101 40 l9 4 l-9 3z" fill="#e53935" ${sk(2)}/><ellipse cx="64" cy="58" rx="9" ry="5" fill="#90a4ae" ${sk(2)}/>` : ''}`;
-  }
-  if (k === 'D') {
-    front += `<path d="M68 39 Q86 13 104 39Z" fill="${lvl === 3 ? 'url(#gold)' : '#42a5f5'}" ${s}/>`;
-    front += `<circle cx="100" cy="80" r="${lvl === 1 ? 15 : 18}" fill="${lvl === 3 ? 'url(#gold)' : '#1e88e5'}" ${s}/><circle cx="100" cy="80" r="${lvl === 1 ? 9 : 12}" fill="none" stroke="${lvl === 3 ? '#c62828' : '#ffe082'}" stroke-width="3"/><circle cx="100" cy="80" r="4" fill="${lvl === 3 ? '#c62828' : '#ffe082'}" ${sk(1.5)}/>`;
-    if (lvl >= 2) front += `<path d="M86 13 v-6" stroke="${INK}" stroke-width="2.5"/><circle cx="86" cy="6" r="3.5" fill="#e53935" ${sk(1.5)}/>`;
-  }
-  if (k === 'Q') front += `<path d="M72 33 L73 17 L80 26 L86 12 L92 26 L99 17 L100 33Z" fill="url(#gold)" ${s}/><circle cx="86" cy="25" r="2.6" fill="#e53935"/><circle cx="78" cy="29" r="2" fill="#2f7fd0"/><circle cx="94" cy="29" r="2" fill="#2f7fd0"/><path d="M75 60 Q86 68 97 60" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="0.1 5" stroke-linecap="round"/>`;
-  const sparkle = lvl === 3 ? `<g fill="#fff8c4" ${sk(1.5)}><path d="M14 22 l3 7 l7 3 l-7 3 l-3 7 l-3-7 l-7-3 l7-3z"/><path d="M106 70 l2 5 l5 2 l-5 2 l-2 5 l-2-5 l-5-2 l5-2z"/></g>` : '';
-  return `<g transform="translate(2,12) scale(.86)">${back}${legs}${body}${front}</g>${sparkle}`;
-}
-const LARVA = (x = 0, y = 0, sc = 1) => `<g transform="translate(${x} ${y}) scale(${sc})"><path d="M36 82 q-12 -30 14 -42 q30 -10 38 16 q6 22 -16 30 q-20 6 -36 -4z" fill="url(#larva)" ${sk(2.5)}/><path d="M52 44 q-6 18 2 38 M66 42 q-4 20 4 40 M78 50 q-2 14 2 28" fill="none" stroke="#d9b77a" stroke-width="2"/><circle cx="80" cy="52" r="2.5" fill="${INK}"/><path d="M76 60 q4 3 8 0" fill="none" ${sk(1.8)}/></g>`;
-const PLUS = n => `<circle cx="92" cy="30" r="16" fill="#ff7043" ${sk(2.5)}/><text x="92" y="37" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" fill="#fff">+${n}</text>`;
-const MARCH = n => `<path d="M6 90 Q60 70 114 90" fill="none" stroke="#c18d52" stroke-width="16" stroke-linecap="round"/>
-  ${Array.from({ length: n }, (_, i) => { const x = 60 + (i - (n - 1) / 2) * 26, y = 82 - Math.abs(i - (n - 1) / 2) * 2; return `<g fill="url(#antB)" ${sk(1.5)}><circle cx="${x - 8}" cy="${y + 2}" r="6.5"/><circle cx="${x}" cy="${y}" r="4"/><circle cx="${x + 8}" cy="${y - 2}" r="5.5"/></g>`; }).join('')}
-  <circle cx="60" cy="40" r="19" fill="#6f4bc4" ${sk(2.5)}/><text x="60" y="49" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="26" fill="#fff">${n}</text>`;
-const ICON = {
-  migajas: `<g ${sk()}><path d="M30 72 l10-13 l15 4 l2 15 l-13 8 l-13-4z" fill="#f3c98b"/><path d="M64 56 l13-7 l11 9 l-4 13 l-13 2z" fill="#e2a95f"/><path d="M58 86 l9-7 l10 5 l-2 10 l-11 1z" fill="#f3c98b"/></g>`,
-  banquete: `<g ${sk()}><path d="M22 84 L98 84 L98 58 Z" fill="#ffcf3f"/><path d="M22 84 L98 58 L98 48 L22 74Z" fill="#ffe082"/></g><g fill="#f0a500" ${sk(1.5)}><circle cx="78" cy="72" r="5"/><circle cx="62" cy="78" r="3.5"/><circle cx="88" cy="64" r="3"/></g>`,
-  dulce: `<rect x="56" y="62" width="8" height="42" rx="3" fill="#fff" ${sk()}/><circle cx="60" cy="48" r="24" fill="#f48fb1" ${sk()}/><path d="M60 48 m-14 0 a14 14 0 1 1 14 14 a9 9 0 1 1 -9 -9 a4.5 4.5 0 1 1 4.5 4.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`,
-  despensa: `<rect x="44" y="30" width="32" height="9" rx="3" fill="#a1887f" ${sk()}/><path d="M42 40 h36 q10 6 10 20 v24 q0 10 -10 10 h-36 q-10 0 -10 -10 v-24 q0 -14 10 -20z" fill="#ffb74d" ${sk()}/><path d="M58 44 l7 12 l-7 9 l9 14" fill="none" ${sk(3)}/>`,
-  moho: `<path d="M26 64 q0 -26 34 -26 q34 0 34 26 v30 h-68z" fill="#e0b071" ${sk()}/><path d="M32 66 q0 -20 28 -20 q28 0 28 20 v22 h-56z" fill="#f6dcae"/><g fill="#7cb342" ${sk(1.5)}><circle cx="46" cy="62" r="7"/><circle cx="70" cy="74" r="9"/><circle cx="74" cy="56" r="4"/><circle cx="48" cy="80" r="4"/></g>`,
-  lluvia: `<path d="M30 58 q0 -16 16 -14 q6 -16 24 -10 q14 -4 18 10 q12 2 10 14 z" fill="#b0bec5" ${sk()}/><g fill="#4fc3f7" ${sk(1.8)}><path d="M40 70 q-6 10 0 12 q6 -2 0 -12z"/><path d="M60 74 q-6 10 0 12 q6 -2 0 -12z"/><path d="M80 70 q-6 10 0 12 q6 -2 0 -12z"/><path d="M50 88 q-5 8 0 10 q5 -2 0 -10z"/><path d="M70 90 q-5 8 0 10 q5 -2 0 -10z"/></g>`,
-  pisoton: `<path d="M40 16 h30 v46 h22 q10 0 10 12 v8 h-62z" fill="#8d6e63" ${sk()}/><rect x="38" y="80" width="66" height="10" rx="3" fill="#4e342e" ${sk()}/><path d="M30 30 l-10 -4 M28 44 l-12 0 M30 58 l-10 4" ${sk(2.5)}/>`,
-  oso: `<path d="M8 66 q6 -30 40 -26 l56 12 q8 4 0 10 l-54 8 q-32 12 -42 -4z" fill="#a1887f" ${sk()}/><circle cx="34" cy="54" r="4" fill="${INK}"/><path d="M14 52 q-4 -12 6 -14" fill="#8d6e63" ${sk(2)}/><path d="M104 58 q8 6 2 12 q8 4 0 12" fill="none" stroke="#f06292" stroke-width="3.5" stroke-linecap="round"/>`,
-  calor: `<g fill="#ffa000" ${sk(2)}>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M60 22 l6 12 h-12z" transform="rotate(${a} 60 58)"/>`).join('')}</g><circle cx="60" cy="58" r="22" fill="#ffd54f" ${sk()}/><path d="M50 60 q10 10 20 0" fill="none" ${sk(2.2)}/><circle cx="52" cy="52" r="2.4" fill="${INK}"/><circle cx="68" cy="52" r="2.4" fill="${INK}"/>`,
-  mitad: `<ellipse cx="56" cy="62" rx="24" ry="30" fill="#fffaf0" ${sk()}/><circle cx="86" cy="36" r="15" fill="#ff7043" ${sk()}/><text x="86" y="43" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" fill="#fff">½</text>`,
-  emboscada: `<path d="M60 100 V76" stroke="#3b6e17" stroke-width="5"/><path d="M24 62 q36 -48 72 0z" fill="#7cb342" ${sk()}/><path d="M24 66 q36 42 72 0z" fill="#e57373" ${sk()}/><g fill="#fff" ${sk(1.5)}>${[32, 44, 56, 68, 80].map(x => `<path d="M${x} 62 l4 7 l4 -7z"/>`).join('')}</g>`,
-  trampa: `<path d="M38 44 h44 q8 8 8 24 v18 q0 10 -10 10 h-40 q-10 0 -10 -10 v-18 q0 -16 8 -24z" fill="#ffb300" ${sk()}/><rect x="40" y="34" width="40" height="10" rx="3" fill="#8d6e63" ${sk()}/><path d="M38 46 q6 16 10 2 q6 18 12 0 q6 14 10 0 q6 16 12 -2" fill="#ffd54f" ${sk(2)}/><rect x="46" y="64" width="28" height="16" rx="3" fill="#fff8e1" ${sk(2)}/><text x="60" y="76" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="11" fill="${INK}">MIEL</text>`,
-  jalea: `<path d="M40 40 h40 v8 q8 6 8 18 v20 q0 10 -10 10 h-36 q-10 0 -10 -10 v-20 q0 -12 8 -18z" fill="#fce4ec" ${sk()}/><rect x="38" y="30" width="44" height="10" rx="3" fill="#f06292" ${sk()}/><text x="60" y="80" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="24" fill="#c2185b">II</text>`,
-  nectar: `<path d="M60 18 q28 38 0 66 q-28 -28 0 -66z" fill="url(#gold)" ${sk()}/><path d="M60 90 l4 8 l9 1 l-7 6 l2 9 l-8 -5 l-8 5 l2 -9 l-7 -6 l9 -1z" fill="#fff59d" ${sk(1.8)}/>`,
-  aguijon: `<ellipse cx="60" cy="46" rx="22" ry="26" fill="#ffd54f" ${sk()}/><path d="M40 38 h40 M38 52 h44" stroke="${INK}" stroke-width="7"/><path d="M48 68 L60 104 L72 68z" fill="${INK}"/>`,
-  dividir2: `<g fill="none" stroke="#e53935" stroke-width="8" stroke-linecap="round"><path d="M60 104 V72 L36 40"/><path d="M60 72 L84 40"/></g><g fill="#e53935" ${sk(2)}><path d="M26 30 l20 2 l-10 16z"/><path d="M94 30 l-20 2 l10 16z"/></g>`,
-  dividir3: `<g fill="none" stroke="#e53935" stroke-width="7" stroke-linecap="round"><path d="M60 104 V72 L32 44"/><path d="M60 72 V34"/><path d="M60 72 L88 44"/></g><g fill="#e53935" ${sk(2)}><path d="M22 34 l20 2 l-10 16z"/><path d="M50 30 l10 -16 l10 16z"/><path d="M98 34 l-20 2 l10 16z"/></g>`,
-  robar: `${LARVA(-8, 8, .9)}<path d="M84 20 q22 10 16 34 l-10 -4 q4 -14 -10 -22z" fill="#a1887f" ${sk()}/><path d="M74 30 q6 -18 26 -14 l-2 10 q-12 -2 -16 8z" fill="#8d6e63" ${sk()}/><path d="M20 30 l10 4 M16 44 l12 0" ${sk(2.5)}/>`,
-  larvas2: `${LARVA(-14, 6, .8)}${LARVA(10, 18, .8)}${PLUS(2)}`,
-  larvas3: `${LARVA(-18, 0, .7)}${LARVA(14, 4, .7)}${LARVA(-2, 30, .7)}${PLUS(3)}`,
-  sequia: `<circle cx="84" cy="32" r="16" fill="#ffa000" ${sk(2.5)}/><path d="M14 84 L106 84 L100 104 L20 104Z" fill="#d7b98e" ${sk()}/><path d="M30 86 l8 8 l-6 8 M60 86 l-6 10 l8 6 M86 86 l6 8 l-8 8" fill="none" ${sk(2)}/><path d="M30 50 l14-8 l14 8 v14 l-14 8 l-14-8z" fill="#fffaf0" ${sk(2.5)}/><path d="M24 40 L66 78 M66 40 L24 78" stroke="#e53935" stroke-width="7" stroke-linecap="round"/>`,
-  escudo: `<path d="M60 16 L98 30 Q98 78 60 104 Q22 78 22 30Z" fill="#7cc142" ${sk()}/><path d="M60 22 V98 M60 42 l-20 -9 M60 42 l20 -9 M60 60 l-24 -9 M60 60 l24 -9 M60 78 l-18 -9 M60 78 l18 -9" stroke="#3b6e17" stroke-width="2.8" fill="none" stroke-linecap="round"/>`,
-  exploradoras: `<g transform="translate(-14 18) scale(.7)">${antSVG('R')}</g><g transform="translate(30 14) scale(.7)">${antSVG('R')}</g>`,
-  guardianas: `<g transform="translate(6 10) scale(.9)">${antSVG('D')}</g>`,
-  directo: `<path d="M32 74 L36 36 L48 52 L60 28 L72 52 L84 36 L88 74Z" fill="url(#gold)" ${sk()}/><path d="M10 108 L52 66" stroke="#e53935" stroke-width="9" stroke-linecap="round"/><path d="M62 56 L38 62 L56 80Z" fill="#e53935" ${sk(2)}/>`,
-  reclutas: `<g transform="translate(-14 18) scale(.7)">${antSVG('A')}</g><g transform="translate(30 14) scale(.7)">${antSVG('A')}</g>`,
-  legion: `<g transform="translate(-10 16) scale(.82)">${antSVG('A')}</g><circle cx="94" cy="26" r="17" fill="#e53935" ${sk(2.5)}/><text x="94" y="34" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="22" fill="#fff">+4</text>`,
-  marcha3: MARCH(3),
-  marcha4: MARCH(4),
-  fruta: `<path d="M60 30 q4 -12 14 -14" fill="none" stroke="#5d4037" stroke-width="4" stroke-linecap="round"/><path d="M66 24 q14 -10 22 2 q-12 8 -22 -2z" fill="#7cc142" ${sk(2)}/><circle cx="60" cy="66" r="32" fill="#ef6c00" ${sk()}/><path d="M42 54 q6 -10 16 -10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>`,
-  obrera: `<g transform="translate(6 10) scale(.9)">${antSVG('O')}</g>`,
-  nido: `<path d="M18 82 q42 30 84 0 q-6 -22 -42 -22 q-36 0 -42 22z" fill="#a1887f" ${sk()}/><path d="M26 78 q34 14 68 0" fill="none" stroke="#6d4c41" stroke-width="3"/>${LARVA(-2, -6, .72)}`,
-  soleado: `<g fill="#ffa000" ${sk(2)}>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M60 14 l7 13 h-14z" transform="rotate(${a} 60 54)"/>`).join('')}</g><circle cx="60" cy="54" r="24" fill="#ffeb3b" ${sk()}/><path d="M24 100 h72" ${sk(5)}/><path d="M48 92 l12 -10 l12 10" fill="none" stroke="#7cc142" stroke-width="5" stroke-linecap="round"/>`,
-  charco: `<ellipse cx="60" cy="78" rx="46" ry="18" fill="#4fc3f7" ${sk()}/><ellipse cx="48" cy="74" rx="12" ry="4" fill="#fff" opacity=".6"/><path d="M60 22 q-12 18 0 24 q12 -6 0 -24z" fill="#4fc3f7" ${sk(2)}/>`,
-  pajaro: `<path d="M20 70 q10 -34 46 -30 q26 4 34 24 l14 4 l-14 6 q-14 22 -48 18 q-24 -4 -32 -22z" fill="#5c6bc0" ${sk()}/><circle cx="84" cy="56" r="4" fill="${INK}"/><path d="M36 62 q16 -14 30 2" fill="none" ${sk(2.5)}/>`,
-  viento: `<g fill="none" stroke="#90a4ae" stroke-width="7" stroke-linecap="round"><path d="M14 40 h56 q16 0 16 -12 q0 -10 -10 -10"/><path d="M14 62 h80 q14 0 14 12 q0 10 -12 10"/><path d="M14 84 h40"/></g>`,
-  extraviada: `<g transform="translate(-4 14) scale(.8)">${antSVG('O')}</g><text x="96" y="44" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="40" fill="#e53935" stroke="${INK}" stroke-width="2">?</text>`,
-  nube: `<path d="M24 56 q0 -18 18 -16 q6 -18 28 -12 q16 -4 22 12 q14 2 12 16 z" fill="#78909c" ${sk()}/><g fill="#4fc3f7" ${sk(1.8)}><path d="M36 70 q-6 10 0 12 q6 -2 0 -12z"/><path d="M58 76 q-6 10 0 12 q6 -2 0 -12z"/><path d="M80 70 q-6 10 0 12 q6 -2 0 -12z"/><path d="M48 92 q-5 8 0 10 q5 -2 0 -10z"/><path d="M70 94 q-5 8 0 10 q5 -2 0 -10z"/></g><path d="M64 58 l-8 14 h8 l-6 12" fill="none" stroke="#ffeb3b" stroke-width="4" stroke-linecap="round"/>`,
-  langostas: `${[[34, 40], [72, 34], [52, 66], [86, 70], [28, 82]].map(([x, y]) => `<g transform="translate(${x} ${y}) rotate(-20)"><ellipse rx="16" ry="7" fill="#8bc34a" ${sk(2)}/><circle cx="16" cy="-2" r="5" fill="#689f38" ${sk(1.5)}/><path d="M-4 -6 l-10 -10 M4 -6 l4 -12" ${sk(2)}/></g>`).join('')}`,
-  robocomida: `<path d="M30 52 l30 -16 l30 16 v30 l-30 16 l-30 -16z" fill="#fffaf0" ${sk()}/><path d="M30 52 l30 16 l30 -16 M60 68 v30" fill="none" ${sk(2)}/><path d="M90 20 q20 8 14 30 l-10 -4 q4 -12 -8 -18z" fill="#a1887f" ${sk()}/>`,
-  desercion: `<g transform="translate(-8 14) scale(.78)">${antSVG('A')}</g><path d="M70 26 h32 l-8 -8 M102 26 l-8 8" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/>`,
-  panico: `<circle cx="60" cy="60" r="38" fill="#ffecb3" ${sk()}/><circle cx="46" cy="52" r="8" fill="#fff" ${sk(2)}/><circle cx="74" cy="52" r="8" fill="#fff" ${sk(2)}/><circle cx="46" cy="52" r="3" fill="${INK}"/><circle cx="74" cy="52" r="3" fill="${INK}"/><ellipse cx="60" cy="78" rx="9" ry="11" fill="${INK}"/><path d="M14 30 q10 -6 14 4 M106 30 q-10 -6 -14 4" fill="none" stroke="#ce93d8" stroke-width="4" stroke-linecap="round"/>`,
-  mapa: `<path d="M16 30 l28 -10 l32 10 l28 -10 v70 l-28 10 l-32 -10 l-28 10z" fill="#f6dcae" ${sk()}/><path d="M44 20 v70 M76 30 v70" stroke="${INK}" stroke-width="2" opacity=".4"/><path d="M28 70 q16 -20 34 -8 q14 8 26 -14" fill="none" stroke="#d84a35" stroke-width="3" stroke-dasharray="5 5"/><path d="M82 40 l10 10 M92 40 l-10 10" stroke="#d84a35" stroke-width="5" stroke-linecap="round"/>`,
-  refuerzo: `<g transform="translate(-6 14) scale(.82)">${antSVG('D')}</g><path d="M96 14 v24 M84 26 h24" stroke="#2f7fd0" stroke-width="7" stroke-linecap="round"/>`,
-  murallabarro: `<g ${sk(2.5)}><rect x="16" y="56" width="88" height="40" fill="#8d6e63"/><path d="M16 76 H104 M38 56 V76 M60 56 V76 M82 56 V76 M28 76 V96 M50 76 V96 M72 76 V96 M94 76 V96" fill="none"/></g><path d="M20 56 q10 -10 20 0 q10 -10 20 0 q10 -10 20 0 q10 -10 20 0" fill="#6d4c41" ${sk(2)}/>`,
-  espia: `<circle cx="50" cy="52" r="24" fill="#e3f2fd" ${sk(4)}/><path d="M68 70 l26 26" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M68 70 l26 26" stroke="#8d6e63" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="52" rx="12" ry="8" fill="#fff" ${sk(2)}/><circle cx="50" cy="52" r="4" fill="${INK}"/>`,
-  tormenta: `<path d="M20 52 q0 -20 20 -18 q6 -20 30 -14 q18 -4 24 14 q16 2 14 18 z" fill="#455a64" ${sk()}/><path d="M60 54 l-12 22 h12 l-8 22" fill="none" stroke="#ffeb3b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g fill="#4fc3f7" ${sk(1.5)}><path d="M30 66 q-5 8 0 10 q5 -2 0 -10z"/><path d="M84 66 q-5 8 0 10 q5 -2 0 -10z"/><path d="M76 86 q-5 8 0 10 q5 -2 0 -10z"/></g>`,
-  hongo: `<rect x="50" y="62" width="20" height="36" rx="6" fill="#fff8e1" ${sk()}/><path d="M16 66 q4 -46 44 -46 q40 0 44 46z" fill="#e53935" ${sk()}/><g fill="#fff" ${sk(1.5)}><circle cx="40" cy="44" r="7"/><circle cx="66" cy="34" r="6"/><circle cx="82" cy="54" r="7"/></g>`,
-  inundacion: `<path d="M8 60 q13 -12 26 0 t26 0 t26 0 t26 0 V112 H8z" fill="#29b6f6" ${sk()}/><path d="M8 80 q13 -12 26 0 t26 0 t26 0 t26 0" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>${LARVA(-8, -30, .66)}`,
-  termitas: `<g ${sk(2.5)}><rect x="18" y="60" width="84" height="38" fill="#d4643f"/><path d="M18 79 H102 M40 60 V79 M62 60 V79 M84 60 V79 M30 79 V98 M52 79 V98 M74 79 V98" fill="none"/></g><g fill="#fff3e0" ${sk(1.8)}><ellipse cx="42" cy="54" rx="10" ry="6"/><ellipse cx="76" cy="50" rx="10" ry="6"/></g><circle cx="52" cy="53" r="4" fill="#8d6e63"/><circle cx="86" cy="49" r="4" fill="#8d6e63"/>`,
-  enferma: `<g transform="translate(-4 8) scale(.86)">${antSVG('Q')}</g><path d="M86 20 h22 M97 9 v22" stroke="#e53935" stroke-width="7" stroke-linecap="round"/><path d="M14 30 q6 -8 12 0 q6 8 12 0" fill="none" stroke="#7cb342" stroke-width="3"/>`,
-  traidora: `<g transform="translate(-4 14) scale(.78)">${antSVG('A')}</g><path d="M78 22 q16 -10 26 6" fill="none" stroke="#6f4bc4" stroke-width="5" stroke-linecap="round"/><path d="M98 22 l8 8 l2 -12z" fill="#6f4bc4" ${sk(1.5)}/>`,
-  almacen: `<path d="M34 52 q26 -16 52 0 q12 30 0 46 q-26 8 -52 0 q-12 -16 0 -46z" fill="#d7b98e" ${sk()}/><path d="M46 46 q14 -12 28 0" fill="none" ${sk(3)}/><g fill="#f3c98b" ${sk(1.5)}><circle cx="52" cy="40" r="5"/><circle cx="62" cy="36" r="5"/><circle cx="70" cy="42" r="4"/></g>`,
-  caminos: `<path d="M10 100 Q40 60 60 66 T112 22" fill="none" stroke="#c18d52" stroke-width="16" stroke-linecap="round"/><path d="M10 100 Q40 60 60 66 T112 22" fill="none" stroke="${INK}" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/><g fill="url(#antB)" ${sk(1.5)}><circle cx="30" cy="80" r="5"/><circle cx="58" cy="66" r="5"/><circle cx="84" cy="50" r="5"/></g><circle cx="108" cy="24" r="10" fill="#f3c98b" ${sk(2)}/>`,
-  incubadora: `<ellipse cx="60" cy="72" rx="46" ry="30" fill="#6e4325" ${sk()}/>${LARVA(-18, 14, .62)}${LARVA(14, 10, .62)}${LARVA(-2, 30, .62)}`,
-  reina: `<g ${sk(2)}><rect x="18" y="70" width="84" height="30" fill="#d4643f"/><path d="M18 85 H102 M32 70 V85 M60 70 V85 M88 70 V85 M46 85 V100 M74 85 V100" fill="none"/></g><path d="M38 60 L40 30 L50 44 L60 24 L70 44 L80 30 L82 60Z" fill="url(#gold)" ${sk()}/><circle cx="60" cy="42" r="3.5" fill="#e53935"/>`,
-};
-const svgArt = inner => `<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice">${inner}</svg>`;
-function antName(t, lvl) { return t === 'Q' ? 'Reina' : lvl === 3 ? `Súper ${TIPO[t].toLowerCase()}` : TIPO[t] + (lvl === 2 ? ' II' : ''); }
+// clave del juego -> clave del arte cuando no coincide
+const ARTKEY = { lluvia: 'nube' };
+function antName(t, lvl) { return t === 'Q' ? 'Reina' : lvl === 3 ? `Súper ${TIPO[t].toLowerCase()}` : TIPO[t] + (lvl === 2 ? ' legionaria' : ''); }
+const hpBadge = o => o.hp != null ? `<span class="hpb">${o.hp}</span>` : '';
+// o.owner: índice del jugador (define el color de la reina)
 function antCard(t, lvl = 1, o = {}) {
-  const name = antName(t, lvl);
-  const badge = t === 'A' ? `<div class="badge" style="color:var(--A)">${CFG.ataque[lvl - 1]}</div>`
-    : t === 'D' ? `<div class="badge" style="color:var(--D)">${CFG.defensa[lvl - 1]}</div>`
-    : t === 'Q' && o.hp != null ? `<div class="badge" style="color:var(--Q)">${o.hp}</div>` : '';
-  return `<div class="card t-${t} lv${lvl} ${o.cls || ''}" ${o.attr || ''} title="${name}">${badge}
-    <div class="art">${svgArt(scene(t) + antSVG(t, lvl))}</div><div class="ttl" ${name.length > 11 ? 'style="font-size:calc(var(--cw)*.1)"' : ''}>${name}</div>${o.extra || ''}</div>`;
+  const img = t === 'Q' ? ARTE.reina(o.owner ?? 0) : ARTE.hormiga(t, lvl);
+  return `<div class="card nueva t-${t} ${o.cls || ''}" ${o.attr || ''} title="${antName(t, lvl)}">${img}${hpBadge(o)}${o.extra || ''}</div>`;
 }
 function luckCard(key, o = {}) {
   const L = LUCK[key];
-  return `<div class="card ${L.tipo} ${L.mala ? 'mala' : ''} ${o.cls || ''}" ${o.attr || ''} title="${L.nombre}"><span class="kind">${L.tipo === 'poder' ? (L.mala ? 'Poder malo' : 'Poder') : L.mala ? 'Cosecha mala' : 'Cosecha'}</span>
-    <div class="art">${svgArt(scene(L.tipo === 'poder' ? 'P' : 'C') + ICON[key])}</div><div class="ttl">${L.nombre}</div>${o.text === false ? '' : `<div class="txt">${L.texto}</div>`}${o.extra || ''}</div>`;
+  return `<div class="card nueva ${L.tipo} ${o.cls || ''}" ${o.attr || ''} title="${L.nombre}: ${L.texto}">${ARTE.carta(ARTKEY[key] || key)}${o.extra || ''}</div>`;
 }
-function luckBack(tipo, o = {}) {
-  const poder = tipo === 'poder';
-  const bg = poder ? '#6f4bc4' : '#e7a21c', fg = poder ? '#c9b6ff' : '#ffe08a';
-  const art = `<rect width="120" height="120" fill="${bg}"/>
-    <g opacity=".35" fill="${fg}">${[0, 1, 2, 3, 4].map(i => [0, 1, 2, 3, 4].map(j => `<circle cx="${i * 30}" cy="${j * 30}" r="7"/>`).join('')).join('')}</g>
-    <circle cx="60" cy="60" r="34" fill="#fffaf0" ${sk(3)}/>
-    ${poder ? `<path d="M60 34 l7 16 l17 2 l-13 11 l4 17 l-15 -9 l-15 9 l4 -17 l-13 -11 l17 -2z" fill="#6f4bc4" ${sk(2)}/>` : `<path d="M44 74 C38 50 60 32 80 40 C78 62 62 76 44 74Z" fill="#7cc142" ${sk(2)}/><path d="M46 72 C56 60 66 50 78 42" stroke="#3b6e17" stroke-width="2" fill="none"/>`}`;
-  return `<div class="card ${o.cls || ''}" ${o.attr || ''} title="${poder ? 'Carta de poder' : 'Carta de cosecha'}"><div class="art">${svgArt(art)}</div><div class="ttl">${poder ? 'Poder' : 'Cosecha'}</div>${o.extra || ''}</div>`;
-}
-function larvaBack(o = {}) {
-  const art = `<rect width="120" height="120" fill="url(#skyL)"/><g opacity=".25" fill="#f1d9a8">${[0, 1, 2, 3].map(i => `<circle cx="${15 + i * 30}" cy="${20 + (i % 2) * 70}" r="9"/>`).join('')}</g>${LARVA()}`;
-  return `<div class="card ${o.cls || ''}" ${o.attr || ''} title="Larva"><div class="art">${svgArt(art)}</div><div class="ttl">Larva</div>${o.extra || ''}</div>`;
-}
-const targetCard = k => `<div class="card"><div class="art">${svgArt(scene('T') + ICON[k])}</div><div class="ttl">${TARGETS[k].n}</div></div>`;
-function targetBack() {
-  const art = `<rect width="120" height="120" fill="#6e4325"/><g opacity=".3" fill="#c99a55">${[0, 1, 2, 3].map(i => [0, 1, 2, 3].map(j => `<path d="M${i * 34 + 10} ${j * 34 + 4} l10 6 v12 l-10 6 l-10 -6 v-12z"/>`).join('')).join('')}</g>
-    <circle cx="60" cy="60" r="30" fill="#fffaf0" ${sk(3)}/><path d="M48 48 q0 -12 12 -12 q12 0 12 11 q0 8 -9 11 q-3 1 -3 7 v3" fill="none" stroke="#d84a35" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="81" r="4.5" fill="#d84a35"/>`;
-  return `<div class="card"><div class="art">${svgArt(art)}</div><div class="ttl">¿Objetivo?</div></div>`;
-}
-const HEART = on => `<svg viewBox="0 0 24 24"><path d="M12 21 C-2 11 4 1 12 7 C20 1 26 11 12 21Z" fill="${on ? '#e53935' : '#d7ccc8'}" stroke="${INK}" stroke-width="2"/></svg>`;
-const SUGAR = `<svg viewBox="0 0 40 40"><path d="M6 14 L20 6 L34 14 L34 28 L20 36 L6 28Z" fill="#fffaf0" ${sk(2.5)}/><path d="M6 14 L20 22 L34 14 M20 22 V36" fill="none" ${sk(2)}/><path d="M20 22 L34 14 L34 28 L20 36Z" fill="#f2dfbd"/></svg>`;
-const COOKIE = `<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="#e2a95f" ${sk(2)}/><g fill="${INK}"><circle cx="11" cy="11" r="2"/><circle cx="18" cy="17" r="2"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="10" r="1.4"/></g></svg>`;
-const MOUND = `<svg viewBox="0 0 220 150">
-  <path d="M20 128 Q40 70 80 66 Q100 30 130 50 Q170 48 196 128Z" fill="#f6dcae" ${sk(3)}/>
-  <g ${sk(2.5)}><path d="M60 110 l16-9 l16 9 v18 l-16 9 l-16-9z" fill="#fffaf0"/><path d="M60 110 l16 9 l16-9 M76 119 v18" fill="none"/>
-  <path d="M100 80 l16-9 l16 9 v18 l-16 9 l-16-9z" fill="#fffaf0"/><path d="M100 80 l16 9 l16-9 M116 89 v18" fill="none"/>
-  <path d="M122 112 l14-8 l14 8 v16 l-14 8 l-14-8z" fill="#fffaf0"/><circle cx="156" cy="96" r="12" fill="#e2a95f"/><circle cx="44" cy="96" r="9" fill="#f48fb1"/></g>
-  <g fill="${INK}"><circle cx="152" cy="92" r="2"/><circle cx="160" cy="99" r="2"/></g>
-  <g fill="#fff8c4" ${sk(1.5)}><path d="M178 40 l3 7 l7 3 l-7 3 l-3 7 l-3-7 l-7-3 l7-3z"/><path d="M34 48 l2 5 l5 2 l-5 2 l-2 5 l-2-5 l-5-2 l5-2z"/></g>
-</svg>`;
+const dorso = (tipo, titulo, o = {}) => `<div class="card nueva ${o.cls || ''}" ${o.attr || ''} title="${titulo}">${ARTE.reverso(tipo)}${o.extra || ''}</div>`;
+function luckBack(tipo, o = {}) { return tipo === 'poder' ? dorso('poder', 'Carta de poder', o) : dorso('cosecha', 'Carta de cosecha', o); }
+const larvaBack = (o = {}) => dorso('larva', 'Larva', o);
+const targetCard = k => `<div class="card nueva">${ARTE.objetivo(k)}</div>`;
+function targetBack() { return `<div class="card nueva">${ARTE.reverso('objetivo')}</div>`; }
+const HEART = on => `<span class="hrt ${on ? '' : 'off'}">${ARTE.pieza('Corazon')}</span>`;
+const SUGAR = ARTE.pieza('Comida');
+const COOKIE = ARTE.pieza('Comida');
 
 /* ===================== Fichas (reverso con información) ===================== */
 const DESC = {
@@ -1373,7 +1271,7 @@ function terrHTML(p, pos) {
   const powers = me ? '' : `<div class="blk"><h4>Poderes <span>${p.powers.length}</span></h4>${fan(p.powers.map(() => luckBack('poder', { cls: 'sm click', attr: `data-a="info" data-src="rpower:${p.id}"` })), 'Ninguno')}</div>`;
   return `<div class="terr pos-${pos} ${me ? 'me' : ''} ${active ? 'active' : ''} ${p.alive ? '' : 'dead'}" style="--pc:${p.color}">
     <div class="blk queenblk"><div class="qname">${esc(p.name)}<small>${status}</small>${active ? '<small>jugando</small>' : ''}</div>
-      <div class="qrow">${antCard('Q', 1, { cls: 'sm click', hp: p.hp, attr: `data-a="info" data-src="queen:${p.id}"` })}
+      <div class="qrow">${antCard('Q', 1, { owner: p.id, cls: 'sm click', hp: p.hp, attr: `data-a="info" data-src="queen:${p.id}"` })}
       <div class="stats"><div class="hearts">${Array.from({ length: CFG.vida }, (_, i) => HEART(i < p.hp)).join('')}</div>
         <div class="foodc" title="Almacén de comida">${SUGAR}${p.food}</div>
         <div class="walls" title="Murallas">${[0, 1, 2, 3].map(i => `<span class="brick ${i < p.walls ? '' : 'off'}"></span>`).join('')}</div></div>
@@ -1399,28 +1297,8 @@ function depoHTML(p, pos) {
 // El tablero, rectangular a lo ancho: al centro un gran almacén de comida infinita con los 4 mazos,
 // 3 caminos curvos por colmena (el del centro en S, para que las recolectoras queden repartidas)
 // y 6 círculos de defensoras frente a cada colmena.
-const VBW = 2200, VBH = 1000, CX = VBW / 2, CY = VBH / 2;
-const FOOD = { w: 820, h: 380 }; // rectángulo central
-// Marco de cada lado: punto medio del borde (E), hacia adentro (n) y a lo largo del borde (t).
-// Cada camino es una lista de puntos (u a lo largo del borde, w hacia adentro); termina en el borde del almacén.
-const LONG = {
-  lanes: [[[-600, 0], [-560, 130], [-400, 230], [-260, 310]], [[0, 0], [190, 80], [190, 170], [-170, 215], [-170, 270], [0, 310]], [[600, 0], [560, 130], [400, 230], [260, 310]]],
-  defs: [[-700, 88], [-805, 88], [-910, 88], [700, 88], [805, 88], [910, 88]],
-  atks: [[-470, 48], [-400, 48], [-330, 48], [-470, 112], [-400, 112], [-330, 112], [300, 48], [370, 48], [440, 48], [300, 112], [370, 112], [440, 112]],
-  walls: [[-385, 168, 115], [-265, 168, 115], [295, 168, 115], [410, 168, 115]],
-};
-const SHORT = {
-  lanes: [[[-300, 0], [-330, 260], [-240, 500], [-120, 690]], [[0, 0], [50, 230], [-50, 460], [0, 690]], [[300, 0], [330, 260], [240, 500], [120, 690]]],
-  defs: [[-205, 80], [-120, 80], [120, 80], [205, 80], [-165, 170], [165, 170]],
-  atks: [[-235, 270], [-170, 270], [-105, 270], [-235, 335], [-170, 335], [-105, 335], [105, 270], [170, 270], [235, 270], [105, 335], [170, 335], [235, 335]],
-  walls: [[-215, 400, 80], [-130, 400, 80], [130, 400, 80], [215, 400, 80]],
-};
-const SIDES = {
-  bottom: { E: [CX, VBH], n: [0, -1], t: [1, 0], ...LONG },
-  top: { E: [CX, 0], n: [0, 1], t: [-1, 0], ...LONG },
-  left: { E: [0, CY], n: [1, 0], t: [0, -1], ...SHORT },
-  right: { E: [VBW, CY], n: [-1, 0], t: [0, 1], ...SHORT },
-};
+const VBW = TB.viewBox[0], VBH = TB.viewBox[1];
+
 // Curva suave que pasa por todos los puntos (Catmull-Rom) y puntos repartidos a lo largo de ella
 function smooth(pts) {
   const seg = [];
@@ -1439,60 +1317,55 @@ function smooth(pts) {
 }
 const bez = (a, b, c, d, t) => { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; };
 function tableHTML(seats) {
-  const f = n => n.toFixed(1), v = viewer();
+  const f = n => n.toFixed(1), v = viewer(), C = TB.centro;
   let g = '';
   for (const [p, pos] of seats) {
-    const S0 = SIDES[pos], { E, n: N, t: T } = S0, at = (u, w) => [E[0] + T[0] * u + N[0] * w, E[1] + T[1] * u + N[1] * w];
+    const L = TB.lados[pos];
     const mine = p === v && p === cur() && myTurn();
-    // el almacén queda a esta distancia del borde de cada lado
-    const depth = (pos === 'left' || pos === 'right') ? CX - FOOD.w / 2 : CY - FOOD.h / 2;
     let lanes = '';
-    p.paths.forEach((cnt, i) => {
-      const pts = S0.lanes[i].map(([u, w], k, a) => at(u, k === a.length - 1 ? depth : w));
-      const { d, at: on } = smooth(pts);
-      const full = cnt === 4;
-      lanes += `<path d="${d}" class="rd-edge"/><path d="${d}" class="rd ${full ? 'full' : ''}"/><path d="${d}" class="rd-dash"/>`;
-      [.16, .38, .6, .82].forEach((fr, j) => {
-        const [x, y] = on(fr);
+    L.carriles.forEach((pts, i) => {
+      const { d } = smooth(pts), cnt = p.paths[i];
+      lanes += `<path d="${d}" class="rd-edge"/><path d="${d}" class="rd ${cnt === 4 ? 'full' : ''}"/><path d="${d}" class="rd-dash"/>`;
+      // recolectoras: el espacio 0 está junto a la colmena
+      L.recolectoras[i].forEach(([x, y], j) => {
         lanes += j < cnt
-          ? `<g class="spot on" transform="translate(${f(x)} ${f(y)})" data-a="info" data-src="path:${p.id}:${i}"><title>Recolectora · camino ${i + 1}</title><circle r="36"/><g transform="scale(.52) translate(-60 -56)">${antSVG('R', 1)}</g></g>`
-          : `<g class="spot" ${mine && j === cnt ? `data-drop="R:${i}"` : ''} transform="translate(${f(x)} ${f(y)})"><circle r="26"/></g>`;
+          ? `<g class="spot on" transform="translate(${f(x)} ${f(y)})" data-a="info" data-src="path:${p.id}:${i}"><title>Recolectora · camino ${i + 1}</title><circle r="${RAD.R + 7}"/><g>${ARTE.fichaG('R', 1, RAD.R)}</g></g>`
+          : `<g class="spot" ${mine && j === cnt ? `data-drop="R:${i}"` : ''} transform="translate(${f(x)} ${f(y)})"><circle r="${RAD.R + 5}"/></g>`;
       });
-      if (full) { const [bx, by] = on(.95); lanes += `<g class="gain" transform="translate(${f(bx)} ${f(by)})"><circle r="24"/><text y="8">+2</text></g>`; }
-      const [nx, ny] = at(S0.lanes[i][0][0], 26); lanes += `<g class="lno" transform="translate(${f(nx)} ${f(ny)})"><circle r="18"/><text y="7">${i + 1}</text></g>`;
+      if (cnt === 4) { const [x, y] = L.recolectoras[i][3]; lanes += `<g class="gain" transform="translate(${f(x + 44)} ${f(y - 44)})"><circle r="24"/><text y="8">+2</text></g>`; }
+      const [nx, ny] = pts[0];
+      lanes += `<g class="lno" transform="translate(${f(nx)} ${f(ny)})"><circle r="18"/><text y="7">${i + 1}</text></g>`;
     });
     // defensoras desplegadas: de la más fuerte a la más débil
     const defs = [];
     for (let l = 2; l >= 0; l--) for (let k = 0; k < p.def[l]; k++) defs.push(l);
-    S0.defs.forEach(([u, w], j) => {
-      const [x, y] = at(u, w), l = defs[j];
+    L.defensoras.forEach(([x, y], j) => {
+      const l = defs[j];
       lanes += l != null
-        ? `<g class="dspot on" transform="translate(${f(x)} ${f(y)})" data-a="info" data-src="def:${p.id}:${l}"${mine ? ` data-fz="D:${l}"` : ''}><title>${antName('D', l + 1)}</title><circle r="46"/><g transform="scale(.68) translate(-60 -58)">${antSVG('D', l + 1)}</g><g class="dv" transform="translate(34 -34)"><circle r="17"/><text y="7">${CFG.defensa[l]}</text></g></g>`
-        : `<g class="dspot" ${mine && j === defs.length ? 'data-drop="D"' : ''} transform="translate(${f(x)} ${f(y)})"><circle r="40"/><path class="shd" d="M0 -18 L15 -11 Q15 8 0 18 Q-15 8 -15 -11Z"/></g>`;
+        ? `<g class="dspot on" transform="translate(${f(x)} ${f(y)})" data-a="info" data-src="def:${p.id}:${l}"${mine ? ` data-fz="D:${l}"` : ''}><title>${antName('D', l + 1)}</title><circle r="${RAD.D + 7}"/><g>${ARTE.fichaG('D', l + 1, RAD.D)}</g></g>`
+        : `<g class="dspot" ${mine && j === defs.length ? 'data-drop="D"' : ''} transform="translate(${f(x)} ${f(y)})"><circle r="${RAD.D + 5}"/></g>`;
     });
-    // murallas: detrás de las atacantes (hacia el centro)
-    S0.walls.forEach(([u, w, len], j) => {
-      const [x, y] = at(u, w), horiz = N[0] === 0, W = horiz ? len : 34, H = horiz ? 34 : len;
-      lanes += `<g class="wall ${j < p.walls ? 'on' : ''}" transform="translate(${f(x)} ${f(y)})"><rect x="${-W / 2}" y="${-H / 2}" width="${W}" height="${H}" rx="6"/>${j < p.walls ? (horiz ? `<path d="M${-W / 2} 0 H${W / 2} M${-W / 6} ${-H / 2} V0 M${W / 6} ${-H / 2} V0 M0 0 V${H / 2} M${-W / 3} 0 V${H / 2} M${W / 3} 0 V${H / 2}"/>` : `<path d="M0 ${-H / 2} V${H / 2} M${-W / 2} ${-H / 6} H0 M${-W / 2} ${H / 6} H0 M0 0 H${W / 2} M0 ${-H / 3} H${W / 2} M0 ${H / 3} H${W / 2}"/>`) : ''}</g>`;
+    // murallas: bloques de barro detrás de las atacantes
+    L.murallas.forEach(([x, y], j) => {
+      lanes += `<g class="wall ${j < p.walls ? 'on' : ''}" transform="translate(${f(x)} ${f(y)})">${j < p.walls ? `<g>${ARTE.fichaG('W', 1, RAD.W)}</g>` : `<circle class="wslot" r="${RAD.W}"/>`}</g>`;
     });
     // atacantes desplegadas (máximo 12): de la más fuerte a la más débil
     const atks = [];
     for (let l = 2; l >= 0; l--) for (let k = 0; k < p.atk[l]; k++) atks.push(l);
-    S0.atks.forEach(([u, w], j) => {
-      const [x, y] = at(u, w), l = atks[j];
+    L.atacantes.forEach(([x, y], j) => {
+      const l = atks[j];
       lanes += l != null
-        ? `<g class="aspot on lv${l + 1}" transform="translate(${f(x)} ${f(y)})" data-a="info" data-src="atk:${p.id}:${l}"${mine ? ` data-fz="A:${l}"` : ''}><title>${antName('A', l + 1)}</title><circle r="31"/><g transform="scale(.44) translate(-60 -58)">${antSVG('A', l + 1)}</g>${l ? `<g class="dv" transform="translate(24 -24)"><circle r="13"/><text y="6">${CFG.ataque[l]}</text></g>` : ''}</g>`
-        : `<g class="aspot" ${mine && j === atks.length ? 'data-drop="A"' : ''} transform="translate(${f(x)} ${f(y)})"><circle r="${mine && j === atks.length ? 26 : 16}"/></g>`;
+        ? `<g class="aspot on lv${l + 1}" transform="translate(${f(x)} ${f(y)})" data-a="info" data-src="atk:${p.id}:${l}"${mine ? ` data-fz="A:${l}"` : ''}><title>${antName('A', l + 1)}</title><circle r="${RAD.A + 6}"/><g>${ARTE.fichaG('A', l + 1, RAD.A)}</g></g>`
+        : `<g class="aspot" ${mine && j === atks.length ? 'data-drop="A"' : ''} transform="translate(${f(x)} ${f(y)})"><circle r="${mine && j === atks.length ? RAD.A + 2 : RAD.A - 4}"/></g>`;
     });
     g += `<g class="seatlanes ${p.alive ? '' : 'dead'}" style="--pc:${p.color}">${lanes}</g>`;
   }
-  const x0 = CX - FOOD.w / 2, y0 = CY - FOOD.h / 2;
-  const mound = MOUND.replace('<svg ', `<svg x="${CX - 120}" y="${CY - 120}" width="240" height="165" `);
-  const plaza = `<rect x="${x0 - 22}" y="${y0 - 22}" width="${FOOD.w + 44}" height="${FOOD.h + 44}" rx="62" fill="#c4945a55"/>
-    <rect x="${x0}" y="${y0}" width="${FOOD.w}" height="${FOOD.h}" rx="44" fill="url(#plazaG)" stroke="${INK}" stroke-width="8"/>${mound}
-    <g transform="translate(${CX} ${CY + 78})"><rect x="-130" y="-22" width="260" height="44" rx="22" fill="#f2b81f" stroke="${INK}" stroke-width="5"/><text y="11" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="30" fill="${INK}">Comida infinita</text></g>`;
-  const box = `left:${x0 / VBW * 100}%;top:${y0 / VBH * 100}%;width:${FOOD.w / VBW * 100}%;height:${FOOD.h / VBH * 100}%`;
-  return `<div class="tablero"><svg viewBox="0 0 ${VBW} ${VBH}" class="roads"><defs><radialGradient id="plazaG"><stop offset="0" stop-color="#f6dcae"/><stop offset="1" stop-color="#d9a86a"/></radialGradient></defs>${g}${plaza}</svg>
+  // comida infinita en el centro, sobre una plaza circular
+  const plaza = `<circle cx="${C.x}" cy="${C.y}" r="${C.radio + 22}" fill="#c4945a55"/>
+    <circle cx="${C.x}" cy="${C.y}" r="${C.radio}" fill="url(#plazaG)" stroke="${INK}" stroke-width="8"/>
+    ${ARTE.pieza('ComidaInfinita', { attr: `x="${C.x - 150}" y="${C.y - 150}" width="300" height="300"` })}`;
+  const box = `left:${(C.x - C.radio) / VBW * 100}%;top:${(C.y - C.radio) / VBH * 100}%;width:${2 * C.radio / VBW * 100}%;height:${2 * C.radio / VBH * 100}%`;
+  return `<div class="tablero"><svg viewBox="0 0 ${VBW} ${VBH}" class="roads"><defs><radialGradient id="plazaG"><stop offset="0" stop-color="#fbe7bd"/><stop offset="1" stop-color="#e2b77c"/></radialGradient></defs>${g}${plaza}</svg>
     <div class="cpiles" style="${box}">${pilesHTML()}</div></div>`;
 }
 
@@ -1502,9 +1375,9 @@ function pilesHTML() {
   const canLuck = me && !S.t.luck;
   const canLarva = me && S.t.luck; // las larvas se toman en cualquier momento, después de la cosecha
   const canBuy = me && S.t.luck && canBuyPower(p);
-  return `<div class="cgrp"><div class="cp">${Rk ? luckBack('cosecha', { cls: canLuck ? 'click glow' : '', attr: canLuck ? 'data-a="luckInfo" data-s="R"' : '' }) : luckBack('cosecha', { cls: 'dim' })}<span>Oculta · ${S.luckR.length}</span></div>
+  return `<div class="cgrp v"><div class="cp">${Rk ? luckBack('cosecha', { cls: canLuck ? 'click glow' : '', attr: canLuck ? 'data-a="luckInfo" data-s="R"' : '' }) : luckBack('cosecha', { cls: 'dim' })}<span>Oculta · ${S.luckR.length}</span></div>
     <div class="cp">${L ? luckCard(L, { cls: 'click' + (canLuck ? ' glow' : ''), attr: canLuck ? 'data-a="luckInfo" data-s="L"' : `data-a="info" data-src="luck:${L}"` }) : luckBack('cosecha', { cls: 'dim' })}<span>Visible · ${S.luckL.length}</span></div></div>
-    <div class="cgrp"><div class="cp">${luckBack('poder', { cls: (S.pdeck.length + S.pdiscard.length ? '' : 'dim') + (canBuy ? ' click glow' : ''), attr: canBuy ? 'data-a="buyPower"' : '' })}<span>Poder · ${CFG.poderPrecio} 🍪</span></div>
+    <div class="cgrp v"><div class="cp">${luckBack('poder', { cls: (S.pdeck.length + S.pdiscard.length ? '' : 'dim') + (canBuy ? ' click glow' : ''), attr: canBuy ? 'data-a="buyPower"' : '' })}<span>Poder · ${CFG.poderPrecio} 🍪</span></div>
     <div class="cp">${larvaBack({ cls: canLarva ? 'click glow' : '', attr: canLarva ? 'data-a="larva"' : '' })}<span>Larvas · ${S.deck.length}${canLarva ? `<br>${S.t.free ? `otra: ${CFG.larvaExtra}` : '¡gratis!'}` : ''}</span></div></div>`;
 }
 
@@ -1536,7 +1409,7 @@ function attackHTML(p) {
   const splits = S.t.powerUsed ? [] : [['dividir2', 2], ['dividir3', 3]].filter(([k]) => usable(p, k));
   const royal = !S.t.powerUsed && usable(p, 'directo');
   const dmg = Math.min(q.hp, Math.floor(atkPow(A.waves[0]) / heartCost(true)));
-  return `<h3 class="atkq">¿A quién atacas?</h3><div class="rivals">${rivalsOf(p).map(r => `<div class="rival ${r.id === A.rival ? 'on' : ''}" style="--pc:${r.color}" data-a="rival" data-id="${r.id}">${antCard('Q', 1, { cls: 'md', hp: r.hp })}<b>${esc(r.name)}</b><span>♥ ${r.hp} · escudo ${shield(r)}</span><span>murallas ${r.walls} · defensoras ${sum(r.def)} · atacantes ${sum(r.atk)}</span>${r.id === A.rival ? '<em>¡A esta!</em>' : ''}</div>`).join('')}</div>
+  return `<h3 class="atkq">¿A quién atacas?</h3><div class="rivals">${rivalsOf(p).map(r => `<div class="rival ${r.id === A.rival ? 'on' : ''}" style="--pc:${r.color}" data-a="rival" data-id="${r.id}">${antCard('Q', 1, { owner: r.id, cls: 'md', hp: r.hp })}<b>${esc(r.name)}</b><span>♥ ${r.hp} · escudo ${shield(r)}</span><span>murallas ${r.walls} · defensoras ${sum(r.def)} · atacantes ${sum(r.atk)}</span>${r.id === A.rival ? '<em>¡A esta!</em>' : ''}</div>`).join('')}</div>
     <div class="row">
       ${splits.length || royal ? `<b>Ataque:</b><button class="${A.waves.length === 1 && !A.direct ? 'go' : ''}" data-a="split" data-n="1">Una ola</button>${splits.map(([k, n]) => `<button class="${A.waves.length === n ? 'go' : ''}" data-a="split" data-n="${n}">${LUCK[k].nombre} (${n})</button>`).join('')}${royal ? `<button class="${A.direct ? 'go' : ''}" data-a="royal">👑 ${LUCK.directo.nombre}</button>` : ''}` : ''}</div>
     <div class="row" style="align-items:flex-start"><div class="waves">${waves}</div>
@@ -1548,7 +1421,7 @@ function setupHTML() {
   const st = UI.setup;
   return `<div class="wrap"><div class="setup">
     <div><div class="big-logo">Colonia<small>LA GUERRA DE LAS REINAS</small></div>
-      <div class="hero" style="margin-top:34px">${antCard('A', 3, { cls: 'lg' })}${antCard('Q', 1, { cls: 'lg', hp: CFG.vida })}${antCard('D', 2, { cls: 'lg' })}</div></div>
+      <div class="hero" style="margin-top:34px">${antCard('A', 3, { cls: 'lg' })}${antCard('Q', 1, { owner: 0, cls: 'lg', hp: CFG.vida })}${antCard('D', 2, { cls: 'lg' })}</div></div>
     <div class="panel">
       <h2 style="font-size:26px">Nueva partida</h2>
       <p style="margin:6px 0 10px">Junta comida, incuba larvas, fusiona hormigas y derriba a las reinas rivales. Gana la última reina en pie.</p>
@@ -1659,13 +1532,13 @@ function renderOverlay() {
   }
   if (S && S.winner != null && !UI.winSeen) {
     const w = S.players[S.winner];
-    ov.innerHTML = `<div class="ov"><div class="dlg dark"><h2>¡${esc(w.name)} gana!</h2><p>Su reina es la última en pie.</p><div style="margin:14px 0;display:flex;justify-content:center">${antCard('Q', 1, { cls: 'lg', hp: w.hp })}</div><button class="go" data-a="winok">Ver el tablero</button> <button data-a="menu">Nueva partida</button></div></div>`;
+    ov.innerHTML = `<div class="ov"><div class="dlg dark"><h2>¡${esc(w.name)} gana!</h2><p>Su reina es la última en pie.</p><div style="margin:14px 0;display:flex;justify-content:center">${antCard('Q', 1, { owner: w.id, cls: 'lg', hp: w.hp })}</div><button class="go" data-a="winok">Ver el tablero</button> <button data-a="menu">Nueva partida</button></div></div>`;
     return;
   }
   if (S && S.curtain && S.winner == null && !cur().bot) {
     const p = cur();
     ov.innerHTML = `<div class="ov curtain"><div class="dlg" style="text-align:center"><h2 style="color:${p.color}">Turno de ${esc(p.name)}</h2><p>Pasa el dispositivo. Los demás, ¡no miren la mano!</p>
-      <div style="margin:12px 0;display:flex;justify-content:center">${antCard('Q', 1, { cls: 'lg', hp: p.hp })}</div><button class="go" data-a="curtain">Ver mi colmena</button></div></div>`;
+      <div style="margin:12px 0;display:flex;justify-content:center">${antCard('Q', 1, { owner: p.id, cls: 'lg', hp: p.hp })}</div><button class="go" data-a="curtain">Ver mi colmena</button></div></div>`;
     return;
   }
   ov.innerHTML = '';
@@ -1676,7 +1549,7 @@ function ask(title, body, options, cancel = true) {
 async function chooseRival(p, why) {
   const rs = rivalsOf(p);
   if (rs.length === 1) return rs[0].id;
-  return ask(why, '', rs.map(r => ({ label: `${esc(r.name)} · ♥${r.hp} · comida ${r.food}`, value: r.id, html: antCard('Q', 1, { cls: 'sm', hp: r.hp }) })));
+  return ask(why, '', rs.map(r => ({ label: `${esc(r.name)} · ♥${r.hp} · comida ${r.food}`, value: r.id, html: antCard('Q', 1, { owner: r.id, cls: 'sm', hp: r.hp }) })));
 }
 
 /* ===================== Acciones del jugador ===================== */

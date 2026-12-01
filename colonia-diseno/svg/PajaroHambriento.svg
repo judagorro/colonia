@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="PajaroHambriento__d5-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<g id="PajaroHambriento__d5-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#fff6d0" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.6"></path></g>
+<path id="PajaroHambriento__d5-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+</defs>
+<g id="PajaroHambriento__d5-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#ffd23f" stroke="#8e1c1a" stroke-width="7"></rect>
+<g clip-path="url(#PajaroHambriento__d5-win)">
+<rect x="22" y="22" width="356" height="356" fill="#ffd45c"></rect>
+<g fill="#ffdf7a"><use href="#PajaroHambriento__d5-hex" x="62" y="70"></use><use href="#PajaroHambriento__d5-hex" x="154" y="70"></use><use href="#PajaroHambriento__d5-hex" x="246" y="70"></use><use href="#PajaroHambriento__d5-hex" x="338" y="70"></use></g>
+<g fill="#ffeaa0"><use href="#PajaroHambriento__d5-hex" x="16" y="150"></use><use href="#PajaroHambriento__d5-hex" x="108" y="150"></use><use href="#PajaroHambriento__d5-hex" x="200" y="150"></use><use href="#PajaroHambriento__d5-hex" x="292" y="150"></use><use href="#PajaroHambriento__d5-hex" x="384" y="150"></use></g>
+<g fill="#f7c234"><use href="#PajaroHambriento__d5-hex" x="62" y="230"></use><use href="#PajaroHambriento__d5-hex" x="154" y="230"></use><use href="#PajaroHambriento__d5-hex" x="246" y="230"></use><use href="#PajaroHambriento__d5-hex" x="338" y="230"></use></g>
+<g fill="#e6a81a"><use href="#PajaroHambriento__d5-hex" x="16" y="310"></use><use href="#PajaroHambriento__d5-hex" x="108" y="310"></use><use href="#PajaroHambriento__d5-hex" x="200" y="310"></use><use href="#PajaroHambriento__d5-hex" x="292" y="310"></use><use href="#PajaroHambriento__d5-hex" x="384" y="310"></use></g>
+<ellipse cx="200" cy="196" rx="150" ry="140" fill="#fffbe6" opacity="0.4"></ellipse>
+<g transform="matrix(0.8866 0 0 0.8866 2.49 10.97)"><path d="M22 250C20 150 60 82 140 82C214 82 246 140 240 196C234 262 168 308 100 304C64 302 36 286 22 250Z" fill="#3f8fdc" stroke="#27323a" stroke-width="7" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.8866 0 0 0.8866 2.49 10.97)"><path d="M92 92Q82 54 100 40M120 84q4-36 28-44M148 86q18-28 44-26" fill="none" stroke="#27323a" stroke-width="16" stroke-linecap="round"></path></g><g transform="matrix(0.8866 0 0 0.8866 2.49 10.97)"><path d="M92 92Q82 54 100 40M120 84q4-36 28-44M148 86q18-28 44-26" fill="none" stroke="#3f8fdc" stroke-width="7" stroke-linecap="round"></path></g>
+<g transform="matrix(0.8866 0 0 0.8866 2.49 10.97)"><path d="M52 230C100 214 148 236 166 270C122 298 66 280 52 230Z" fill="#246bb4" stroke="#27323a" stroke-width="6" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.8866 0 0 0.8866 2.49 10.97)"><g fill="#27153f" stroke="#27323a" stroke-width="5"><ellipse cx="122" cy="146" rx="24" ry="28"></ellipse><ellipse cx="184" cy="146" rx="22" ry="26"></ellipse></g></g>
+<g transform="matrix(0.8866 0 0 0.8866 2.49 10.97)"><g fill="#ffffff"><circle cx="132" cy="136" r="10"></circle><circle cx="193" cy="137" r="9"></circle><circle cx="113" cy="158" r="4"></circle><circle cx="176" cy="157" r="4"></circle></g></g>
+<g transform="matrix(0.8866 0 0 0.8866 2.49 10.97)"><path d="M92 108l48 12M216 108l-44 12" stroke="#27323a" stroke-width="9" stroke-linecap="round"></path></g>
+<g transform="matrix(0.8866 0 0 0.8866 2.49 10.97)"><path d="M214 160L350 190L224 212Z" fill="#ff9a2e" stroke="#27323a" stroke-width="7" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.8866 0 0 0.8866 2.49 10.97)"><path d="M216 226L322 272L196 264Z" fill="#e0771a" stroke="#27323a" stroke-width="7" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.8866 0 0 0.8866 2.49 10.97)"><g transform="translate(300 232) rotate(16) scale(0.36) translate(-200 -240)">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M180 350L150 420M220 350l50 70M180 292Q110 280 90 220M220 292q60-6 90-60" stroke="#27323a" stroke-width="40"></path><path d="M180 350L150 420M220 350l50 70M180 292Q110 280 90 220M220 292q60-6 90-60" stroke="#d84a35" stroke-width="20"></path></g>
+<ellipse cx="200" cy="320" rx="42" ry="50" fill="#e45c44" stroke="#27323a" stroke-width="12"></ellipse>
+<use href="#PajaroHambriento__d5-head" fill="#e45c44" stroke="#27323a" stroke-width="14"></use>
+<g fill="#27153f"><ellipse cx="156" cy="196" rx="37" ry="43"></ellipse><ellipse cx="244" cy="196" rx="37" ry="43"></ellipse></g>
+<g fill="#a83220"><circle cx="156" cy="196" r="23"></circle><circle cx="244" cy="196" r="23"></circle></g>
+<g fill="#ffffff"><circle cx="168" cy="180" r="13"></circle><circle cx="256" cy="180" r="13"></circle><circle cx="143" cy="207" r="7"></circle><circle cx="231" cy="207" r="7"></circle></g>
+<ellipse cx="200" cy="254" rx="20" ry="18" fill="#6d1d38" stroke="#27323a" stroke-width="12"></ellipse>
+<path d="M104 152C104 90 148 66 200 66S296 90 296 152Q200 120 104 152Z" fill="#c23a28" stroke="#27323a" stroke-width="12" stroke-linejoin="round"></path>
+</g></g>
+<g transform="matrix(1 0 0 0.8866 0 10.97)"><path d="M22 344Q200 322 378 344V700H22Z" fill="#8fc24a" stroke="#27323a" stroke-width="5"></path></g>
+</g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#8e1c1a" stroke-width="5"></rect>
+<rect x="204" y="34" width="162" height="30" rx="15" fill="#8e1c1a" stroke="#27323a" stroke-width="3"></rect>
+<text x="285" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="15" letter-spacing="1" fill="#ffffff">COSECHA MALA</text>
+
+
+<rect x="30" y="304" width="340" height="68" rx="18" fill="#fffaf0" stroke="#8e1c1a" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="335" font-size="23">Pierdes una atacante</text><text x="200" y="360" font-size="23">normal.</text></g>
+<rect x="34" y="274" width="332" height="36" rx="18" fill="#8e1c1a" stroke="#27323a" stroke-width="4"></rect><text x="200" y="301" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#ffffff">PÁJARO HAMBRIENTO</text></g>
+</defs><use href="#PajaroHambriento__d5-card"/></svg>

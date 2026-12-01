@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="AtaqueAbanico__ab-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<radialGradient id="AtaqueAbanico__ab-light" cx="0.5" cy="0.3" r="0.6"><stop offset="0" stop-color="#fff0b8" stop-opacity="0.95"></stop><stop offset="0.5" stop-color="#ffd98a" stop-opacity="0.35"></stop><stop offset="1" stop-color="#ffd98a" stop-opacity="0"></stop></radialGradient>
+<g id="AtaqueAbanico__ab-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#b9b1c2" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.35"></path></g>
+<path id="AtaqueAbanico__ab-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+<g id="AtaqueAbanico__ab-ant">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M180 350L150 420M220 350l36 70M180 292Q110 306 96 250M220 292q40 24 94-8M220 322q34 38 82 26M180 322Q126 330 130 372" stroke="#27323a" stroke-width="34"></path><path d="M180 350L150 420M220 350l36 70M180 292Q110 306 96 250M220 292q40 24 94-8M220 322q34 38 82 26M180 322Q126 330 130 372" stroke="#d84a35" stroke-width="17"></path></g>
+<g fill="#5a1a10" stroke="#27323a" stroke-width="9"><ellipse cx="142" cy="428" rx="25" ry="15"></ellipse><ellipse cx="264" cy="428" rx="25" ry="15"></ellipse></g>
+<ellipse cx="200" cy="320" rx="42" ry="50" fill="#e45c44" stroke="#27323a" stroke-width="10"></ellipse>
+<path d="M340 108L290 408" stroke="#27323a" stroke-width="26" stroke-linecap="round"></path><path d="M340 108L290 408" stroke="#b97d3e" stroke-width="12" stroke-linecap="round"></path>
+<path d="M350 36C378 68 374 100 342 124C312 98 316 66 350 36Z" fill="#dfe7ec" stroke="#27323a" stroke-width="10" stroke-linejoin="round"></path>
+<g fill="#e45c44" stroke="#27323a" stroke-width="9"><circle cx="96" cy="248" r="22"></circle><circle cx="314" cy="282" r="20"></circle><circle cx="301" cy="348" r="19"></circle></g>
+<g fill="none" stroke="#27323a" stroke-width="12" stroke-linecap="round"><path d="M128 132Q84 128 62 104M272 132q34-18 36-50"></path></g>
+<g fill="#ffd23f" stroke="#27323a" stroke-width="7"><circle cx="60" cy="100" r="15"></circle><circle cx="308" cy="80" r="15"></circle></g>
+<use href="#AtaqueAbanico__ab-head" fill="#e45c44" stroke="#27323a" stroke-width="11"></use>
+<g fill="#27153f"><ellipse cx="156" cy="196" rx="37" ry="43"></ellipse><ellipse cx="244" cy="196" rx="37" ry="43"></ellipse></g>
+<g fill="#ffffff"><circle cx="170" cy="190" r="15"></circle><circle cx="258" cy="190" r="15"></circle><circle cx="144" cy="214" r="7"></circle><circle cx="232" cy="214" r="7"></circle></g>
+<path d="M116 148L192 180M284 148L208 180" fill="none" stroke="#27323a" stroke-width="16" stroke-linecap="round"></path>
+<path d="M168 248Q200 256 232 244Q222 274 198 272T168 248Z" fill="#6d1d38" stroke="#27323a" stroke-width="9" stroke-linejoin="round"></path>
+<path d="M104 152C104 90 148 66 200 66S296 90 296 152Q248 130 214 138L200 168L186 138Q152 130 104 152Z" fill="#c23a28" stroke="#27323a" stroke-width="10" stroke-linejoin="round"></path>
+<circle cx="200" cy="108" r="13" fill="#f2b81f" stroke="#27323a" stroke-width="7"></circle>
+</g>
+</defs>
+<g id="AtaqueAbanico__ab-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#2b282f" stroke="#e0a526" stroke-width="7"></rect>
+<g clip-path="url(#AtaqueAbanico__ab-win)">
+<rect x="22" y="22" width="356" height="356" fill="#5a5461"></rect>
+<g fill="#6c6574"><use href="#AtaqueAbanico__ab-hex" x="62" y="70"></use><use href="#AtaqueAbanico__ab-hex" x="154" y="70"></use><use href="#AtaqueAbanico__ab-hex" x="246" y="70"></use><use href="#AtaqueAbanico__ab-hex" x="338" y="70"></use></g>
+<g fill="#827b8b"><use href="#AtaqueAbanico__ab-hex" x="16" y="150"></use><use href="#AtaqueAbanico__ab-hex" x="108" y="150"></use><use href="#AtaqueAbanico__ab-hex" x="200" y="150"></use><use href="#AtaqueAbanico__ab-hex" x="292" y="150"></use><use href="#AtaqueAbanico__ab-hex" x="384" y="150"></use></g>
+<g fill="#47424e"><use href="#AtaqueAbanico__ab-hex" x="62" y="230"></use><use href="#AtaqueAbanico__ab-hex" x="154" y="230"></use><use href="#AtaqueAbanico__ab-hex" x="246" y="230"></use><use href="#AtaqueAbanico__ab-hex" x="338" y="230"></use></g>
+<g fill="#2c2832"><use href="#AtaqueAbanico__ab-hex" x="16" y="310"></use><use href="#AtaqueAbanico__ab-hex" x="108" y="310"></use><use href="#AtaqueAbanico__ab-hex" x="200" y="310"></use><use href="#AtaqueAbanico__ab-hex" x="292" y="310"></use><use href="#AtaqueAbanico__ab-hex" x="384" y="310"></use></g>
+<rect x="22" y="22" width="356" height="356" fill="url(#AtaqueAbanico__ab-light)"></rect>
+<g transform="matrix(0.7771 0 0 0.7771 44.59 5.48)"><g fill="none" stroke-linecap="round"><path d="M200 356V104M200 356C190 260 120 200 80 118M200 356C210 260 280 200 320 118" stroke="#27323a" stroke-width="32"></path><path d="M200 356V104M200 356C190 260 120 200 80 118M200 356C210 260 280 200 320 118" stroke="#ffd23f" stroke-width="20"></path></g></g>
+<g transform="matrix(0.7771 0 0 0.7771 44.59 5.48)"><g fill="#ffd23f" stroke="#27323a" stroke-width="6" stroke-linejoin="round"><path d="M200 62L226 106H174Z"></path><path d="M62 80L102 108L56 130Z"></path><path d="M338 80l-40 28 46 22z"></path></g></g>
+<g transform="matrix(0.7771 0 0 0.7771 44.59 5.48)"><use href="#AtaqueAbanico__ab-ant" transform="translate(88 232) rotate(-20) scale(0.34) translate(-200 -240)"></use></g>
+<g transform="matrix(0.7771 0 0 0.7771 44.59 5.48)"><use href="#AtaqueAbanico__ab-ant" transform="translate(312 232) rotate(20) scale(-0.34 0.34) translate(-200 -240)"></use></g>
+<g transform="matrix(0.7771 0 0 0.7771 44.59 5.48)"><use href="#AtaqueAbanico__ab-ant" transform="translate(198 204) scale(0.36) translate(-200 -240)"></use></g>
+
+
+<g transform="matrix(0.7771 0 0 0.7771 44.59 5.48)"><g fill="#fff3b0" stroke="#e9a91c" stroke-width="2"><path d="M126 52l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"></path></g></g>
+<g transform="translate(200.00 233.00) scale(1) translate(-200 -322)"><circle cx="200" cy="322" r="34" fill="#fffaf0" stroke="#27323a" stroke-width="5"></circle><text x="200" y="337" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="42" fill="#a83220">3</text></g></g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#e0a526" stroke-width="5"></rect>
+<rect x="270" y="34" width="96" height="30" rx="15" fill="#17151a" stroke="#e0a526" stroke-width="3"></rect>
+<text x="318" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#ffd66b">PODER</text>
+
+
+<rect x="30" y="304" width="340" height="68" rx="18" fill="#fffaf0" stroke="#e0a526" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a">
+<text x="200" y="335" font-size="23">Divides tu ataque</text>
+<text x="200" y="360" font-size="23">en 3 olas.</text>
+</g>
+<rect x="34" y="274" width="332" height="36" rx="18" fill="#17151a" stroke="#e0a526" stroke-width="4"></rect><text x="200" y="301" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#ffd66b">ATAQUE EN ABANICO</text></g>
+</defs><use href="#AtaqueAbanico__ab-card"/></svg>

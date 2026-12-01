@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="Inundacion__m4-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<radialGradient id="Inundacion__m4-light" cx="0.5" cy="0.35" r="0.6"><stop offset="0" stop-color="#ffd6a0" stop-opacity="0.5"></stop><stop offset="0.6" stop-color="#ff6a55" stop-opacity="0.2"></stop><stop offset="1" stop-color="#ff6a55" stop-opacity="0"></stop></radialGradient>
+<g id="Inundacion__m4-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#b86a6a" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.25"></path></g>
+<g id="Inundacion__m4-larva">
+<path d="M0-72C40-72 60-46 56-14C72 12 66 52 42 68C20 82-24 82-42 66C-64 46-66 14-54-12C-56-48-36-72 0-72Z" fill="#fff0c8" stroke="#27323a" stroke-width="7"></path>
+<path d="M-54 14Q0 38 58 10M-48 44Q0 66 50 40" fill="none" stroke="#d9ac62" stroke-width="6" stroke-linecap="round"></path>
+<g fill="#27153f"><ellipse cx="-21" cy="-28" rx="16" ry="20"></ellipse><ellipse cx="21" cy="-28" rx="16" ry="20"></ellipse></g>
+<g fill="#ffffff"><circle cx="-15" cy="-36" r="6"></circle><circle cx="27" cy="-36" r="6"></circle><circle cx="-26" cy="-20" r="3"></circle><circle cx="16" cy="-20" r="3"></circle></g>
+<path d="M-40-56l24 8M40-56l-24 8" stroke="#27323a" stroke-width="5" stroke-linecap="round"></path>
+<ellipse cx="0" cy="2" rx="9" ry="11" fill="#6d1d38" stroke="#27323a" stroke-width="4"></ellipse>
+</g>
+</defs>
+<g id="Inundacion__m4-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#3a0f14" stroke="#ff6a55" stroke-width="7"></rect>
+<g clip-path="url(#Inundacion__m4-win)">
+<rect x="22" y="22" width="356" height="356" fill="#5c2029"></rect>
+<g fill="#6e2a33"><use href="#Inundacion__m4-hex" x="62" y="70"></use><use href="#Inundacion__m4-hex" x="154" y="70"></use><use href="#Inundacion__m4-hex" x="246" y="70"></use><use href="#Inundacion__m4-hex" x="338" y="70"></use></g>
+<g fill="#82343c"><use href="#Inundacion__m4-hex" x="16" y="150"></use><use href="#Inundacion__m4-hex" x="108" y="150"></use><use href="#Inundacion__m4-hex" x="200" y="150"></use><use href="#Inundacion__m4-hex" x="292" y="150"></use><use href="#Inundacion__m4-hex" x="384" y="150"></use></g>
+<g fill="#4a1820"><use href="#Inundacion__m4-hex" x="62" y="230"></use><use href="#Inundacion__m4-hex" x="154" y="230"></use><use href="#Inundacion__m4-hex" x="246" y="230"></use><use href="#Inundacion__m4-hex" x="338" y="230"></use></g>
+<g fill="#2e0d13"><use href="#Inundacion__m4-hex" x="16" y="310"></use><use href="#Inundacion__m4-hex" x="108" y="310"></use><use href="#Inundacion__m4-hex" x="200" y="310"></use><use href="#Inundacion__m4-hex" x="292" y="310"></use><use href="#Inundacion__m4-hex" x="384" y="310"></use></g>
+<rect x="22" y="22" width="356" height="356" fill="url(#Inundacion__m4-light)"></rect>
+<g transform="matrix(1 0 0 0.9753 0 -51.90)"><path d="M22 200C40 90 150 56 224 88C272 110 276 168 236 178C204 184 190 152 214 140C180 128 150 160 168 196C190 238 300 236 378 190V700H22Z" fill="#2f8fd0" stroke="#27323a" stroke-width="7" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.9753 0 0 0.9753 4.94 -51.90)"><path d="M52 180C70 120 140 92 198 104M214 140q22 8 22 28" fill="none" stroke="#dff3ff" stroke-width="9" stroke-linecap="round"></path></g>
+<g transform="matrix(0.9753 0 0 0.9753 4.94 -51.90)"><use href="#Inundacion__m4-larva" transform="translate(112 250) rotate(-24) scale(0.82)"></use></g>
+<g transform="matrix(0.9753 0 0 0.9753 4.94 -51.90)"><use href="#Inundacion__m4-larva" transform="translate(288 262) rotate(22) scale(0.82)"></use></g>
+<g transform="matrix(0.9753 0 0 0.9753 4.94 -51.90)"><use href="#Inundacion__m4-larva" transform="translate(204 230) rotate(6) scale(0.62)"></use></g>
+<g transform="matrix(1 0 0 0.9753 0 -51.90)"><path d="M22 284Q66 254 110 284T198 284T286 284T378 278V700H22Z" fill="#46a8e4" fill-opacity="0.92" stroke="#27323a" stroke-width="6" stroke-linejoin="round"></path></g>
+<g transform="matrix(1 0 0 0.9753 0 -51.90)"><path d="M22 330Q66 304 110 330T198 330T286 330T378 324V700H22Z" fill="#1f6fb0" stroke="#27323a" stroke-width="5" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.9753 0 0 0.9753 4.94 -51.90)"><g fill="#dff3ff" stroke="#27323a" stroke-width="3"><circle cx="66" cy="150" r="9"></circle><circle cx="302" cy="150" r="11"></circle><circle cx="330" cy="184" r="7"></circle><circle cx="266" cy="112" r="6"></circle><circle cx="160" cy="304" r="6"></circle></g></g>
+</g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#ff6a55" stroke-width="5"></rect>
+<rect x="226" y="34" width="140" height="30" rx="15" fill="#1f070a" stroke="#ff6a55" stroke-width="3"></rect>
+<text x="296" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#ffb4a8">PODER MALO</text>
+
+
+<rect x="30" y="304" width="340" height="68" rx="18" fill="#fffaf0" stroke="#ff6a55" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="335" font-size="23">Pierdes todas las larvas</text><text x="200" y="360" font-size="23">de tu incubadora.</text></g>
+<rect x="34" y="274" width="332" height="36" rx="18" fill="#1f070a" stroke="#ff6a55" stroke-width="4"></rect><text x="200" y="301" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#ffb4a8">INUNDACIÓN</text></g>
+</defs><use href="#Inundacion__m4-card"/></svg>

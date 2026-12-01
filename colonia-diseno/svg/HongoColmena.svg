@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="HongoColmena__m2-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<radialGradient id="HongoColmena__m2-light" cx="0.5" cy="0.55" r="0.6"><stop offset="0" stop-color="#d6ff7a" stop-opacity="0.45"></stop><stop offset="0.6" stop-color="#b6e84a" stop-opacity="0.15"></stop><stop offset="1" stop-color="#b6e84a" stop-opacity="0"></stop></radialGradient>
+<g id="HongoColmena__m2-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#b86a6a" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.25"></path></g>
+<path id="HongoColmena__m2-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+<g id="HongoColmena__m2-face">
+<g fill="none" stroke="#27323a" stroke-width="12" stroke-linecap="round"><path d="M132 130Q90 124 70 150M268 130q42-6 62 20"></path></g>
+<g fill="#ffd23f" stroke="#27323a" stroke-width="7"><circle cx="68" cy="154" r="15"></circle><circle cx="332" cy="154" r="15"></circle></g>
+<use href="#HongoColmena__m2-head" stroke="#27323a" stroke-width="11"></use>
+<g fill="#27153f" stroke="#27323a" stroke-width="8"><ellipse cx="156" cy="196" rx="36" ry="42"></ellipse><ellipse cx="244" cy="196" rx="36" ry="42"></ellipse></g>
+<g fill="currentColor"><circle cx="156" cy="206" r="21"></circle><circle cx="244" cy="206" r="21"></circle></g>
+<g fill="#ffffff"><circle cx="167" cy="192" r="10"></circle><circle cx="255" cy="192" r="10"></circle><circle cx="144" cy="216" r="5"></circle><circle cx="232" cy="216" r="5"></circle></g>
+<path d="M112 166L186 142M288 166L214 142" stroke="#27323a" stroke-width="11" stroke-linecap="round"></path>
+<path d="M166 264q17-20 34 0t34 0" fill="none" stroke="#27323a" stroke-width="11" stroke-linecap="round"></path>
+</g>
+</defs>
+<g id="HongoColmena__m2-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#3a0f14" stroke="#ff6a55" stroke-width="7"></rect>
+<g clip-path="url(#HongoColmena__m2-win)">
+<rect x="22" y="22" width="356" height="356" fill="#5c2029"></rect>
+<g fill="#6e2a33"><use href="#HongoColmena__m2-hex" x="62" y="70"></use><use href="#HongoColmena__m2-hex" x="154" y="70"></use><use href="#HongoColmena__m2-hex" x="246" y="70"></use><use href="#HongoColmena__m2-hex" x="338" y="70"></use></g>
+<g fill="#82343c"><use href="#HongoColmena__m2-hex" x="16" y="150"></use><use href="#HongoColmena__m2-hex" x="108" y="150"></use><use href="#HongoColmena__m2-hex" x="200" y="150"></use><use href="#HongoColmena__m2-hex" x="292" y="150"></use><use href="#HongoColmena__m2-hex" x="384" y="150"></use></g>
+<g fill="#4a1820"><use href="#HongoColmena__m2-hex" x="62" y="230"></use><use href="#HongoColmena__m2-hex" x="154" y="230"></use><use href="#HongoColmena__m2-hex" x="246" y="230"></use><use href="#HongoColmena__m2-hex" x="338" y="230"></use></g>
+<g fill="#2e0d13"><use href="#HongoColmena__m2-hex" x="16" y="310"></use><use href="#HongoColmena__m2-hex" x="108" y="310"></use><use href="#HongoColmena__m2-hex" x="200" y="310"></use><use href="#HongoColmena__m2-hex" x="292" y="310"></use><use href="#HongoColmena__m2-hex" x="384" y="310"></use></g>
+<rect x="22" y="22" width="356" height="356" fill="url(#HongoColmena__m2-light)"></rect>
+<g transform="matrix(0.7188 0 0 0.7188 56.23 15.40)"><path d="M162 150C150 220 140 260 152 290Q200 308 248 290C260 260 250 220 238 150Z" fill="#fff0c8" stroke="#27323a" stroke-width="7" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.7188 0 0 0.7188 56.23 15.40)"><path d="M56 162C56 80 120 42 200 42S344 80 344 162C344 188 300 190 200 190S56 188 56 162Z" fill="#d8392c" stroke="#27323a" stroke-width="7" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.7188 0 0 0.7188 56.23 15.40)"><g fill="#fffaf0" stroke="#27323a" stroke-width="4"><ellipse cx="122" cy="100" rx="24" ry="18"></ellipse><ellipse cx="210" cy="72" rx="18" ry="13"></ellipse><ellipse cx="286" cy="112" rx="26" ry="20"></ellipse><ellipse cx="190" cy="140" rx="20" ry="16"></ellipse><ellipse cx="86" cy="156" rx="12" ry="10"></ellipse></g></g>
+<g transform="matrix(0.7188 0 0 0.7188 56.23 15.40)"><path d="M170 214q10-12 22-6M238 214q-10-12-22-6" fill="none" stroke="#27323a" stroke-width="6" stroke-linecap="round"></path></g>
+<g transform="matrix(0.7188 0 0 0.7188 56.23 15.40)"><path d="M176 246q24-20 48 0" fill="none" stroke="#27323a" stroke-width="6" stroke-linecap="round"></path></g>
+<g transform="matrix(0.7188 0 0 0.7188 56.23 15.40)"><g fill="#b6e84a" stroke="#27323a" stroke-width="4"><circle cx="78" cy="218" r="12"></circle><circle cx="108" cy="240" r="7"></circle><circle cx="320" cy="214" r="10"></circle><circle cx="298" cy="246" r="6"></circle><circle cx="52" cy="256" r="6"></circle><circle cx="348" cy="260" r="8"></circle><circle cx="130" cy="204" r="5"></circle></g></g>
+<g transform="matrix(0.7188 0 0 0.7188 56.23 15.40)"><use href="#HongoColmena__m2-face" fill="#8aa84a" color="#a83220" transform="translate(86 318) rotate(-16) scale(0.38) translate(-200 -190)"></use></g>
+<g transform="matrix(0.7188 0 0 0.7188 56.23 15.40)"><use href="#HongoColmena__m2-face" fill="#8aa84a" color="#a35f08" transform="translate(200 338) scale(0.38) translate(-200 -190)"></use></g>
+<g transform="matrix(0.7188 0 0 0.7188 56.23 15.40)"><use href="#HongoColmena__m2-face" fill="#8aa84a" color="#1f6fc0" transform="translate(314 318) rotate(16) scale(0.38) translate(-200 -190)"></use></g>
+
+
+<g transform="translate(105.11 58.53) scale(1) translate(-68 -60)"><circle cx="68" cy="60" r="28" fill="#fffaf0" stroke="#27323a" stroke-width="5"></circle><text x="68" y="72" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="32" fill="#a83220">−3</text></g></g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#ff6a55" stroke-width="5"></rect>
+<rect x="226" y="34" width="140" height="30" rx="15" fill="#1f070a" stroke="#ff6a55" stroke-width="3"></rect>
+<text x="296" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#ffb4a8">PODER MALO</text>
+
+
+<rect x="30" y="304" width="340" height="68" rx="18" fill="#fffaf0" stroke="#ff6a55" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="335" font-size="23">Mueren 3 hormigas</text><text x="200" y="360" font-size="23">tuyas al azar.</text></g>
+<rect x="34" y="274" width="332" height="36" rx="18" fill="#1f070a" stroke="#ff6a55" stroke-width="4"></rect><text x="200" y="301" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="24" letter-spacing="1" fill="#ffb4a8">HONGO EN LA COLMENA</text></g>
+</defs><use href="#HongoColmena__m2-card"/></svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="CorazonReal__cr-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<radialGradient id="CorazonReal__cr-light" cx="0.5" cy="0.4" r="0.55"><stop offset="0" stop-color="#fff0b8" stop-opacity="0.9"></stop><stop offset="0.5" stop-color="#ffd98a" stop-opacity="0.3"></stop><stop offset="1" stop-color="#ffd98a" stop-opacity="0"></stop></radialGradient>
+<g id="CorazonReal__cr-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#b9b1c2" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.35"></path></g>
+<path id="CorazonReal__cr-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+</defs>
+<g id="CorazonReal__cr-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#2b282f" stroke="#e0a526" stroke-width="7"></rect>
+<g clip-path="url(#CorazonReal__cr-win)">
+<rect x="22" y="22" width="356" height="356" fill="#5a5461"></rect>
+<g fill="#6c6574"><use href="#CorazonReal__cr-hex" x="62" y="70"></use><use href="#CorazonReal__cr-hex" x="154" y="70"></use><use href="#CorazonReal__cr-hex" x="246" y="70"></use><use href="#CorazonReal__cr-hex" x="338" y="70"></use></g>
+<g fill="#827b8b"><use href="#CorazonReal__cr-hex" x="16" y="150"></use><use href="#CorazonReal__cr-hex" x="108" y="150"></use><use href="#CorazonReal__cr-hex" x="200" y="150"></use><use href="#CorazonReal__cr-hex" x="292" y="150"></use><use href="#CorazonReal__cr-hex" x="384" y="150"></use></g>
+<g fill="#47424e"><use href="#CorazonReal__cr-hex" x="62" y="230"></use><use href="#CorazonReal__cr-hex" x="154" y="230"></use><use href="#CorazonReal__cr-hex" x="246" y="230"></use><use href="#CorazonReal__cr-hex" x="338" y="230"></use></g>
+<g fill="#2c2832"><use href="#CorazonReal__cr-hex" x="16" y="310"></use><use href="#CorazonReal__cr-hex" x="108" y="310"></use><use href="#CorazonReal__cr-hex" x="200" y="310"></use><use href="#CorazonReal__cr-hex" x="292" y="310"></use><use href="#CorazonReal__cr-hex" x="384" y="310"></use></g>
+<rect x="22" y="22" width="356" height="356" fill="url(#CorazonReal__cr-light)"></rect>
+<g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><ellipse cx="200" cy="356" rx="104" ry="11" fill="#0c0618" opacity="0.45"></ellipse></g>
+<g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><g stroke="#27323a" stroke-width="6" fill="#fff6d8" fill-opacity="0.92"><ellipse cx="102" cy="222" rx="52" ry="34" transform="rotate(28 102 222)"></ellipse><ellipse cx="298" cy="222" rx="52" ry="34" transform="rotate(-28 298 222)"></ellipse></g></g>
+<g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><g fill="none" stroke="#27323a" stroke-width="9" stroke-linecap="round"><path d="M152 96Q116 84 108 52M248 96q36-12 44-44"></path></g></g>
+<g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><g fill="#ffd23f" stroke="#27323a" stroke-width="5"><circle cx="108" cy="50" r="12"></circle><circle cx="292" cy="50" r="12"></circle></g></g>
+<g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><path d="M200 72C254 72 292 104 292 152C292 206 258 232 200 232S108 206 108 152C108 104 146 72 200 72Z" fill="#f2b81f" stroke="#27323a" stroke-width="7"></path></g>
+<g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><g fill="#27153f" stroke="#27323a" stroke-width="5"><ellipse cx="162" cy="150" rx="30" ry="35"></ellipse><ellipse cx="238" cy="150" rx="30" ry="35"></ellipse></g></g>
+<g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><g fill="#8a4a10"><circle cx="162" cy="155" r="19"></circle><circle cx="238" cy="155" r="19"></circle></g></g>
+<g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><g fill="#ffffff"><circle cx="173" cy="137" r="11"></circle><circle cx="249" cy="137" r="11"></circle><circle cx="151" cy="165" r="5"></circle><circle cx="227" cy="165" r="5"></circle></g></g>
+<g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><g fill="#ff8fb1" opacity="0.9"><ellipse cx="136" cy="192" rx="13" ry="8"></ellipse><ellipse cx="264" cy="192" rx="13" ry="8"></ellipse></g></g>
+<g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><path d="M180 190Q200 194 220 190Q216 214 200 214T180 190Z" fill="#6d1d38" stroke="#27323a" stroke-width="5" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><path d="M164 84L156 34L182 54L200 18L218 54L244 34L236 84Q200 70 164 84Z" fill="#ffd23f" stroke="#27323a" stroke-width="6" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><circle cx="200" cy="54" r="8" fill="#e53935" stroke="#27323a" stroke-width="4"></circle></g>
+<g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><path d="M200 372C128 326 106 288 106 252C106 214 134 194 162 194C181 194 194 204 200 218C206 204 219 194 238 194C266 194 294 214 294 252C294 288 272 326 200 372Z" fill="#8e1a18" stroke="#27323a" stroke-width="7" stroke-linejoin="round" transform="translate(0 8)"></path></g>
+<g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><path d="M200 372C128 326 106 288 106 252C106 214 134 194 162 194C181 194 194 204 200 218C206 204 219 194 238 194C266 194 294 214 294 252C294 288 272 326 200 372Z" fill="#e53935" stroke="#27323a" stroke-width="7" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><path d="M130 246q2-26 26-33" fill="none" stroke="#ffb3ad" stroke-width="10" stroke-linecap="round"></path></g>
+<g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><text x="200" y="300" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="62" fill="#fffaf0" stroke="#27323a" stroke-width="10" stroke-linejoin="round" paint-order="stroke">+1</text></g>
+<g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><g fill="#f2b81f" stroke="#27323a" stroke-width="5"><circle cx="108" cy="276" r="18"></circle><circle cx="292" cy="276" r="18"></circle></g></g>
+<g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><path d="M62 114Q65.2 126.8 78 130Q65.2 133.2 62 146Q58.8 133.2 46 130Q58.8 126.8 62 114Z" fill="#fff6c8" stroke="#e9a91c" stroke-width="3" stroke-linejoin="round"></path></g><g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><path d="M340 110Q342.4 119.6 352 122Q342.4 124.4 340 134Q337.6 124.4 328 122Q337.6 119.6 340 110Z" fill="#fff6c8" stroke="#e9a91c" stroke-width="3" stroke-linejoin="round"></path></g><g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><path d="M56 306Q58 314 66 316Q58 318 56 326Q54 318 46 316Q54 314 56 306Z" fill="#fff6c8" stroke="#e9a91c" stroke-width="3" stroke-linejoin="round"></path></g><g transform="matrix(0.6630 0 0 0.6630 67.39 30.73)"><path d="M344 291Q347 303 359 306Q347 309 344 321Q341 309 329 306Q341 303 344 291Z" fill="#fff6c8" stroke="#e9a91c" stroke-width="3" stroke-linejoin="round"></path></g>
+</g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#e0a526" stroke-width="5"></rect>
+<rect x="270" y="34" width="96" height="30" rx="15" fill="#17151a" stroke="#e0a526" stroke-width="3"></rect>
+<text x="318" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#ffd66b">PODER</text>
+
+
+<rect x="30" y="304" width="340" height="68" rx="18" fill="#fffaf0" stroke="#e0a526" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="335" font-size="23">Tu reina gana</text><text x="200" y="360" font-size="23">1 corazón.</text></g>
+<rect x="34" y="274" width="332" height="36" rx="18" fill="#17151a" stroke="#e0a526" stroke-width="4"></rect><text x="200" y="301" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#ffd66b">CORAZÓN REAL</text></g>
+</defs><use href="#CorazonReal__cr-card"/></svg>

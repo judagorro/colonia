@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="TrampaMiel__k3-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<radialGradient id="TrampaMiel__k3-light" cx="0.5" cy="0.5" r="0.55"><stop offset="0" stop-color="#fff0b8" stop-opacity="0.95"></stop><stop offset="0.5" stop-color="#ffc845" stop-opacity="0.3"></stop><stop offset="1" stop-color="#ffc845" stop-opacity="0"></stop></radialGradient>
+<g id="TrampaMiel__k3-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#b9b1c2" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.35"></path></g>
+<path id="TrampaMiel__k3-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+</defs>
+<g id="TrampaMiel__k3-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#2b282f" stroke="#e0a526" stroke-width="7"></rect>
+<g clip-path="url(#TrampaMiel__k3-win)">
+<rect x="22" y="22" width="356" height="356" fill="#5a5461"></rect>
+<g fill="#6c6574"><use href="#TrampaMiel__k3-hex" x="62" y="70"></use><use href="#TrampaMiel__k3-hex" x="154" y="70"></use><use href="#TrampaMiel__k3-hex" x="246" y="70"></use><use href="#TrampaMiel__k3-hex" x="338" y="70"></use></g>
+<g fill="#827b8b"><use href="#TrampaMiel__k3-hex" x="16" y="150"></use><use href="#TrampaMiel__k3-hex" x="108" y="150"></use><use href="#TrampaMiel__k3-hex" x="200" y="150"></use><use href="#TrampaMiel__k3-hex" x="292" y="150"></use><use href="#TrampaMiel__k3-hex" x="384" y="150"></use></g>
+<g fill="#47424e"><use href="#TrampaMiel__k3-hex" x="62" y="230"></use><use href="#TrampaMiel__k3-hex" x="154" y="230"></use><use href="#TrampaMiel__k3-hex" x="246" y="230"></use><use href="#TrampaMiel__k3-hex" x="338" y="230"></use></g>
+<g fill="#2c2832"><use href="#TrampaMiel__k3-hex" x="16" y="310"></use><use href="#TrampaMiel__k3-hex" x="108" y="310"></use><use href="#TrampaMiel__k3-hex" x="200" y="310"></use><use href="#TrampaMiel__k3-hex" x="292" y="310"></use><use href="#TrampaMiel__k3-hex" x="384" y="310"></use></g>
+<rect x="22" y="22" width="356" height="356" fill="url(#TrampaMiel__k3-light)"></rect>
+<g transform="matrix(0.7827 0 0 0.7827 43.45 -2.64)"><g transform="translate(112 144) rotate(-28)">
+<rect x="-58" y="-62" width="116" height="134" rx="30" fill="#f2a21a" stroke="#27323a" stroke-width="7"></rect>
+<rect x="-44" y="62" width="88" height="22" rx="8" fill="#b97d3e" stroke="#27323a" stroke-width="6"></rect>
+<rect x="-46" y="-30" width="92" height="52" rx="8" fill="#fffaf0" stroke="#27323a" stroke-width="5"></rect>
+<text x="0" y="6" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="30" fill="#8a4a10">MIEL</text>
+<path d="M-38-46q10-10 26-10" fill="none" stroke="#ffe08a" stroke-width="9" stroke-linecap="round"></path>
+</g></g>
+<g transform="matrix(0.7827 0 0 0.7827 43.45 -2.64)"><path d="M120 226C150 214 168 240 160 268C214 256 304 262 340 290C378 322 346 356 300 346C282 372 210 366 190 350C150 368 78 358 74 330C40 322 52 280 100 286C92 258 98 236 120 226Z" fill="#ffb81f" stroke="#27323a" stroke-width="7" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.7827 0 0 0.7827 43.45 -2.64)"><g transform="translate(236 214) scale(0.56) translate(-200 -190)">
+<g fill="none" stroke="#27323a" stroke-width="34" stroke-linecap="round"><path d="M140 280Q80 270 70 200M260 280q60-10 70-80"></path></g><g fill="none" stroke="#e45c44" stroke-width="17" stroke-linecap="round"><path d="M140 280Q80 270 70 200M260 280q60-10 70-80"></path></g>
+<g fill="#e45c44" stroke="#27323a" stroke-width="9"><circle cx="70" cy="196" r="22"></circle><circle cx="330" cy="196" r="22"></circle></g>
+<g fill="none" stroke="#27323a" stroke-width="12" stroke-linecap="round"><path d="M132 130Q94 108 88 74M268 130q38-22 44-56"></path></g>
+<g fill="#ffd23f" stroke="#27323a" stroke-width="7"><circle cx="88" cy="70" r="15"></circle><circle cx="312" cy="70" r="15"></circle></g>
+<use href="#TrampaMiel__k3-head" fill="#e45c44" stroke="#27323a" stroke-width="11"></use>
+<g fill="#27153f" stroke="#27323a" stroke-width="8"><ellipse cx="156" cy="196" rx="36" ry="42"></ellipse><ellipse cx="244" cy="196" rx="36" ry="42"></ellipse></g>
+<g fill="#a83220"><circle cx="158" cy="203" r="22"></circle><circle cx="242" cy="203" r="22"></circle></g>
+<g fill="#ffffff"><circle cx="169" cy="190" r="11"></circle><circle cx="253" cy="190" r="11"></circle><circle cx="145" cy="212" r="5"></circle><circle cx="229" cy="212" r="5"></circle></g>
+<path d="M120 142l66 14M280 142l-66 14" stroke="#27323a" stroke-width="12" stroke-linecap="round"></path>
+<path d="M168 262q32-26 64 0" fill="none" stroke="#27323a" stroke-width="11" stroke-linecap="round"></path>
+<path d="M104 150C104 86 148 66 200 66S296 86 296 150Q200 118 104 150Z" fill="#ffd23f" stroke="#27323a" stroke-width="10" stroke-linejoin="round"></path>
+<path d="M200 66C190 34 214 10 256 24C232 30 226 44 236 54C220 50 212 56 212 68Z" fill="#c9302c" stroke="#27323a" stroke-width="8" stroke-linejoin="round"></path>
+</g></g>
+<g transform="matrix(0.7827 0 0 0.7827 43.45 -2.64)"><path d="M150 310C170 280 190 300 210 292C234 282 258 262 276 290C292 314 326 296 336 312C346 340 292 352 250 344C210 358 148 346 150 310Z" fill="#ffb81f" stroke="#27323a" stroke-width="5"></path></g>
+<g transform="matrix(0.7827 0 0 0.7827 43.45 -2.64)"><path d="M112 306q22-12 44-4M272 322q22-6 40 6" fill="none" stroke="#fff0b8" stroke-width="7" stroke-linecap="round"></path></g>
+</g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#e0a526" stroke-width="5"></rect>
+<rect x="270" y="34" width="96" height="30" rx="15" fill="#17151a" stroke="#e0a526" stroke-width="3"></rect>
+<text x="318" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#ffd66b">PODER</text>
+
+
+<rect x="30" y="304" width="340" height="68" rx="18" fill="#fffaf0" stroke="#e0a526" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="335" font-size="23">Matas una súper</text><text x="200" y="360" font-size="23">de un rival.</text></g>
+<rect x="34" y="274" width="332" height="36" rx="18" fill="#17151a" stroke="#e0a526" stroke-width="4"></rect><text x="200" y="301" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#ffd66b">TRAMPA DE MIEL</text></g>
+</defs><use href="#TrampaMiel__k3-card"/></svg>

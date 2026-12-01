@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<pattern id="AtacanteLegionaria__at-grain" width="120" height="34" patternUnits="userSpaceOnUse"><path d="M0 8q30-8 60 0t60 0M0 22q40 8 70 0t50 0" fill="none" stroke="#3a0a00" stroke-width="2" opacity="0.18"></path></pattern>
+<clipPath id="AtacanteLegionaria__at-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<radialGradient id="AtacanteLegionaria__at-light" cx="0.5" cy="0.42" r="0.55"><stop offset="0" stop-color="#fff0c0" stop-opacity="0.95"></stop><stop offset="0.55" stop-color="#ffc47a" stop-opacity="0.35"></stop><stop offset="1" stop-color="#ffc47a" stop-opacity="0"></stop></radialGradient>
+<g id="AtacanteLegionaria__at-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#ffe9e0" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.45"></path></g>
+<path id="AtacanteLegionaria__at-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+</defs>
+<g id="AtacanteLegionaria__at-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#c9d8f2" stroke="#27323a" stroke-width="5"></rect>
+<g clip-path="url(#AtacanteLegionaria__at-win)">
+<rect x="22" y="22" width="356" height="356" fill="#ee8a6c"></rect>
+<g fill="#f79a76"><use href="#AtacanteLegionaria__at-hex" x="62" y="70"></use><use href="#AtacanteLegionaria__at-hex" x="154" y="70"></use><use href="#AtacanteLegionaria__at-hex" x="246" y="70"></use><use href="#AtacanteLegionaria__at-hex" x="338" y="70"></use></g>
+<g fill="#ffa866"><use href="#AtacanteLegionaria__at-hex" x="108" y="150"></use><use href="#AtacanteLegionaria__at-hex" x="200" y="150"></use><use href="#AtacanteLegionaria__at-hex" x="292" y="150"></use><use href="#AtacanteLegionaria__at-hex" x="154" y="230"></use><use href="#AtacanteLegionaria__at-hex" x="246" y="230"></use></g>
+<g fill="#c4503c"><use href="#AtacanteLegionaria__at-hex" x="16" y="310"></use><use href="#AtacanteLegionaria__at-hex" x="384" y="310"></use><use href="#AtacanteLegionaria__at-hex" x="62" y="390"></use><use href="#AtacanteLegionaria__at-hex" x="154" y="390"></use><use href="#AtacanteLegionaria__at-hex" x="246" y="390"></use><use href="#AtacanteLegionaria__at-hex" x="338" y="390"></use></g>
+<rect x="22" y="22" width="356" height="356" fill="url(#AtacanteLegionaria__at-light)"></rect>
+<g transform="matrix(1 0 0 0.6610 0 5.87)"><path d="M22 420Q110 392 200 412T378 408V700H22Z" fill="#9a5a38" stroke="#27323a" stroke-width="5"></path></g>
+<g transform="matrix(1 0 0 0.6610 0 5.87)"><path d="M22 442Q120 424 220 444T378 434V700H22Z" fill="#744026"></path></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><g fill="#b9a392" stroke="#27323a" stroke-width="3" stroke-linejoin="round"><path d="M34 424l12-24 24-4 14 18-6 14zM326 428l10-18 22 2 10 18z"></path></g></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><ellipse cx="200" cy="434" rx="90" ry="12" fill="#2a0e04" opacity="0.45"></ellipse></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><ellipse cx="200" cy="382" rx="58" ry="38" fill="#6a1a0e" stroke="#27323a" stroke-width="6"></ellipse></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><ellipse cx="200" cy="374" rx="58" ry="38" fill="#d84a35"></ellipse></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M148 368q52 22 104 0M156 392q44 18 88 0" fill="none" stroke="#8e2a18" stroke-width="10" stroke-linecap="round"></path></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><ellipse cx="200" cy="374" rx="58" ry="38" fill="url(#AtacanteLegionaria__at-grain)" stroke="#27323a" stroke-width="6"></ellipse></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M180 394L158 424M220 394l22 30" stroke="#27323a" stroke-width="30"></path><path d="M180 394L158 424M220 394l22 30" stroke="#b83a28" stroke-width="18"></path></g></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><g fill="#5a1a10" stroke="#27323a" stroke-width="5"><ellipse cx="150" cy="431" rx="23" ry="13"></ellipse><ellipse cx="250" cy="431" rx="23" ry="13"></ellipse></g></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M180 292Q108 306 100 236M180 322Q126 330 148 360M220 292q40 24 94-8M220 322q34 38 82 26" stroke="#27323a" stroke-width="24"></path><path d="M180 292Q108 306 100 236M180 322Q126 330 148 360M220 292q40 24 94-8M220 322q34 38 82 26" stroke="#d84a35" stroke-width="13"></path></g></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><ellipse cx="200" cy="312" rx="34" ry="40" fill="#e45c44" stroke="#27323a" stroke-width="6"></ellipse></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M170 290Q200 304 230 290L222 336Q200 348 178 336Z" fill="#aab4bc" stroke="#27323a" stroke-width="5" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M200 300v38" stroke="#6d7880" stroke-width="4"></path></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M340 108L290 408" stroke="#27323a" stroke-width="18" stroke-linecap="round"></path></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M340 108L290 408" stroke="#b97d3e" stroke-width="8" stroke-linecap="round"></path></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M348 50C368 76 366 98 342 118C322 96 324 74 348 50Z" fill="#cfd8de" stroke="#27323a" stroke-width="6" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M346 64l-5 44" stroke="#ffffff" stroke-width="4" stroke-linecap="round"></path></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M326 112q4 22-14 36 0-20 4-28M350 118q16 16 8 38-10-14-18-26" fill="#d84a35" stroke="#27323a" stroke-width="4" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><g fill="#e45c44" stroke="#27323a" stroke-width="5"><circle cx="100" cy="232" r="19"></circle><circle cx="150" cy="360" r="13"></circle><circle cx="314" cy="282" r="16"></circle><circle cx="301" cy="348" r="15"></circle></g></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M90 226h18M90 238h18" stroke="#27323a" stroke-width="3" stroke-linecap="round"></path></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><rect x="70" y="306" width="86" height="118" rx="22" fill="#27323a"></rect></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><rect x="70" y="298" width="86" height="118" rx="22" fill="#cfd8de" stroke="#27323a" stroke-width="6"></rect></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><rect x="82" y="310" width="62" height="94" rx="13" fill="#c23a28" stroke="#27323a" stroke-width="5"></rect></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M113 320V394M92 357H134" stroke="#f2b81f" stroke-width="7" stroke-linecap="round"></path></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><circle cx="113" cy="357" r="16.34" fill="#f2b81f" stroke="#27323a" stroke-width="5"></circle></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><circle cx="108" cy="352" r="5" fill="#ffffff"></circle></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M92 328q4-8 16-9" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"></path></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><g fill="none" stroke="#27323a" stroke-width="8" stroke-linecap="round"><path d="M128 132Q86 120 74 88M272 132q34-18 36-50"></path></g></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><g fill="#ffd23f" stroke="#27323a" stroke-width="4"><circle cx="74" cy="86" r="12"></circle><circle cx="308" cy="80" r="12"></circle></g></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><use href="#AtacanteLegionaria__at-head" y="10" fill="#6a1a0e" stroke="#27323a" stroke-width="6"></use></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><use href="#AtacanteLegionaria__at-head" fill="#e45c44"></use></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><use href="#AtacanteLegionaria__at-head" fill="url(#AtacanteLegionaria__at-grain)" stroke="#27323a" stroke-width="6"></use></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><g fill="#27153f" stroke="#27323a" stroke-width="5"><ellipse cx="156" cy="196" rx="35" ry="41"></ellipse><ellipse cx="244" cy="196" rx="35" ry="41"></ellipse></g></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><g fill="#a83220"><circle cx="158" cy="203" r="22"></circle><circle cx="242" cy="203" r="22"></circle></g></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><g fill="#ffffff"><circle cx="169" cy="190" r="11"></circle><circle cx="253" cy="190" r="11"></circle><circle cx="145" cy="212" r="5"></circle><circle cx="229" cy="212" r="5"></circle></g></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M114 142L196 178L194 160L130 130ZM286 142L204 178L206 160L270 130Z" fill="#e45c44" stroke="#e45c44" stroke-width="6" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M118 150L192 180M282 150L208 180" fill="none" stroke="#27323a" stroke-width="10" stroke-linecap="round"></path></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M170 260Q200 234 230 260Q200 252 170 260Z" fill="#6d1d38" stroke="#27323a" stroke-width="6" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M186 249l5 8 6-9M204 248l6 9 5-8" fill="#ffffff" stroke="#27323a" stroke-width="2.5" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M104 152C104 90 148 66 200 66S296 90 296 152Q248 130 214 138L200 168L186 138Q152 130 104 152Z" fill="#c23a28" stroke="#27323a" stroke-width="6" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M130 100C120 22 280 22 270 100C246 70 154 70 130 100Z" fill="#e5392a" stroke="#27323a" stroke-width="6" stroke-linejoin="round"></path></g><g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M158 72L147.5 60.28" stroke="#9c1c12" stroke-width="5" stroke-linecap="round"></path></g><g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M179 72L173.75 53.14" stroke="#9c1c12" stroke-width="5" stroke-linecap="round"></path></g><g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M200 72L200 46" stroke="#9c1c12" stroke-width="5" stroke-linecap="round"></path></g><g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M221 72L226.25 53.14" stroke="#9c1c12" stroke-width="5" stroke-linecap="round"></path></g><g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M242 72L252.5 60.28" stroke="#9c1c12" stroke-width="5" stroke-linecap="round"></path></g><g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M188 68h24v18h-24z" fill="#cfd8de" stroke="#27323a" stroke-width="5" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><path d="M126 124q6-28 30-42" fill="none" stroke="#ff9a82" stroke-width="8" stroke-linecap="round"></path></g>
+<g transform="matrix(0.6610 0 0 0.6610 67.79 5.87)"><g fill="#f2b81f" stroke="#27323a" stroke-width="4"><circle cx="200" cy="108" r="10"></circle><circle cx="154" cy="118" r="5"></circle><circle cx="246" cy="118" r="5"></circle></g></g>
+</g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#27323a" stroke-width="4"></rect>
+<circle cx="62" cy="66" r="31" fill="#27323a"></circle><circle cx="62" cy="61" r="31" fill="#a83220" stroke="#fffaf0" stroke-width="6"></circle><circle cx="62" cy="61" r="34" fill="none" stroke="#27323a" stroke-width="3"></circle><text x="62" y="76" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="42" fill="#fffaf0">3</text><g fill="#e6edf3" stroke="#27323a" stroke-width="4" stroke-linejoin="round"><path transform="translate(350 54)" d="M0-17L5-6L17-5L8 3L11 15L0 9L-11 15L-8 3L-17-5L-5-6Z"></path></g>
+<rect x="44" y="296" width="312" height="76" rx="24" fill="#a83220" stroke="#27323a" stroke-width="4"></rect>
+<text x="200" y="321" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="20" letter-spacing="4" fill="#fffaf0">ATACANTE</text>
+<text data-rank="1" x="200" y="360" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="36" fill="#fffaf0" letter-spacing="2">LEGIONARIA</text>
+</g>
+</defs><use href="#AtacanteLegionaria__at-card"/></svg>

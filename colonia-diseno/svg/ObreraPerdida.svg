@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="ObreraPerdida__c6-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<g id="ObreraPerdida__c6-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#fff6d0" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.6"></path></g>
+<path id="ObreraPerdida__c6-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+</defs>
+<g id="ObreraPerdida__c6-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#ffd23f" stroke="#8a5208" stroke-width="7"></rect>
+<g clip-path="url(#ObreraPerdida__c6-win)">
+<rect x="22" y="22" width="356" height="356" fill="#ffd45c"></rect>
+<g fill="#ffdf7a"><use href="#ObreraPerdida__c6-hex" x="62" y="70"></use><use href="#ObreraPerdida__c6-hex" x="154" y="70"></use><use href="#ObreraPerdida__c6-hex" x="246" y="70"></use><use href="#ObreraPerdida__c6-hex" x="338" y="70"></use></g>
+<g fill="#ffeaa0"><use href="#ObreraPerdida__c6-hex" x="16" y="150"></use><use href="#ObreraPerdida__c6-hex" x="108" y="150"></use><use href="#ObreraPerdida__c6-hex" x="200" y="150"></use><use href="#ObreraPerdida__c6-hex" x="292" y="150"></use><use href="#ObreraPerdida__c6-hex" x="384" y="150"></use></g>
+<g fill="#f7c234"><use href="#ObreraPerdida__c6-hex" x="62" y="230"></use><use href="#ObreraPerdida__c6-hex" x="154" y="230"></use><use href="#ObreraPerdida__c6-hex" x="246" y="230"></use><use href="#ObreraPerdida__c6-hex" x="338" y="230"></use></g>
+<g fill="#e6a81a"><use href="#ObreraPerdida__c6-hex" x="16" y="310"></use><use href="#ObreraPerdida__c6-hex" x="108" y="310"></use><use href="#ObreraPerdida__c6-hex" x="200" y="310"></use><use href="#ObreraPerdida__c6-hex" x="292" y="310"></use><use href="#ObreraPerdida__c6-hex" x="384" y="310"></use></g>
+<ellipse cx="200" cy="196" rx="150" ry="140" fill="#fffbe6" opacity="0.45"></ellipse>
+<g transform="matrix(1 0 0 0.9738 0 -65.88)"><path d="M22 332Q200 308 378 332V700H22Z" fill="#8fc24a" stroke="#27323a" stroke-width="5"></path></g>
+<g transform="matrix(0.9738 0 0 0.9738 5.24 -65.88)"><path d="M318 340V180" stroke="#27323a" stroke-width="22" stroke-linecap="round"></path></g><g transform="matrix(0.9738 0 0 0.9738 5.24 -65.88)"><path d="M318 340V180" stroke="#b97d3e" stroke-width="10" stroke-linecap="round"></path></g>
+<g transform="matrix(0.9738 0 0 0.9738 5.24 -65.88)"><path d="M268 172H350L372 196L350 220H268Z" fill="#c98a45" stroke="#27323a" stroke-width="6" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.9738 0 0 0.9738 5.24 -65.88)"><path d="M290 196h44m-14-12l14 12-14 12" fill="none" stroke="#27323a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.9738 0 0 0.9738 5.24 -65.88)"><g transform="translate(164 228) scale(0.62) translate(-200 -240)">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M180 350L164 424M220 350l16 74M180 296Q110 290 84 230M220 296q50 20 86 0M180 322Q130 346 182 354" stroke="#27323a" stroke-width="34"></path><path d="M180 350L164 424M220 350l16 74M180 296Q110 290 84 230M220 296q50 20 86 0M180 322Q130 346 182 354" stroke="#e9952a" stroke-width="17"></path></g>
+<g fill="#6b3a10" stroke="#27323a" stroke-width="9"><ellipse cx="156" cy="432" rx="25" ry="15"></ellipse><ellipse cx="246" cy="432" rx="25" ry="15"></ellipse></g>
+<ellipse cx="200" cy="320" rx="42" ry="50" fill="#f2a63e" stroke="#27323a" stroke-width="10"></ellipse>
+<g fill="#f2a63e" stroke="#27323a" stroke-width="9"><circle cx="84" cy="226" r="23"></circle><circle cx="308" cy="296" r="21"></circle></g>
+<g fill="none" stroke="#27323a" stroke-width="12" stroke-linecap="round"><path d="M130 130Q92 106 88 78M270 130q38-24 42-52"></path></g>
+<g fill="#ffd23f" stroke="#27323a" stroke-width="7"><circle cx="88" cy="74" r="15"></circle><circle cx="312" cy="74" r="15"></circle></g>
+<use href="#ObreraPerdida__c6-head" fill="#f2a63e" stroke="#27323a" stroke-width="11"></use>
+<g fill="#27153f"><ellipse cx="156" cy="196" rx="37" ry="43"></ellipse><ellipse cx="244" cy="196" rx="37" ry="43"></ellipse></g>
+<g fill="#a35f08"><circle cx="156" cy="201" r="23"></circle><circle cx="244" cy="201" r="23"></circle></g>
+<g fill="#ffffff"><circle cx="169" cy="184" r="13"></circle><circle cx="257" cy="184" r="13"></circle><circle cx="143" cy="209" r="6"></circle><circle cx="231" cy="209" r="6"></circle></g>
+<path d="M174 244Q200 252 226 244Q220 276 200 276T174 244Z" fill="#6d1d38" stroke="#27323a" stroke-width="8" stroke-linejoin="round"></path>
+<path d="M104 150C104 88 148 62 200 62S296 88 296 150Q200 128 104 150Z" fill="#ffd23f" stroke="#27323a" stroke-width="10" stroke-linejoin="round"></path>
+<path d="M90 154Q200 120 310 154Q312 168 300 168Q200 140 100 168Q88 168 90 154Z" fill="#f2b81f" stroke="#27323a" stroke-width="9" stroke-linejoin="round"></path>
+</g></g>
+
+
+<g transform="translate(73.40 231.00) scale(1) translate(-70 -320)"><circle cx="70" cy="320" r="36" fill="#fffaf0" stroke="#27323a" stroke-width="6"></circle><text x="70" y="334" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="40" fill="#8a5208">+1</text></g></g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#8a5208" stroke-width="5"></rect>
+<rect x="250" y="34" width="116" height="30" rx="15" fill="#8a5208" stroke="#27323a" stroke-width="3"></rect>
+<text x="308" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#fff3c4">COSECHA</text>
+
+
+<rect x="30" y="304" width="340" height="68" rx="18" fill="#fffaf0" stroke="#8a5208" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="335" font-size="23">Una obrera llega a tu</text><text x="200" y="360" font-size="23">colmena gratis.</text></g>
+<rect x="34" y="274" width="332" height="36" rx="18" fill="#8a5208" stroke="#27323a" stroke-width="4"></rect><text x="200" y="301" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#fff3c4">OBRERA PERDIDA</text></g>
+</defs><use href="#ObreraPerdida__c6-card"/></svg>

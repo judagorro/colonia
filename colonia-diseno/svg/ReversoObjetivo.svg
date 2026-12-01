@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs><defs>
+<clipPath id="ReversoObjetivo__ob-win"><rect x="0" y="0" width="400" height="400" rx="48"/></clipPath>
+<radialGradient id="ReversoObjetivo__ob-light" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffe6b0" stop-opacity="0.75"/><stop offset="0.6" stop-color="#ffd48a" stop-opacity="0.2"/><stop offset="1" stop-color="#ffd48a" stop-opacity="0"/></radialGradient>
+<radialGradient id="ReversoObjetivo__ob-edge" cx="0.5" cy="0.5" r="0.75"><stop offset="0.55" stop-color="#26130a" stop-opacity="0"/><stop offset="1" stop-color="#26130a" stop-opacity="0.65"/></radialGradient>
+<g id="ReversoObjetivo__ob-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#c99a55" stroke-width="5"/><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.3"/></g>
+</defs>
+<g id="ReversoObjetivo__ob-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#6e4325"/>
+<g clip-path="url(#ReversoObjetivo__ob-win)">
+<g fill="#6e4325"><use href="#ReversoObjetivo__ob-hex" x="16" y="-10"/><use href="#ReversoObjetivo__ob-hex" x="108" y="-10"/><use href="#ReversoObjetivo__ob-hex" x="200" y="-10"/><use href="#ReversoObjetivo__ob-hex" x="292" y="-10"/><use href="#ReversoObjetivo__ob-hex" x="384" y="-10"/></g>
+<g fill="#82522e"><use href="#ReversoObjetivo__ob-hex" x="-30" y="70"/><use href="#ReversoObjetivo__ob-hex" x="62" y="70"/><use href="#ReversoObjetivo__ob-hex" x="154" y="70"/><use href="#ReversoObjetivo__ob-hex" x="246" y="70"/><use href="#ReversoObjetivo__ob-hex" x="338" y="70"/><use href="#ReversoObjetivo__ob-hex" x="430" y="70"/></g>
+<g fill="#946036"><use href="#ReversoObjetivo__ob-hex" x="16" y="150"/><use href="#ReversoObjetivo__ob-hex" x="108" y="150"/><use href="#ReversoObjetivo__ob-hex" x="200" y="150"/><use href="#ReversoObjetivo__ob-hex" x="292" y="150"/><use href="#ReversoObjetivo__ob-hex" x="384" y="150"/></g>
+<g fill="#7c4d2b"><use href="#ReversoObjetivo__ob-hex" x="-30" y="230"/><use href="#ReversoObjetivo__ob-hex" x="62" y="230"/><use href="#ReversoObjetivo__ob-hex" x="154" y="230"/><use href="#ReversoObjetivo__ob-hex" x="246" y="230"/><use href="#ReversoObjetivo__ob-hex" x="338" y="230"/><use href="#ReversoObjetivo__ob-hex" x="430" y="230"/></g>
+<g fill="#6e4325"><use href="#ReversoObjetivo__ob-hex" x="16" y="310"/><use href="#ReversoObjetivo__ob-hex" x="108" y="310"/><use href="#ReversoObjetivo__ob-hex" x="200" y="310"/><use href="#ReversoObjetivo__ob-hex" x="292" y="310"/><use href="#ReversoObjetivo__ob-hex" x="384" y="310"/></g>
+<g fill="#5b351c"><use href="#ReversoObjetivo__ob-hex" x="-30" y="390"/><use href="#ReversoObjetivo__ob-hex" x="62" y="390"/><use href="#ReversoObjetivo__ob-hex" x="154" y="390"/><use href="#ReversoObjetivo__ob-hex" x="246" y="390"/><use href="#ReversoObjetivo__ob-hex" x="338" y="390"/><use href="#ReversoObjetivo__ob-hex" x="430" y="390"/></g>
+<rect x="0" y="0" width="400" height="400" fill="url(#ReversoObjetivo__ob-edge)"/>
+<ellipse cx="200" cy="200" rx="190" ry="175" fill="url(#ReversoObjetivo__ob-light)"/>
+<path d="M200 70L313 135V265L200 330L87 265V135Z" transform="translate(0 12)" fill="#3a2008" stroke="#27323a" stroke-width="8" stroke-linejoin="round"/>
+<path d="M200 70L313 135V265L200 330L87 265V135Z" fill="#fff1d6" stroke="#27323a" stroke-width="8" stroke-linejoin="round"/>
+<path d="M200 88L297 144V256L200 312L103 256V144Z" fill="none" stroke="#c99a55" stroke-width="5" stroke-linejoin="round"/>
+<path d="M158 164C156 100 250 94 250 154C250 196 200 196 200 232" fill="none" stroke="#27323a" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="200" cy="278" r="25" fill="#d7332a" stroke="#27323a" stroke-width="9"/>
+<path d="M158 164C156 100 250 94 250 154C250 196 200 196 200 232" fill="none" stroke="#d7332a" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 140q8-22 32-26" fill="none" stroke="#ff9a8a" stroke-width="9" stroke-linecap="round"/>
+<path d="M62 66l6 15 15 6-15 6-6 15-6-15-15-6 15-6zM334 300l5 12 12 5-12 5-5 12-5-12-12-5 12-5zM326 56l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#fff6c8" stroke="#e9a91c" stroke-width="3"/>
+</g>
+<rect x="16" y="16" width="368" height="368" rx="36" fill="none" stroke="#e8c48a" stroke-width="4"/>
+<rect x="0" y="0" width="400" height="400" rx="48" fill="none" stroke="#3a2008" stroke-width="7"/>
+</g></defs><use href="#ReversoObjetivo__ob-card"/></svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="AguijonReal__k1-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<radialGradient id="AguijonReal__k1-light" cx="0.5" cy="0.45" r="0.55"><stop offset="0" stop-color="#fff0b8" stop-opacity="0.9"></stop><stop offset="0.5" stop-color="#ffd98a" stop-opacity="0.3"></stop><stop offset="1" stop-color="#ffd98a" stop-opacity="0"></stop></radialGradient>
+<g id="AguijonReal__k1-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#b9b1c2" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.35"></path></g>
+<path id="AguijonReal__k1-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+<clipPath id="AguijonReal__k1-sting"><ellipse cx="104" cy="112" rx="92" ry="66" transform="rotate(38 104 112)"></ellipse></clipPath>
+</defs>
+<g id="AguijonReal__k1-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#2b282f" stroke="#e0a526" stroke-width="7"></rect>
+<g clip-path="url(#AguijonReal__k1-win)">
+<rect x="22" y="22" width="356" height="356" fill="#5a5461"></rect>
+<g fill="#6c6574"><use href="#AguijonReal__k1-hex" x="62" y="70"></use><use href="#AguijonReal__k1-hex" x="154" y="70"></use><use href="#AguijonReal__k1-hex" x="246" y="70"></use><use href="#AguijonReal__k1-hex" x="338" y="70"></use></g>
+<g fill="#827b8b"><use href="#AguijonReal__k1-hex" x="16" y="150"></use><use href="#AguijonReal__k1-hex" x="108" y="150"></use><use href="#AguijonReal__k1-hex" x="200" y="150"></use><use href="#AguijonReal__k1-hex" x="292" y="150"></use><use href="#AguijonReal__k1-hex" x="384" y="150"></use></g>
+<g fill="#47424e"><use href="#AguijonReal__k1-hex" x="62" y="230"></use><use href="#AguijonReal__k1-hex" x="154" y="230"></use><use href="#AguijonReal__k1-hex" x="246" y="230"></use><use href="#AguijonReal__k1-hex" x="338" y="230"></use></g>
+<g fill="#2c2832"><use href="#AguijonReal__k1-hex" x="16" y="310"></use><use href="#AguijonReal__k1-hex" x="108" y="310"></use><use href="#AguijonReal__k1-hex" x="200" y="310"></use><use href="#AguijonReal__k1-hex" x="292" y="310"></use><use href="#AguijonReal__k1-hex" x="384" y="310"></use></g>
+<rect x="22" y="22" width="356" height="356" fill="url(#AguijonReal__k1-light)"></rect>
+<g transform="matrix(0.7501 0 0 0.7501 5.50 29.25)"><g transform="translate(268 270) rotate(10) scale(0.62) translate(-200 -190)">
+<g fill="none" stroke="#27323a" stroke-width="12" stroke-linecap="round"><path d="M138 126Q100 100 90 70M262 126q38-26 48-56"></path></g>
+<g fill="#ffd23f" stroke="#27323a" stroke-width="7"><circle cx="90" cy="66" r="14"></circle><circle cx="312" cy="66" r="14"></circle></g>
+<use href="#AguijonReal__k1-head" fill="#f2b81f" stroke="#27323a" stroke-width="10"></use>
+<g fill="#27153f"><ellipse cx="156" cy="196" rx="35" ry="41"></ellipse><ellipse cx="244" cy="196" rx="35" ry="41"></ellipse></g>
+<path d="M136 176l40 40M176 176l-40 40M224 176l40 40M264 176l-40 40" stroke="#ffffff" stroke-width="12" stroke-linecap="round"></path>
+<path d="M168 256q16-18 32 0t32 0" fill="none" stroke="#27323a" stroke-width="9" stroke-linecap="round"></path>
+<path d="M158 114L150 52L180 76L200 30L220 76L250 52L242 114Q200 96 158 114Z" fill="#ffd23f" stroke="#27323a" stroke-width="10" stroke-linejoin="round"></path>
+<circle cx="200" cy="76" r="12" fill="#d84a35" stroke="#27323a" stroke-width="6"></circle>
+</g></g>
+<g transform="matrix(0.7501 0 0 0.7501 5.50 29.25)"><g stroke="#27323a" stroke-width="5" fill="#eaf8fb" fill-opacity="0.9"><path d="M92 90C80 30 140 20 158 52C168 76 130 96 104 100Z"></path><path d="M76 108C20 100 12 160 50 172C76 178 94 140 96 118Z"></path></g></g>
+<g transform="matrix(0.7501 0 0 0.7501 5.50 29.25)"><ellipse cx="104" cy="112" rx="92" ry="66" transform="rotate(38 104 112)" fill="#ffd23f"></ellipse></g>
+<g transform="matrix(0.7501 0 0 0.7501 5.50 29.25)"><g clip-path="url(#AguijonReal__k1-sting)" fill="none" stroke="#27323a" stroke-width="22"><path d="M104 30L20 150M150 62L62 190M196 100L108 226"></path></g></g>
+<g transform="matrix(0.7501 0 0 0.7501 5.50 29.25)"><ellipse cx="104" cy="112" rx="92" ry="66" transform="rotate(38 104 112)" fill="none" stroke="#27323a" stroke-width="7"></ellipse></g>
+<g transform="matrix(0.7501 0 0 0.7501 5.50 29.25)"><path d="M156 188L242 224L192 144Z" fill="#dfe7ec" stroke="#27323a" stroke-width="7" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.7501 0 0 0.7501 5.50 29.25)"><path d="M182 172l36 34" stroke="#ffffff" stroke-width="5" stroke-linecap="round"></path></g>
+<g transform="matrix(0.7501 0 0 0.7501 5.50 29.25)"><path d="M240 190l8 14 16-4-10 14 12 10-17 2 2 16-11-12-12 10 2-17-16-4 15-8-9-14 16 5z" fill="#fffaf0" stroke="#27323a" stroke-width="4" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.7501 0 0 0.7501 5.50 29.25)"><path d="M320 116c-26-18-34-30-34-40 0-20 26-24 34-8 8-16 34-12 34 8 0 10-8 22-34 40z" fill="#e53935" stroke="#27323a" stroke-width="5" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.7501 0 0 0.7501 5.50 29.25)"><path d="M320 68l-8 18 14 10-8 18" fill="none" stroke="#27323a" stroke-width="5" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.7501 0 0 0.7501 5.50 29.25)"><text x="322" y="162" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="42" fill="#fffaf0" stroke="#27323a" stroke-width="9" stroke-linejoin="round" paint-order="stroke">−1</text></g>
+</g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#e0a526" stroke-width="5"></rect>
+<rect x="270" y="34" width="96" height="30" rx="15" fill="#17151a" stroke="#e0a526" stroke-width="3"></rect>
+<text x="318" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#ffd66b">PODER</text>
+
+
+<rect x="30" y="304" width="340" height="68" rx="18" fill="#fffaf0" stroke="#e0a526" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="335" font-size="23">La reina rival pierde</text><text x="200" y="360" font-size="23">1 de vida.</text></g>
+<rect x="34" y="274" width="332" height="36" rx="18" fill="#17151a" stroke="#e0a526" stroke-width="4"></rect><text x="200" y="301" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#ffd66b">AGUIJÓN REAL</text></g>
+</defs><use href="#AguijonReal__k1-card"/></svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs><defs>
+<clipPath id="Turno2__t2-win"><circle cx="200" cy="200" r="194"/></clipPath>
+<radialGradient id="Turno2__t2-light" cx="0.5" cy="0.45" r="0.5"><stop offset="0" stop-color="#fffbe6" stop-opacity="0.85"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient>
+<g id="Turno2__t2-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#e4f6d0" stroke-width="5"/></g>
+</defs>
+<g id="Turno2__t2-token">
+<circle cx="200" cy="200" r="196" fill="#4f9a34"/>
+<g clip-path="url(#Turno2__t2-win)">
+<g fill="#6cb84a"><use href="#Turno2__t2-hex" x="-30" y="40"/><use href="#Turno2__t2-hex" x="62" y="40"/><use href="#Turno2__t2-hex" x="154" y="40"/><use href="#Turno2__t2-hex" x="246" y="40"/><use href="#Turno2__t2-hex" x="338" y="40"/><use href="#Turno2__t2-hex" x="430" y="40"/></g>
+<g fill="#85c95c"><use href="#Turno2__t2-hex" x="16" y="120"/><use href="#Turno2__t2-hex" x="108" y="120"/><use href="#Turno2__t2-hex" x="200" y="120"/><use href="#Turno2__t2-hex" x="292" y="120"/><use href="#Turno2__t2-hex" x="384" y="120"/></g>
+<g fill="#5aa83c"><use href="#Turno2__t2-hex" x="-30" y="200"/><use href="#Turno2__t2-hex" x="62" y="200"/><use href="#Turno2__t2-hex" x="154" y="200"/><use href="#Turno2__t2-hex" x="246" y="200"/><use href="#Turno2__t2-hex" x="338" y="200"/><use href="#Turno2__t2-hex" x="430" y="200"/></g>
+<g fill="#468a2c"><use href="#Turno2__t2-hex" x="16" y="280"/><use href="#Turno2__t2-hex" x="108" y="280"/><use href="#Turno2__t2-hex" x="200" y="280"/><use href="#Turno2__t2-hex" x="292" y="280"/><use href="#Turno2__t2-hex" x="384" y="280"/></g>
+<g fill="#468a2c"><use href="#Turno2__t2-hex" x="-30" y="360"/><use href="#Turno2__t2-hex" x="62" y="360"/><use href="#Turno2__t2-hex" x="154" y="360"/><use href="#Turno2__t2-hex" x="246" y="360"/><use href="#Turno2__t2-hex" x="338" y="360"/><use href="#Turno2__t2-hex" x="430" y="360"/></g>
+<circle cx="200" cy="200" r="194" fill="url(#Turno2__t2-light)"/>
+</g>
+<circle cx="200" cy="200" r="168" fill="none" stroke="#fffaf0" stroke-width="10"/>
+<circle cx="200" cy="200" r="192" fill="none" stroke="#2c5412" stroke-width="14"/>
+<text x="200" y="238" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="210" fill="#fffaf0" stroke="#27323a" stroke-width="20" stroke-linejoin="round" paint-order="stroke">2</text>
+<rect x="76" y="264" width="248" height="62" rx="31" fill="#2c5412" stroke="#27323a" stroke-width="6"/>
+<text x="200" y="309" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="44" letter-spacing="5" fill="#fffaf0">TURNO</text>
+</g></defs><use href="#Turno2__t2-token"/></svg>

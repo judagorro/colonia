@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="ReinaEnferma__m5-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<radialGradient id="ReinaEnferma__m5-light" cx="0.45" cy="0.5" r="0.6"><stop offset="0" stop-color="#d6ff7a" stop-opacity="0.4"></stop><stop offset="0.6" stop-color="#b6e84a" stop-opacity="0.15"></stop><stop offset="1" stop-color="#b6e84a" stop-opacity="0"></stop></radialGradient>
+<g id="ReinaEnferma__m5-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#b86a6a" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.25"></path></g>
+<path id="ReinaEnferma__m5-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+</defs>
+<g id="ReinaEnferma__m5-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#3a0f14" stroke="#ff6a55" stroke-width="7"></rect>
+<g clip-path="url(#ReinaEnferma__m5-win)">
+<rect x="22" y="22" width="356" height="356" fill="#5c2029"></rect>
+<g fill="#6e2a33"><use href="#ReinaEnferma__m5-hex" x="62" y="70"></use><use href="#ReinaEnferma__m5-hex" x="154" y="70"></use><use href="#ReinaEnferma__m5-hex" x="246" y="70"></use><use href="#ReinaEnferma__m5-hex" x="338" y="70"></use></g>
+<g fill="#82343c"><use href="#ReinaEnferma__m5-hex" x="16" y="150"></use><use href="#ReinaEnferma__m5-hex" x="108" y="150"></use><use href="#ReinaEnferma__m5-hex" x="200" y="150"></use><use href="#ReinaEnferma__m5-hex" x="292" y="150"></use><use href="#ReinaEnferma__m5-hex" x="384" y="150"></use></g>
+<g fill="#4a1820"><use href="#ReinaEnferma__m5-hex" x="62" y="230"></use><use href="#ReinaEnferma__m5-hex" x="154" y="230"></use><use href="#ReinaEnferma__m5-hex" x="246" y="230"></use><use href="#ReinaEnferma__m5-hex" x="338" y="230"></use></g>
+<g fill="#2e0d13"><use href="#ReinaEnferma__m5-hex" x="16" y="310"></use><use href="#ReinaEnferma__m5-hex" x="108" y="310"></use><use href="#ReinaEnferma__m5-hex" x="200" y="310"></use><use href="#ReinaEnferma__m5-hex" x="292" y="310"></use><use href="#ReinaEnferma__m5-hex" x="384" y="310"></use></g>
+<rect x="22" y="22" width="356" height="356" fill="url(#ReinaEnferma__m5-light)"></rect>
+<g transform="matrix(0.8483 0 0 0.8483 30.33 -8.44)"><g transform="translate(182 196) scale(0.88) translate(-200 -190)">
+<g fill="none" stroke="#27323a" stroke-width="10" stroke-linecap="round"><path d="M134 130Q86 128 70 168M266 130q48-2 64 38"></path></g>
+<g fill="#ffd23f" stroke="#27323a" stroke-width="6"><circle cx="68" cy="172" r="13"></circle><circle cx="332" cy="172" r="13"></circle></g>
+<use href="#ReinaEnferma__m5-head" fill="#c9c45a" stroke="#27323a" stroke-width="7"></use>
+<g fill="#27153f" stroke="#27323a" stroke-width="6"><ellipse cx="156" cy="196" rx="36" ry="42"></ellipse><ellipse cx="244" cy="196" rx="36" ry="42"></ellipse></g>
+<g fill="#8a4a10"><circle cx="156" cy="210" r="21"></circle><circle cx="244" cy="210" r="21"></circle></g>
+<g fill="#ffffff"><circle cx="167" cy="199" r="9"></circle><circle cx="255" cy="199" r="9"></circle><circle cx="144" cy="219" r="5"></circle><circle cx="232" cy="219" r="5"></circle></g>
+<path d="M117 196Q120 150 156 150T195 196Q156 176 117 196ZM205 196Q208 150 244 150T283 196Q244 176 205 196Z" fill="#c9c45a" stroke="#27323a" stroke-width="6" stroke-linejoin="round"></path>
+<g fill="#ff7a5a" opacity="0.85"><ellipse cx="130" cy="248" rx="15" ry="9"></ellipse><ellipse cx="270" cy="248" rx="15" ry="9"></ellipse></g>
+<path d="M168 256q16-16 32 0t32 0" fill="none" stroke="#27323a" stroke-width="7" stroke-linecap="round"></path>
+<path d="M222 254L300 292" stroke="#27323a" stroke-width="18" stroke-linecap="round"></path><path d="M222 254L300 292" stroke="#fffaf0" stroke-width="8" stroke-linecap="round"></path><circle cx="302" cy="293" r="14" fill="#e53935" stroke="#27323a" stroke-width="5"></circle>
+<path d="M108 122L88 70L124 86L136 44L166 80L196 54L190 106Q146 100 108 122Z" fill="#ffd23f" stroke="#27323a" stroke-width="7" stroke-linejoin="round"></path>
+<path d="M204 112C194 72 228 52 262 66C300 74 304 120 276 132Q242 118 204 112Z" fill="#9fd8f2" stroke="#27323a" stroke-width="7" stroke-linejoin="round"></path>
+<rect x="236" y="44" width="26" height="22" rx="7" transform="rotate(18 249 55)" fill="#d84a35" stroke="#27323a" stroke-width="5"></rect>
+<path d="M226 80q12-10 28-6" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"></path>
+<path d="M146 290Q200 320 254 290L272 340Q200 372 128 340Z" fill="#d84a35" stroke="#27323a" stroke-width="7" stroke-linejoin="round"></path>
+</g></g>
+<g transform="matrix(0.8483 0 0 0.8483 30.33 -8.44)"><g fill="#6cc4f2" stroke="#27323a" stroke-width="4"><path d="M76 124c8 12 12 19 12 24a12 12 0 0 1-24 0c0-5 4-12 12-24z"></path></g></g>
+<g transform="matrix(0.8483 0 0 0.8483 30.33 -8.44)"><path d="M322 138c-26-18-34-30-34-40 0-20 26-24 34-8 8-16 34-12 34 8 0 10-8 22-34 40z" fill="#e53935" stroke="#27323a" stroke-width="5" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.8483 0 0 0.8483 30.33 -8.44)"><path d="M322 90l-8 18 14 10-8 18" fill="none" stroke="#27323a" stroke-width="5" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.8483 0 0 0.8483 30.33 -8.44)"><text x="324" y="182" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="40" fill="#fffaf0" stroke="#27323a" stroke-width="9" stroke-linejoin="round" paint-order="stroke">−1</text></g>
+<g transform="matrix(0.8483 0 0 0.8483 30.33 -8.44)"><path d="M52 292h22v-22h24v22h22v24H98v22H74v-22H52Z" fill="#fffaf0" stroke="#27323a" stroke-width="6" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.8483 0 0 0.8483 30.33 -8.44)"><path d="M60 298h20v-20h12v20h20v12H92v20H80v-20H60Z" fill="#e53935"></path></g>
+</g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#ff6a55" stroke-width="5"></rect>
+<rect x="226" y="34" width="140" height="30" rx="15" fill="#1f070a" stroke="#ff6a55" stroke-width="3"></rect>
+<text x="296" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#ffb4a8">PODER MALO</text>
+
+
+<rect x="30" y="304" width="340" height="68" rx="18" fill="#fffaf0" stroke="#ff6a55" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="335" font-size="23">Tu reina pierde</text><text x="200" y="360" font-size="23">1 de vida.</text></g>
+<rect x="34" y="274" width="332" height="36" rx="18" fill="#1f070a" stroke="#ff6a55" stroke-width="4"></rect><text x="200" y="301" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#ffb4a8">REINA ENFERMA</text></g>
+</defs><use href="#ReinaEnferma__m5-card"/></svg>

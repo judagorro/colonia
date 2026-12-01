@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="Picnic__pc-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<g id="Picnic__pc-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#fff6d0" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.6"></path></g>
+</defs>
+<g id="Picnic__pc-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#ffd23f" stroke="#8a5208" stroke-width="7"></rect>
+<g clip-path="url(#Picnic__pc-win)">
+<rect x="22" y="22" width="356" height="356" fill="#ffd45c"></rect>
+<g fill="#ffdf7a"><use href="#Picnic__pc-hex" x="62" y="70"></use><use href="#Picnic__pc-hex" x="154" y="70"></use><use href="#Picnic__pc-hex" x="246" y="70"></use><use href="#Picnic__pc-hex" x="338" y="70"></use></g>
+<g fill="#ffeaa0"><use href="#Picnic__pc-hex" x="16" y="150"></use><use href="#Picnic__pc-hex" x="108" y="150"></use><use href="#Picnic__pc-hex" x="200" y="150"></use><use href="#Picnic__pc-hex" x="292" y="150"></use><use href="#Picnic__pc-hex" x="384" y="150"></use></g>
+<g fill="#f7c234"><use href="#Picnic__pc-hex" x="62" y="230"></use><use href="#Picnic__pc-hex" x="154" y="230"></use><use href="#Picnic__pc-hex" x="246" y="230"></use><use href="#Picnic__pc-hex" x="338" y="230"></use></g>
+<g fill="#e6a81a"><use href="#Picnic__pc-hex" x="16" y="310"></use><use href="#Picnic__pc-hex" x="108" y="310"></use><use href="#Picnic__pc-hex" x="200" y="310"></use><use href="#Picnic__pc-hex" x="292" y="310"></use><use href="#Picnic__pc-hex" x="384" y="310"></use></g>
+<ellipse cx="200" cy="196" rx="150" ry="140" fill="#fffbe6" opacity="0.45"></ellipse>
+<g transform="matrix(1 0 0 0.7692 0 0.62)"><path d="M22 262Q200 238 378 262V700H22Z" fill="#8fc24a" stroke="#27323a" stroke-width="5"></path></g>
+<g transform="matrix(0.7692 0 0 0.7692 46.15 0.62)"><path d="M56 292H344L372 366H28Z" fill="#fffaf0" stroke="#27323a" stroke-width="6" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.7692 0 0 0.7692 46.15 0.62)"><g fill="#e5483a"><path d="M104 292H152L136 316H84ZM200 292H248L250 316H198ZM296 292H344L354 316H304ZM136 316H198L194 340H120ZM250 316H304L320 340H258ZM64 340H120L104 366H36ZM194 340H258L266 366H190Z"></path></g></g>
+<g transform="matrix(0.7692 0 0 0.7692 46.15 0.62)"><path d="M92 172C100 78 236 78 244 172" fill="none" stroke="#27323a" stroke-width="24" stroke-linecap="round"></path></g><g transform="matrix(0.7692 0 0 0.7692 46.15 0.62)"><path d="M92 172C100 78 236 78 244 172" fill="none" stroke="#b97d3e" stroke-width="12" stroke-linecap="round"></path></g>
+<g transform="matrix(0.7692 0 0 0.7692 46.15 0.62)"><g fill="#e6ab55" stroke="#27323a" stroke-width="6"><circle cx="134" cy="158" r="36"></circle></g></g><g transform="matrix(0.7692 0 0 0.7692 46.15 0.62)"><g fill="#6b3a12"><circle cx="122" cy="146" r="6"></circle><circle cx="146" cy="156" r="7"></circle><circle cx="128" cy="170" r="5"></circle></g></g>
+<g transform="matrix(0.7692 0 0 0.7692 46.15 0.62)"><path d="M170 168L236 112L254 172Z" fill="#ffe36a" stroke="#27323a" stroke-width="6" stroke-linejoin="round"></path></g><g transform="matrix(0.7692 0 0 0.7692 46.15 0.62)"><circle cx="224" cy="150" r="8" fill="#c98a10"></circle></g>
+<g transform="matrix(0.7692 0 0 0.7692 46.15 0.62)"><path d="M68 170H268L244 300H92Z" fill="#c98a45" stroke="#27323a" stroke-width="7" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.7692 0 0 0.7692 46.15 0.62)"><path d="M78 212H258M86 256H250M118 174L128 296M168 174V296M218 174L208 296" fill="none" stroke="#8a5a2c" stroke-width="7"></path></g>
+<g transform="matrix(0.7692 0 0 0.7692 46.15 0.62)"><rect x="56" y="160" width="224" height="28" rx="12" fill="#b97d3e" stroke="#27323a" stroke-width="7"></rect></g>
+<g transform="matrix(0.7692 0 0 0.7692 46.15 0.62)"><g transform="translate(312 290)" stroke="#27323a" stroke-width="6" stroke-linejoin="round"><path d="M0-34L34-17L0 0L-34-17Z" fill="#ffffff"></path><path d="M-34-17L0 0V34L-34 17Z" fill="#eef1f6"></path><path d="M34-17L0 0V34L34 17Z" fill="#c3cede"></path></g></g>
+<g transform="matrix(0.7692 0 0 0.7692 46.15 0.62)"><g fill="#ff5d73" stroke="#27323a" stroke-width="5"><circle cx="56" cy="316" r="20"></circle></g></g><g transform="matrix(0.7692 0 0 0.7692 46.15 0.62)"><path d="M56 296q4-18 20-20" fill="none" stroke="#3f8a24" stroke-width="7" stroke-linecap="round"></path></g>
+
+
+<g transform="matrix(0.7692 0 0 0.7692 46.15 0.62)"><path d="M60 90Q63.2 102.8 76 106Q63.2 109.2 60 122Q56.8 109.2 44 106Q56.8 102.8 60 90Z" fill="#fff6c8" stroke="#e9a91c" stroke-width="3" stroke-linejoin="round"></path></g>
+<g transform="translate(316.00 105.70) scale(0.85) translate(-316 -128)"><circle cx="316" cy="128" r="42" fill="#fffaf0" stroke="#27323a" stroke-width="5"></circle><text x="316" y="142" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="40" fill="#8a5208">+8</text></g><g transform="translate(93.85 99.08) scale(1) translate(-62 -128)"><circle cx="62" cy="128" r="29" fill="#fffaf0" stroke="#27323a" stroke-width="5"></circle><text x="62" y="142" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="40" fill="#8a5208">+2</text></g></g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#8a5208" stroke-width="5"></rect>
+<rect x="250" y="34" width="116" height="30" rx="15" fill="#8a5208" stroke="#27323a" stroke-width="3"></rect>
+<text x="308" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#fff3c4">COSECHA</text>
+
+
+<rect x="30" y="304" width="340" height="68" rx="18" fill="#fffaf0" stroke="#8a5208" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="335" font-size="23">Recibes 8 de comida y los</text><text x="200" y="360" font-size="23">demás jugadores, 2.</text></g>
+<rect x="34" y="274" width="332" height="36" rx="18" fill="#8a5208" stroke="#27323a" stroke-width="4"></rect><text x="200" y="301" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#fff3c4">PICNIC</text></g>
+</defs><use href="#Picnic__pc-card"/></svg>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="ObjetivoReina__or-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<g id="ObjetivoReina__or-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#fff6d0" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.6"></path></g>
+<path id="ObjetivoReina__or-atk-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+<pattern id="ObjetivoReina__or-atk-grain" width="120" height="34" patternUnits="userSpaceOnUse"><path d="M0 8q30-8 60 0t60 0M0 22q40 8 70 0t50 0" fill="none" stroke="#3a0a00" stroke-width="2" opacity="0.18"></path></pattern>
+<g id="ObjetivoReina__or-atk-sym"><ellipse cx="200" cy="382" rx="58" ry="38" fill="#6a1a0e" stroke="#27323a" stroke-width="8.1"></ellipse>
+<ellipse cx="200" cy="374" rx="58" ry="38" fill="#d84a35"></ellipse>
+<path d="M148 368q52 22 104 0M156 392q44 18 88 0" fill="none" stroke="#8e2a18" stroke-width="13.5" stroke-linecap="round"></path>
+<ellipse cx="200" cy="374" rx="58" ry="38" fill="url(#ObjetivoReina__or-atk-grain)" stroke="#27323a" stroke-width="8.1"></ellipse>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M180 394L158 424M220 394l22 30" stroke="#27323a" stroke-width="40.5"></path><path d="M180 394L158 424M220 394l22 30" stroke="#b83a28" stroke-width="24.3"></path></g>
+<g fill="#5a1a10" stroke="#27323a" stroke-width="6.8"><ellipse cx="150" cy="431" rx="23" ry="13"></ellipse><ellipse cx="250" cy="431" rx="23" ry="13"></ellipse></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M180 292Q108 306 100 236M180 322Q126 330 148 360M220 292q40 24 94-8M220 322q34 38 82 26" stroke="#27323a" stroke-width="32.4"></path><path d="M180 292Q108 306 100 236M180 322Q126 330 148 360M220 292q40 24 94-8M220 322q34 38 82 26" stroke="#d84a35" stroke-width="17.6"></path></g>
+<ellipse cx="200" cy="312" rx="34" ry="40" fill="#e45c44" stroke="#27323a" stroke-width="8.1"></ellipse>
+<path d="M170 290Q200 304 230 290L222 336Q200 348 178 336Z" fill="#aab4bc" stroke="#27323a" stroke-width="6.8" stroke-linejoin="round"></path>
+<path d="M200 300v38" stroke="#6d7880" stroke-width="5.4"></path>
+<path d="M340 108L290 408" stroke="#27323a" stroke-width="24.3" stroke-linecap="round"></path>
+<path d="M340 108L290 408" stroke="#b97d3e" stroke-width="10.8" stroke-linecap="round"></path>
+<path d="M348 50C368 76 366 98 342 118C322 96 324 74 348 50Z" fill="#cfd8de" stroke="#27323a" stroke-width="8.1" stroke-linejoin="round"></path>
+<path d="M346 64l-5 44" stroke="#ffffff" stroke-width="5.4" stroke-linecap="round"></path>
+<path d="M326 112q4 22-14 36 0-20 4-28M350 118q16 16 8 38-10-14-18-26" fill="#d84a35" stroke="#27323a" stroke-width="5.4" stroke-linejoin="round"></path>
+<g fill="#e45c44" stroke="#27323a" stroke-width="6.8"><circle cx="100" cy="232" r="19"></circle><circle cx="150" cy="360" r="13"></circle><circle cx="314" cy="282" r="16"></circle><circle cx="301" cy="348" r="15"></circle></g>
+<path d="M90 226h18M90 238h18" stroke="#27323a" stroke-width="4.1" stroke-linecap="round"></path>
+<g fill="none" stroke="#27323a" stroke-width="10.8" stroke-linecap="round"><path d="M128 132Q86 120 74 88M272 132q34-18 36-50"></path></g>
+<g fill="#ffd23f" stroke="#27323a" stroke-width="5.4"><circle cx="74" cy="86" r="12"></circle><circle cx="308" cy="80" r="12"></circle></g>
+<use href="#ObjetivoReina__or-atk-head" y="10" fill="#6a1a0e" stroke="#27323a" stroke-width="8.1"></use>
+<use href="#ObjetivoReina__or-atk-head" fill="#e45c44"></use>
+<use href="#ObjetivoReina__or-atk-head" fill="url(#ObjetivoReina__or-atk-grain)" stroke="#27323a" stroke-width="8.1"></use>
+<g fill="#27153f" stroke="#27323a" stroke-width="6.8"><ellipse cx="156" cy="196" rx="35" ry="41"></ellipse><ellipse cx="244" cy="196" rx="35" ry="41"></ellipse></g>
+<g fill="#a83220"><circle cx="158" cy="203" r="22"></circle><circle cx="242" cy="203" r="22"></circle></g>
+<g fill="#ffffff"><circle cx="169" cy="190" r="11"></circle><circle cx="253" cy="190" r="11"></circle><circle cx="145" cy="212" r="5"></circle><circle cx="229" cy="212" r="5"></circle></g>
+<path d="M114 142L196 178L194 160L130 130ZM286 142L204 178L206 160L270 130Z" fill="#e45c44" stroke="#e45c44" stroke-width="8.1" stroke-linejoin="round"></path>
+<path d="M118 150L192 180M282 150L208 180" fill="none" stroke="#27323a" stroke-width="13.5" stroke-linecap="round"></path>
+<path d="M170 260Q200 234 230 260Q200 252 170 260Z" fill="#6d1d38" stroke="#27323a" stroke-width="8.1" stroke-linejoin="round"></path>
+<path d="M186 249l5 8 6-9M204 248l6 9 5-8" fill="#ffffff" stroke="#27323a" stroke-width="3.4" stroke-linejoin="round"></path>
+<path d="M200 70C190 40 214 18 252 30C232 34 226 46 236 56C222 52 212 58 212 70Z" fill="#ffd23f" stroke="#27323a" stroke-width="8.1" stroke-linejoin="round"></path>
+<path d="M104 152C104 90 148 66 200 66S296 90 296 152Q248 130 214 138L200 168L186 138Q152 130 104 152Z" fill="#c23a28" stroke="#27323a" stroke-width="8.1" stroke-linejoin="round"></path>
+<path d="M126 124q6-28 30-42" fill="none" stroke="#ff9a82" stroke-width="10.8" stroke-linecap="round"></path>
+<g fill="#f2b81f" stroke="#27323a" stroke-width="5.4"><circle cx="200" cy="108" r="10"></circle><circle cx="154" cy="118" r="5"></circle><circle cx="246" cy="118" r="5"></circle></g>
+</g>
+<path id="ObjetivoReina__or-queen-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+<pattern id="ObjetivoReina__or-queen-grain" width="120" height="34" patternUnits="userSpaceOnUse"><path d="M0 8q30-8 60 0t60 0M0 22q40 8 70 0t50 0" fill="none" stroke="#2a1240" stroke-width="2" opacity="0.18"></path></pattern>
+<g id="ObjetivoReina__or-queen-sym"><ellipse cx="200" cy="382" rx="58" ry="38" fill="#7a4a10" stroke="#27323a" stroke-width="8.1"></ellipse>
+<ellipse cx="200" cy="374" rx="58" ry="38" fill="#c78a12"></ellipse>
+<path d="M148 368q52 22 104 0M156 392q44 18 88 0" fill="none" stroke="#8a4a10" stroke-width="13.5" stroke-linecap="round"></path>
+<ellipse cx="200" cy="374" rx="58" ry="38" fill="url(#ObjetivoReina__or-queen-grain)" stroke="#27323a" stroke-width="8.1"></ellipse>
+<g fill="none" stroke-linecap="round"><path d="M180 394L176 424M220 394l4 30" stroke="#27323a" stroke-width="40.5"></path><path d="M180 394L176 424M220 394l4 30" stroke="#a8740c" stroke-width="24.3"></path></g>
+<g fill="#7a4a10" stroke="#27323a" stroke-width="6.8"><ellipse cx="170" cy="431" rx="22" ry="13"></ellipse><ellipse cx="230" cy="431" rx="22" ry="13"></ellipse></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M180 292Q142 296 128 262M180 322Q140 356 182 344M220 292q40 24 70-2M220 322q34 34 66 24" stroke="#27323a" stroke-width="32.4"></path><path d="M180 292Q142 296 128 262M180 322Q140 356 182 344M220 292q40 24 70-2M220 322q34 34 66 24" stroke="#c78a12" stroke-width="17.6"></path></g>
+<ellipse cx="200" cy="312" rx="34" ry="40" fill="#e0a526" stroke="#27323a" stroke-width="8.1"></ellipse>
+<path d="M170 296Q200 326 230 296" fill="none" stroke="#27323a" stroke-width="23" stroke-linecap="round"></path><path d="M170 296Q200 326 230 296" fill="none" stroke="#fffaf0" stroke-width="10.8" stroke-linecap="round"></path>
+<path d="M310 184L286 408" stroke="#27323a" stroke-width="24.3" stroke-linecap="round"></path>
+<path d="M310 184L286 408" stroke="#b97d0e" stroke-width="10.8" stroke-linecap="round"></path>
+<path d="M326 86C344 118 362 138 362 160C362 182 346 196 326 196S290 182 290 160C290 138 308 118 326 86Z" fill="#ffb81f" stroke="#27323a" stroke-width="8.1" stroke-linejoin="round"></path>
+<path d="M306 160q0-16 12-30" fill="none" stroke="#fff3c4" stroke-width="10.8" stroke-linecap="round"></path>
+<path d="M296 186q30 16 60 0" fill="none" stroke="#27323a" stroke-width="6.8"></path>
+<g fill="#c78a12" stroke="#27323a" stroke-width="6.8"><circle cx="128" cy="260" r="16"></circle><circle cx="183" cy="344" r="13"></circle><circle cx="296" cy="286" r="16"></circle><circle cx="291" cy="346" r="15"></circle></g>
+<g fill="none" stroke="#27323a" stroke-width="10.8" stroke-linecap="round"><path d="M144 120Q112 86 120 62M252 118q20-40 12-62"></path></g>
+<g fill="#ffd23f" stroke="#27323a" stroke-width="5.4"><circle cx="120" cy="60" r="12"></circle><circle cx="264" cy="54" r="12"></circle></g>
+<use href="#ObjetivoReina__or-queen-head" y="10" fill="#7a4a10" stroke="#27323a" stroke-width="8.1"></use>
+<use href="#ObjetivoReina__or-queen-head" fill="#e0a526"></use>
+<use href="#ObjetivoReina__or-queen-head" fill="url(#ObjetivoReina__or-queen-grain)" stroke="#27323a" stroke-width="8.1"></use>
+<g fill="#27153f" stroke="#27323a" stroke-width="6.8"><ellipse cx="156" cy="196" rx="35" ry="41"></ellipse><ellipse cx="244" cy="196" rx="35" ry="41"></ellipse></g>
+<g fill="#8a4a10"><circle cx="156" cy="200" r="22"></circle><circle cx="244" cy="200" r="22"></circle></g>
+<g fill="#ffffff"><circle cx="169" cy="178" r="13"></circle><circle cx="257" cy="178" r="13"></circle><circle cx="143" cy="204" r="6"></circle><circle cx="231" cy="204" r="6"></circle></g>
+<path d="M138 140q16-12 34-4M228 136q18-8 34 4" fill="none" stroke="#27323a" stroke-width="6.8" stroke-linecap="round"></path>
+<g fill="#ff8fb1"><ellipse cx="130" cy="246" rx="14" ry="8"></ellipse><ellipse cx="270" cy="246" rx="14" ry="8"></ellipse></g>
+<ellipse cx="200" cy="248" rx="10" ry="12" fill="#6d1d38" stroke="#27323a" stroke-width="6.8"></ellipse>
+<path d="M164 112L158 66L182 84L200 46L218 84L242 66L236 112Q200 96 164 112Z" fill="#f2b81f" stroke="#27323a" stroke-width="8.1" stroke-linejoin="round"></path>
+<g fill="#c78a12" stroke="#27323a" stroke-width="5.4"><circle cx="200" cy="82" r="9"></circle></g>
+</g>
+</defs>
+<g id="ObjetivoReina__or-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#c99a55" stroke="#6e4325" stroke-width="7"></rect>
+<g clip-path="url(#ObjetivoReina__or-win)">
+<rect x="22" y="22" width="356" height="356" fill="#f6dcae"></rect>
+<g fill="#f9e4bd"><use href="#ObjetivoReina__or-hex" x="62" y="70"></use><use href="#ObjetivoReina__or-hex" x="154" y="70"></use><use href="#ObjetivoReina__or-hex" x="246" y="70"></use><use href="#ObjetivoReina__or-hex" x="338" y="70"></use></g>
+<g fill="#fff0d4"><use href="#ObjetivoReina__or-hex" x="16" y="150"></use><use href="#ObjetivoReina__or-hex" x="108" y="150"></use><use href="#ObjetivoReina__or-hex" x="200" y="150"></use><use href="#ObjetivoReina__or-hex" x="292" y="150"></use><use href="#ObjetivoReina__or-hex" x="384" y="150"></use></g>
+<g fill="#efd29c"><use href="#ObjetivoReina__or-hex" x="62" y="230"></use><use href="#ObjetivoReina__or-hex" x="154" y="230"></use><use href="#ObjetivoReina__or-hex" x="246" y="230"></use><use href="#ObjetivoReina__or-hex" x="338" y="230"></use></g>
+<g fill="#e0bb80"><use href="#ObjetivoReina__or-hex" x="16" y="310"></use><use href="#ObjetivoReina__or-hex" x="108" y="310"></use><use href="#ObjetivoReina__or-hex" x="200" y="310"></use><use href="#ObjetivoReina__or-hex" x="292" y="310"></use><use href="#ObjetivoReina__or-hex" x="384" y="310"></use></g>
+<ellipse cx="200" cy="196" rx="150" ry="140" fill="#fffbe6" opacity="0.45"></ellipse>
+<g transform="matrix(1 0 0 0.6975 0 3.64)"><path d="M22 292Q200 262 378 292V700H22Z" fill="#d9a86a" stroke="#27323a" stroke-width="5"></path></g>
+<g transform="matrix(0.6975 0 0 0.6975 60.51 3.64)"><g stroke="#27323a" stroke-width="5" fill="#c2502f"><rect x="190" y="312" width="164" height="32" rx="6"></rect><rect x="208" y="282" width="128" height="32" rx="6"></rect></g></g>
+<g transform="matrix(0.6975 0 0 0.6975 60.51 3.64)"><path d="M232 282v32M290 282v32M252 312v32M308 312v32" stroke="#27323a" stroke-width="5"></path></g>
+<g transform="matrix(0.6975 0 0 0.6975 60.51 3.64)"><use href="#ObjetivoReina__or-queen-sym" transform="translate(272 286) rotate(0) scale(0.52 0.52) translate(-200 -435)"></use></g>
+<g transform="matrix(0.6975 0 0 0.6975 60.51 3.64)"><g fill="none"><circle cx="272" cy="172" r="92" stroke="#fffaf0" stroke-width="14"></circle><circle cx="272" cy="172" r="92" stroke="#d7332a" stroke-width="8" stroke-dasharray="48 24"></circle></g></g>
+<g transform="matrix(0.6975 0 0 0.6975 60.51 3.64)"><ellipse cx="88" cy="354" rx="52" ry="10" fill="#3a2008" opacity="0.4"></ellipse></g><g transform="matrix(0.6975 0 0 0.6975 60.51 3.64)"><use href="#ObjetivoReina__or-atk-sym" transform="translate(86 354) rotate(0) scale(0.42 0.42) translate(-200 -435)"></use></g>
+<g transform="matrix(0.6975 0 0 0.6975 60.51 3.64)"><path d="M92 142Q122 84 186 92" fill="none" stroke="#27323a" stroke-width="20" stroke-linecap="round"></path></g><g transform="matrix(0.6975 0 0 0.6975 60.51 3.64)"><path d="M92 142Q122 84 186 92" fill="none" stroke="#e5483a" stroke-width="9" stroke-linecap="round"></path></g><g transform="matrix(0.6975 0 0 0.6975 60.51 3.64)"><path d="M170 60L224 98L166 122Z" fill="#e5483a" stroke="#27323a" stroke-width="6" stroke-linejoin="round"></path></g>
+</g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#6e4325" stroke-width="5"></rect>
+<rect x="250" y="34" width="116" height="30" rx="15" fill="#6e4325" stroke="#27323a" stroke-width="3"></rect>
+<text x="308" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#fff1d6">OBJETIVO</text>
+
+
+<rect x="30" y="279" width="340" height="93" rx="18" fill="#fffaf0" stroke="#6e4325" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="310" font-size="23">Pierde 1 corazón por</text><text x="200" y="335" font-size="23">cada 2 puntos de</text><text x="200" y="360" font-size="23">ataque que lleguen.</text></g>
+<rect x="34" y="249" width="332" height="36" rx="18" fill="#6e4325" stroke="#27323a" stroke-width="4"></rect><text x="200" y="276" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#fff1d6">ATAQUE A LA REINA</text></g>
+</defs><use href="#ObjetivoReina__or-card"/></svg>

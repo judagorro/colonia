@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Colonia · catálogo de diseños</title>
+<link rel="stylesheet" href="tema.css">
+<style>body{margin:0;padding:24px;background:#3d5a66;color:#fff1d6;font:700 13px/1.3 var(--body)}h1{margin:0 0 4px}h2{margin:28px 0 10px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}figure{margin:0;text-align:center}figure .arte{width:100%;aspect-ratio:1}figcaption{margin-top:4px;word-break:break-word}
+.tab{width:100%;max-width:1517px;display:block}#estado{color:#ffd66b}</style></head><body>
+<h1>Colonia · catálogo de diseños</h1><div id="estado">Cargando…</div>
+<h2>Tablero</h2><img class="tab" src="tablero/tablero-diseno.png" alt="Diseño del tablero">
+<div id="c"></div>
+<script src="colonia-arte.js"></script>
+<script>
+ARTE.montar();
+const M = ARTE.MAPA, c = document.getElementById('c'); let total = 0;
+function seccion(t, items) { total += items.length; c.insertAdjacentHTML('beforeend', '<h2>' + t + ' (' + items.length + ')</h2><div class="g">' + items.map(i => '<figure>' + i[0] + '<figcaption>' + i[1] + '</figcaption></figure>').join('') + '</div>'); }
+seccion('Fichas redondas', Object.entries({R:1,O:1,A:3,D:3,W:1}).flatMap(([t,n]) => Array.from({length:n},(_,i)=>[ARTE.ficha(t,i+1), t + (n>1?' nivel '+(i+1):'')])));
+seccion('Hormigas', Object.entries(M.hormigas).flatMap(([t,l]) => l.map((n,i)=>[ARTE.hormiga(t,i+1), t + (i+1) + ' · ' + n])));
+seccion('Reinas', M.reinas.map((n,i)=>[ARTE.reina(i), 'jugador ' + (i+1) + ' · ' + n]));
+seccion('Cosecha y poder del juego', Object.keys(M.cosecha_y_poder).map(k=>[ARTE.carta(k), k]));
+seccion('Cartas nuevas (aún no están en el juego)', Object.keys(M.nuevas).map(k=>[ARTE.carta(k), k]));
+seccion('Objetivos de ataque', Object.keys(M.objetivos).map(k=>[ARTE.objetivo(k), k]));
+seccion('Reversos', Object.entries(M.reversos).flatMap(([k,v]) => [].concat(v).map(n=>[ARTE.pieza(n), k + ' · ' + n])));
+seccion('Otras piezas', Object.entries(M.otras).map(([k,n])=>[ARTE.pieza(n), k]));
+const vacias = [...document.querySelectorAll('figure svg')].filter(s => { const b = s.getBBox(); return !b.width || !b.height; }).length;
+document.getElementById('estado').textContent = total + ' diseños mostrados · vacíos: ' + vacias;
+</script></body></html>

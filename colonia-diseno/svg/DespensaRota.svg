@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="DespensaRota__d1-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<g id="DespensaRota__d1-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#fff6d0" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.6"></path></g>
+<g id="DespensaRota__d1-cube" stroke="#27323a" stroke-width="6" stroke-linejoin="round"><path d="M0-36L38-17L0 2L-38-17Z" fill="#ffffff"></path><path d="M-38-17L0 2V40L-38 21Z" fill="#eef1f6"></path><path d="M38-17L0 2V40L38 21Z" fill="#c3cede"></path></g>
+</defs>
+<g id="DespensaRota__d1-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#ffd23f" stroke="#8e1c1a" stroke-width="7"></rect>
+<g clip-path="url(#DespensaRota__d1-win)">
+<rect x="22" y="22" width="356" height="356" fill="#ffd45c"></rect>
+<g fill="#ffdf7a"><use href="#DespensaRota__d1-hex" x="62" y="70"></use><use href="#DespensaRota__d1-hex" x="154" y="70"></use><use href="#DespensaRota__d1-hex" x="246" y="70"></use><use href="#DespensaRota__d1-hex" x="338" y="70"></use></g>
+<g fill="#ffeaa0"><use href="#DespensaRota__d1-hex" x="16" y="150"></use><use href="#DespensaRota__d1-hex" x="108" y="150"></use><use href="#DespensaRota__d1-hex" x="200" y="150"></use><use href="#DespensaRota__d1-hex" x="292" y="150"></use><use href="#DespensaRota__d1-hex" x="384" y="150"></use></g>
+<g fill="#f7c234"><use href="#DespensaRota__d1-hex" x="62" y="230"></use><use href="#DespensaRota__d1-hex" x="154" y="230"></use><use href="#DespensaRota__d1-hex" x="246" y="230"></use><use href="#DespensaRota__d1-hex" x="338" y="230"></use></g>
+<g fill="#e6a81a"><use href="#DespensaRota__d1-hex" x="16" y="310"></use><use href="#DespensaRota__d1-hex" x="108" y="310"></use><use href="#DespensaRota__d1-hex" x="200" y="310"></use><use href="#DespensaRota__d1-hex" x="292" y="310"></use><use href="#DespensaRota__d1-hex" x="384" y="310"></use></g>
+<ellipse cx="200" cy="196" rx="150" ry="140" fill="#fffbe6" opacity="0.4"></ellipse>
+<g transform="matrix(0.8251 0 0 0.8251 34.97 14.02)"><ellipse cx="200" cy="330" rx="150" ry="18" fill="#8a5208" opacity="0.4"></ellipse></g>
+<g transform="matrix(0.8251 0 0 0.8251 34.97 14.02)"><path d="M120 106C86 130 80 160 82 220C84 300 108 322 176 322C240 322 268 296 268 220C268 160 262 130 232 106Z" fill="#ff9a2e" stroke="#27323a" stroke-width="7" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.8251 0 0 0.8251 34.97 14.02)"><rect x="104" y="68" width="144" height="42" rx="12" fill="#b97d3e" stroke="#27323a" stroke-width="7"></rect></g>
+<g transform="matrix(0.8251 0 0 0.8251 34.97 14.02)"><path d="M112 170q0-30 24-46" fill="none" stroke="#ffd0a0" stroke-width="12" stroke-linecap="round"></path></g>
+<g transform="matrix(0.8251 0 0 0.8251 34.97 14.02)"><path d="M196 110L172 168L204 190L166 240L190 262L172 320M204 190l34 18M166 240l-34 4" fill="none" stroke="#27323a" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"></path></g>
+<g transform="matrix(0.8251 0 0 0.8251 34.97 14.02)"><use href="#DespensaRota__d1-cube" transform="translate(290 288) rotate(14)"></use></g>
+<g transform="matrix(0.8251 0 0 0.8251 34.97 14.02)"><use href="#DespensaRota__d1-cube" transform="translate(336 230) rotate(-24) scale(0.75)"></use></g>
+<g transform="matrix(0.8251 0 0 0.8251 34.97 14.02)"><use href="#DespensaRota__d1-cube" transform="translate(76 322) rotate(-12) scale(0.7)"></use></g>
+<g transform="matrix(0.8251 0 0 0.8251 34.97 14.02)"><path d="M262 200l30-14M270 224l34-2M252 178l22-28" stroke="#27323a" stroke-width="6" stroke-linecap="round"></path></g>
+
+
+<g transform="translate(326.00 102.30) scale(0.85) translate(-326 -118)"><circle cx="326" cy="118" r="38" fill="#fffaf0" stroke="#27323a" stroke-width="6"></circle><text x="326" y="132" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="40" fill="#a83220">−3</text></g></g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#8e1c1a" stroke-width="5"></rect>
+<rect x="204" y="34" width="162" height="30" rx="15" fill="#8e1c1a" stroke="#27323a" stroke-width="3"></rect>
+<text x="285" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="15" letter-spacing="1" fill="#ffffff">COSECHA MALA</text>
+
+
+<rect x="30" y="329" width="340" height="43" rx="18" fill="#fffaf0" stroke="#8e1c1a" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="360" font-size="23">−3 de comida.</text></g>
+<rect x="34" y="299" width="332" height="36" rx="18" fill="#8e1c1a" stroke="#27323a" stroke-width="4"></rect><text x="200" y="326" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#ffffff">DESPENSA ROTA</text></g>
+</defs><use href="#DespensaRota__d1-card"/></svg>

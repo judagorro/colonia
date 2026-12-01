@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="EscudoHojas__eh-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<radialGradient id="EscudoHojas__eh-light" cx="0.5" cy="0.55" r="0.55"><stop offset="0" stop-color="#f6ffd0" stop-opacity="0.95"></stop><stop offset="0.5" stop-color="#d4ff9a" stop-opacity="0.35"></stop><stop offset="1" stop-color="#d4ff9a" stop-opacity="0"></stop></radialGradient>
+<g id="EscudoHojas__eh-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#b9b1c2" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.35"></path></g>
+<path id="EscudoHojas__eh-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+<g id="EscudoHojas__eh-ant">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M180 350L140 408M220 350l50 50M180 292Q110 280 90 220M220 292q50-10 86-60M220 322q44 30 82 0M180 322Q126 330 100 310" stroke="#27323a" stroke-width="34"></path><path d="M180 350L140 408M220 350l50 50M180 292Q110 280 90 220M220 292q50-10 86-60M220 322q44 30 82 0M180 322Q126 330 100 310" stroke="#d84a35" stroke-width="17"></path></g>
+<ellipse cx="200" cy="320" rx="42" ry="50" fill="#e45c44" stroke="#27323a" stroke-width="10"></ellipse>
+<g fill="none" stroke="#27323a" stroke-width="12" stroke-linecap="round"><path d="M128 132Q84 128 62 104M272 132q34-18 36-50"></path></g>
+<g fill="#ffd23f" stroke="#27323a" stroke-width="7"><circle cx="60" cy="100" r="15"></circle><circle cx="308" cy="80" r="15"></circle></g>
+<use href="#EscudoHojas__eh-head" fill="#e45c44" stroke="#27323a" stroke-width="11"></use>
+<g fill="#27153f"><ellipse cx="156" cy="196" rx="37" ry="43"></ellipse><ellipse cx="244" cy="196" rx="37" ry="43"></ellipse></g>
+<path d="M136 176l40 40M176 176l-40 40M224 176l40 40M264 176l-40 40" stroke="#ffffff" stroke-width="13" stroke-linecap="round"></path>
+<ellipse cx="200" cy="254" rx="20" ry="18" fill="#6d1d38" stroke="#27323a" stroke-width="9"></ellipse>
+<path d="M104 152C104 90 148 66 200 66S296 90 296 152Q248 130 214 138L200 168L186 138Q152 130 104 152Z" fill="#c23a28" stroke="#27323a" stroke-width="10" stroke-linejoin="round"></path>
+<circle cx="200" cy="108" r="13" fill="#f2b81f" stroke="#27323a" stroke-width="7"></circle>
+</g>
+</defs>
+<g id="EscudoHojas__eh-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#2b282f" stroke="#e0a526" stroke-width="7"></rect>
+<g clip-path="url(#EscudoHojas__eh-win)">
+<rect x="22" y="22" width="356" height="356" fill="#5a5461"></rect>
+<g fill="#6c6574"><use href="#EscudoHojas__eh-hex" x="62" y="70"></use><use href="#EscudoHojas__eh-hex" x="154" y="70"></use><use href="#EscudoHojas__eh-hex" x="246" y="70"></use><use href="#EscudoHojas__eh-hex" x="338" y="70"></use></g>
+<g fill="#827b8b"><use href="#EscudoHojas__eh-hex" x="16" y="150"></use><use href="#EscudoHojas__eh-hex" x="108" y="150"></use><use href="#EscudoHojas__eh-hex" x="200" y="150"></use><use href="#EscudoHojas__eh-hex" x="292" y="150"></use><use href="#EscudoHojas__eh-hex" x="384" y="150"></use></g>
+<g fill="#47424e"><use href="#EscudoHojas__eh-hex" x="62" y="230"></use><use href="#EscudoHojas__eh-hex" x="154" y="230"></use><use href="#EscudoHojas__eh-hex" x="246" y="230"></use><use href="#EscudoHojas__eh-hex" x="338" y="230"></use></g>
+<g fill="#2c2832"><use href="#EscudoHojas__eh-hex" x="16" y="310"></use><use href="#EscudoHojas__eh-hex" x="108" y="310"></use><use href="#EscudoHojas__eh-hex" x="200" y="310"></use><use href="#EscudoHojas__eh-hex" x="292" y="310"></use><use href="#EscudoHojas__eh-hex" x="384" y="310"></use></g>
+<rect x="22" y="22" width="356" height="356" fill="url(#EscudoHojas__eh-light)"></rect>
+<g transform="matrix(0.6616 0 0 0.6616 67.67 11.56)"><use href="#EscudoHojas__eh-ant" transform="translate(70 274) rotate(-30) scale(0.3) translate(-200 -240)"></use></g>
+<g transform="matrix(0.6616 0 0 0.6616 67.67 11.56)"><use href="#EscudoHojas__eh-ant" transform="translate(330 274) rotate(30) scale(-0.3 0.3) translate(-200 -240)"></use></g>
+<g transform="matrix(0.6616 0 0 0.6616 67.67 11.56)"><g fill="none" stroke-linecap="round"><path d="M112 148C66 104 36 124 40 172M288 148c46-44 76-24 72 24" stroke="#27323a" stroke-width="18"></path><path d="M112 148C66 104 36 124 40 172M288 148c46-44 76-24 72 24" stroke="#ffd23f" stroke-width="9"></path></g></g>
+<g transform="matrix(0.6616 0 0 0.6616 67.67 11.56)"><g fill="#ffd23f" stroke="#27323a" stroke-width="5" stroke-linejoin="round"><path d="M41 200L22 166L62 168Z"></path><path d="M359 200l19-34-40 2z"></path></g></g>
+<g transform="matrix(0.6616 0 0 0.6616 67.67 11.56)"><g transform="translate(200 114) scale(0.5) translate(-200 -190)">
+<g fill="none" stroke="#27323a" stroke-width="10" stroke-linecap="round"><path d="M128 132Q90 110 86 80M272 132q38-22 42-52"></path></g>
+<g fill="#ffd23f" stroke="#27323a" stroke-width="6"><circle cx="86" cy="78" r="13"></circle><circle cx="314" cy="78" r="13"></circle></g>
+<use href="#EscudoHojas__eh-head" fill="#4b9ae4" stroke="#27323a" stroke-width="9"></use>
+<g fill="#27153f"><ellipse cx="156" cy="196" rx="37" ry="43"></ellipse><ellipse cx="244" cy="196" rx="37" ry="43"></ellipse></g>
+<g fill="#ffffff"><circle cx="169" cy="182" r="15"></circle><circle cx="257" cy="182" r="15"></circle><circle cx="143" cy="208" r="7"></circle><circle cx="231" cy="208" r="7"></circle></g>
+<path d="M138 140L186 154M262 140L214 154" fill="none" stroke="#27323a" stroke-width="11" stroke-linecap="round"></path>
+<path d="M102 156C102 90 148 64 200 64S298 90 298 156Q200 118 102 156Z" fill="#246bb4" stroke="#27323a" stroke-width="9" stroke-linejoin="round"></path>
+<circle cx="200" cy="100" r="11" fill="#f2b81f" stroke="#27323a" stroke-width="6"></circle>
+</g></g>
+<g transform="matrix(0.6616 0 0 0.6616 67.67 11.56)"><ellipse cx="200" cy="360" rx="112" ry="12" fill="#27183d" opacity="0.45"></ellipse></g>
+<g transform="matrix(0.6616 0 0 0.6616 67.67 11.56)"><path d="M200 152C246 186 304 174 306 196C312 272 270 330 200 362C130 330 88 272 94 196C96 174 154 186 200 152Z" transform="translate(0 8)" fill="#2f6e1e" stroke="#27323a" stroke-width="7" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.6616 0 0 0.6616 67.67 11.56)"><path d="M200 152C246 186 304 174 306 196C312 272 270 330 200 362C130 330 88 272 94 196C96 174 154 186 200 152Z" fill="#5fae42" stroke="#27323a" stroke-width="7" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.6616 0 0 0.6616 67.67 11.56)"><path d="M200 172V354M200 224L140 198M200 224l60-26M200 270L122 240M200 270l78-30M200 312L150 292M200 312l50-20" fill="none" stroke="#2f6e1e" stroke-width="7" stroke-linecap="round"></path></g>
+<g transform="matrix(0.6616 0 0 0.6616 67.67 11.56)"><path d="M114 214q0 52 34 88" fill="none" stroke="#a6e07a" stroke-width="9" stroke-linecap="round"></path></g>
+<g transform="matrix(0.6616 0 0 0.6616 67.67 11.56)"><g fill="#4b9ae4" stroke="#27323a" stroke-width="5"><circle cx="98" cy="226" r="17"></circle><circle cx="302" cy="226" r="17"></circle><circle cx="120" cy="286" r="14"></circle><circle cx="280" cy="286" r="14"></circle></g></g>
+<g transform="matrix(0.6616 0 0 0.6616 67.67 11.56)"><g fill="#fffaf0" stroke="#27323a" stroke-width="4" stroke-linejoin="round"><path d="M80 160l8 14 16-4-10 14 12 10-17 2 2 16-11-12-12 10 2-17-16-4 15-8-9-14 16 5z"></path><path d="M320 160l-8 14-16-4 10 14-12 10 17 2-2 16 11-12 12 10-2-17 16-4-15-8 9-14-16 5z"></path></g></g>
+</g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#e0a526" stroke-width="5"></rect>
+<rect x="270" y="34" width="96" height="30" rx="15" fill="#17151a" stroke="#e0a526" stroke-width="3"></rect>
+<text x="318" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#ffd66b">PODER</text>
+
+
+<rect x="30" y="279" width="340" height="93" rx="18" fill="#fffaf0" stroke="#e0a526" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a">
+<text x="200" y="310" font-size="21.5">Cuando te atacan, detiene</text>
+<text x="200" y="335" font-size="21.5">todo el ataque y las atacantes</text>
+<text x="200" y="360" font-size="21.5">vuelven a su colmena.</text>
+</g>
+<rect x="34" y="249" width="332" height="36" rx="18" fill="#17151a" stroke="#e0a526" stroke-width="4"></rect><text x="200" y="276" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#ffd66b">ESCUDO DE HOJAS</text></g>
+</defs><use href="#EscudoHojas__eh-card"/></svg>

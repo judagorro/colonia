@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 3 372 432"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<path id="Comida__fc-shape" d="M200 14L374 114V314L200 414L26 314V114Z"/>
+<clipPath id="Comida__fc-clip"><use href="#Comida__fc-shape"/></clipPath>
+<radialGradient id="Comida__fc-light" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd98a" stop-opacity="0.65"/><stop offset="0.5" stop-color="#c79cf0" stop-opacity="0.25"/><stop offset="1" stop-color="#c79cf0" stop-opacity="0"/></radialGradient>
+<radialGradient id="Comida__fc-edge" cx="0.5" cy="0.5" r="0.6"><stop offset="0.6" stop-color="#0c0618" stop-opacity="0"/><stop offset="1" stop-color="#0c0618" stop-opacity="0.65"/></radialGradient>
+<g id="Comida__fc-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#6b4a9c" stroke-width="5"/><path d="M-37-21L0-43L37-21" fill="none" stroke="#b394e0" stroke-width="5" stroke-linecap="round" opacity="0.3"/><path d="M-37 22L0 44L37 22" fill="none" stroke="#0c0618" stroke-width="5" stroke-linecap="round" opacity="0.4"/></g>
+</defs>
+<g id="Comida__fc-token">
+<use href="#Comida__fc-shape" y="12" fill="#160b28" stroke="#27323a" stroke-width="10" stroke-linejoin="round"/>
+<use href="#Comida__fc-shape" fill="#241440"/>
+<g clip-path="url(#Comida__fc-clip)">
+<g transform="translate(200 214) scale(0.8)">
+<g fill="#2e1a52"><use href="#Comida__fc-hex" x="-184" y="-240"/><use href="#Comida__fc-hex" x="92" y="-240"/><use href="#Comida__fc-hex" x="-138" y="-160"/><use href="#Comida__fc-hex" x="138" y="-160"/><use href="#Comida__fc-hex" x="-92" y="-80"/><use href="#Comida__fc-hex" x="46" y="-80"/><use href="#Comida__fc-hex" x="-276" y="0"/><use href="#Comida__fc-hex" x="0" y="0"/><use href="#Comida__fc-hex" x="184" y="0"/><use href="#Comida__fc-hex" x="-138" y="80"/><use href="#Comida__fc-hex" x="138" y="80"/><use href="#Comida__fc-hex" x="-184" y="160"/><use href="#Comida__fc-hex" x="92" y="160"/><use href="#Comida__fc-hex" x="-46" y="240"/><use href="#Comida__fc-hex" x="230" y="240"/></g>
+<g fill="#3a2266"><use href="#Comida__fc-hex" x="-92" y="-240"/><use href="#Comida__fc-hex" x="184" y="-240"/><use href="#Comida__fc-hex" x="-46" y="-160"/><use href="#Comida__fc-hex" x="230" y="-160"/><use href="#Comida__fc-hex" x="-230" y="-80"/><use href="#Comida__fc-hex" x="138" y="-80"/><use href="#Comida__fc-hex" x="-92" y="0"/><use href="#Comida__fc-hex" x="276" y="0"/><use href="#Comida__fc-hex" x="-46" y="80"/><use href="#Comida__fc-hex" x="230" y="80"/><use href="#Comida__fc-hex" x="-92" y="160"/><use href="#Comida__fc-hex" x="184" y="160"/><use href="#Comida__fc-hex" x="-138" y="240"/><use href="#Comida__fc-hex" x="138" y="240"/></g>
+<g fill="#26153f"><use href="#Comida__fc-hex" x="0" y="-240"/><use href="#Comida__fc-hex" x="-230" y="-160"/><use href="#Comida__fc-hex" x="46" y="-160"/><use href="#Comida__fc-hex" x="-138" y="-80"/><use href="#Comida__fc-hex" x="-46" y="-80"/><use href="#Comida__fc-hex" x="230" y="-80"/><use href="#Comida__fc-hex" x="-184" y="0"/><use href="#Comida__fc-hex" x="92" y="0"/><use href="#Comida__fc-hex" x="-230" y="80"/><use href="#Comida__fc-hex" x="46" y="80"/><use href="#Comida__fc-hex" x="0" y="160"/><use href="#Comida__fc-hex" x="-230" y="240"/><use href="#Comida__fc-hex" x="46" y="240"/></g>
+</g>
+<use href="#Comida__fc-shape" fill="url(#Comida__fc-edge)"/>
+<ellipse cx="200" cy="214" rx="170" ry="180" fill="url(#Comida__fc-light)"/>
+</g>
+<path d="M200 34L356 124V304L200 394L44 304V124Z" fill="none" stroke="#f2b81f" stroke-width="4" stroke-linejoin="round" opacity="0.75"/>
+<use href="#Comida__fc-shape" fill="none" stroke="#27323a" stroke-width="10" stroke-linejoin="round"/>
+<ellipse cx="200" cy="316" rx="100" ry="20" fill="#0c0618" opacity="0.55"/>
+<g stroke="#27323a" stroke-width="9" stroke-linejoin="round">
+<path d="M200 100L292 150L200 200L108 150Z" fill="#ffffff"/>
+<path d="M108 150L200 200V312L108 262Z" fill="#eef1f6"/>
+<path d="M292 150L200 200V312L292 262Z" fill="#c3cede"/>
+</g>
+<path d="M130 150L200 112L240 134" fill="none" stroke="#dfe7f2" stroke-width="6" stroke-linecap="round"/>
+<path d="M124 176v70" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+<g fill="#b9c6da"><rect x="160" y="146" width="9" height="7" rx="2"/><rect x="214" y="160" width="11" height="8" rx="2"/><rect x="190" y="128" width="7" height="6" rx="2"/><rect x="150" y="214" width="9" height="9" rx="2"/><rect x="172" y="256" width="10" height="10" rx="2"/><rect x="142" y="242" width="6" height="6" rx="2"/></g>
+<g fill="#9dadc6"><rect x="222" y="226" width="10" height="10" rx="2"/><rect x="256" y="206" width="8" height="8" rx="2"/><rect x="240" y="258" width="7" height="7" rx="2"/><rect x="266" y="236" width="9" height="9" rx="2"/></g>
+<g fill="#ffe9a8" stroke="#e9a91c" stroke-width="2"><path d="M92 108l6 15 15 6-15 6-6 15-6-15-15-6 15-6z"/><path d="M314 98l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M312 290l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g>
+</g>
+</defs><use href="#Comida__fc-token"/></svg>

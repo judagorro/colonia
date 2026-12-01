@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="CalorVerano__c2-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<g id="CalorVerano__c2-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#fff6d0" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.6"></path></g>
+</defs>
+<g id="CalorVerano__c2-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#ffd23f" stroke="#8a5208" stroke-width="7"></rect>
+<g clip-path="url(#CalorVerano__c2-win)">
+<rect x="22" y="22" width="356" height="356" fill="#ffd45c"></rect>
+<g fill="#ffdf7a"><use href="#CalorVerano__c2-hex" x="62" y="70"></use><use href="#CalorVerano__c2-hex" x="154" y="70"></use><use href="#CalorVerano__c2-hex" x="246" y="70"></use><use href="#CalorVerano__c2-hex" x="338" y="70"></use></g>
+<g fill="#ffeaa0"><use href="#CalorVerano__c2-hex" x="16" y="150"></use><use href="#CalorVerano__c2-hex" x="108" y="150"></use><use href="#CalorVerano__c2-hex" x="200" y="150"></use><use href="#CalorVerano__c2-hex" x="292" y="150"></use><use href="#CalorVerano__c2-hex" x="384" y="150"></use></g>
+<g fill="#f7c234"><use href="#CalorVerano__c2-hex" x="62" y="230"></use><use href="#CalorVerano__c2-hex" x="154" y="230"></use><use href="#CalorVerano__c2-hex" x="246" y="230"></use><use href="#CalorVerano__c2-hex" x="338" y="230"></use></g>
+<g fill="#e6a81a"><use href="#CalorVerano__c2-hex" x="16" y="310"></use><use href="#CalorVerano__c2-hex" x="108" y="310"></use><use href="#CalorVerano__c2-hex" x="200" y="310"></use><use href="#CalorVerano__c2-hex" x="292" y="310"></use><use href="#CalorVerano__c2-hex" x="384" y="310"></use></g>
+<ellipse cx="200" cy="196" rx="150" ry="140" fill="#fffbe6" opacity="0.4"></ellipse>
+<g transform="matrix(0.7569 0 0 0.7569 48.61 15.51)"><g fill="none" stroke="#27323a" stroke-width="20" stroke-linecap="round"><path d="M150 40v14M150 226v14M50 140h14M236 140h14M80 70l10 10M210 200l10 10M220 70l-10 10M90 200l-10 10"></path></g></g>
+<g transform="matrix(0.7569 0 0 0.7569 48.61 15.51)"><g fill="none" stroke="#ff8a1e" stroke-width="10" stroke-linecap="round"><path d="M150 40v14M150 226v14M50 140h14M236 140h14M80 70l10 10M210 200l10 10M220 70l-10 10M90 200l-10 10"></path></g></g>
+<g transform="matrix(0.7569 0 0 0.7569 48.61 15.51)"><circle cx="150" cy="140" r="70" fill="#ffb81f" stroke="#27323a" stroke-width="7"></circle></g>
+<g transform="matrix(0.7569 0 0 0.7569 48.61 15.51)"><g fill="#27153f" stroke="#27323a" stroke-width="4"><ellipse cx="126" cy="130" rx="17" ry="20"></ellipse><ellipse cx="174" cy="130" rx="17" ry="20"></ellipse></g></g>
+<g transform="matrix(0.7569 0 0 0.7569 48.61 15.51)"><g fill="#ffffff"><circle cx="132" cy="122" r="7"></circle><circle cx="180" cy="122" r="7"></circle><circle cx="120" cy="139" r="3"></circle><circle cx="168" cy="139" r="3"></circle></g></g>
+<g transform="matrix(0.7569 0 0 0.7569 48.61 15.51)"><path d="M122 164Q150 196 178 164Z" fill="#6d1d38" stroke="#27323a" stroke-width="6" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.7569 0 0 0.7569 48.61 15.51)"><g transform="translate(278 264) rotate(10)">
+<path d="M0-72C40-72 60-46 56-14C72 12 66 52 42 68C20 82-24 82-42 66C-64 46-66 14-54-12C-56-48-36-72 0-72Z" fill="#fff0c8" stroke="#27323a" stroke-width="7"></path>
+<path d="M-54 14Q0 38 58 10M-48 44Q0 66 50 40" fill="none" stroke="#d9ac62" stroke-width="6" stroke-linecap="round"></path>
+<g fill="#27153f"><ellipse cx="-21" cy="-28" rx="16" ry="20"></ellipse><ellipse cx="21" cy="-28" rx="16" ry="20"></ellipse></g>
+<g fill="#ffffff"><circle cx="-15" cy="-36" r="6"></circle><circle cx="27" cy="-36" r="6"></circle><circle cx="-26" cy="-20" r="3"></circle><circle cx="16" cy="-20" r="3"></circle></g>
+<g fill="#ff9f7a"><ellipse cx="-36" cy="-4" rx="9" ry="6"></ellipse><ellipse cx="36" cy="-4" rx="9" ry="6"></ellipse></g>
+<path d="M-10-2Q0 10 10-2" fill="none" stroke="#27323a" stroke-width="5" stroke-linecap="round"></path>
+</g></g>
+<g transform="matrix(0.7569 0 0 0.7569 48.61 15.51)"><path d="M318 122L352 164H334V196H302V164H284Z" fill="#7be06a" stroke="#27323a" stroke-width="6" stroke-linejoin="round"></path></g>
+
+
+<g transform="translate(116.74 233.00) scale(0.85) translate(-90 -310)"><circle cx="90" cy="310" r="40" fill="#fffaf0" stroke="#27323a" stroke-width="6"></circle><text x="90" y="325" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="42" fill="#8a5208">+1</text></g></g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#8a5208" stroke-width="5"></rect>
+<rect x="250" y="34" width="116" height="30" rx="15" fill="#8a5208" stroke="#27323a" stroke-width="3"></rect>
+<text x="308" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#fff3c4">COSECHA</text>
+
+
+<rect x="30" y="304" width="340" height="68" rx="18" fill="#fffaf0" stroke="#8a5208" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="335" font-size="23">Tu larva más avanzada</text><text x="200" y="360" font-size="23">avanza un turno.</text></g>
+<rect x="34" y="274" width="332" height="36" rx="18" fill="#8a5208" stroke="#27323a" stroke-width="4"></rect><text x="200" y="301" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#fff3c4">CALOR DE VERANO</text></g>
+</defs><use href="#CalorVerano__c2-card"/></svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="RoboPoder__rp-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<radialGradient id="RoboPoder__rp-light" cx="0.5" cy="0.4" r="0.55"><stop offset="0" stop-color="#fff0b8" stop-opacity="0.9"></stop><stop offset="0.5" stop-color="#ffd98a" stop-opacity="0.3"></stop><stop offset="1" stop-color="#ffd98a" stop-opacity="0"></stop></radialGradient>
+<g id="RoboPoder__rp-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#b9b1c2" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.35"></path></g>
+<path id="RoboPoder__rp-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+</defs>
+<g id="RoboPoder__rp-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#2b282f" stroke="#e0a526" stroke-width="7"></rect>
+<g clip-path="url(#RoboPoder__rp-win)">
+<rect x="22" y="22" width="356" height="356" fill="#5a5461"></rect>
+<g fill="#6c6574"><use href="#RoboPoder__rp-hex" x="62" y="70"></use><use href="#RoboPoder__rp-hex" x="154" y="70"></use><use href="#RoboPoder__rp-hex" x="246" y="70"></use><use href="#RoboPoder__rp-hex" x="338" y="70"></use></g>
+<g fill="#827b8b"><use href="#RoboPoder__rp-hex" x="16" y="150"></use><use href="#RoboPoder__rp-hex" x="108" y="150"></use><use href="#RoboPoder__rp-hex" x="200" y="150"></use><use href="#RoboPoder__rp-hex" x="292" y="150"></use><use href="#RoboPoder__rp-hex" x="384" y="150"></use></g>
+<g fill="#47424e"><use href="#RoboPoder__rp-hex" x="62" y="230"></use><use href="#RoboPoder__rp-hex" x="154" y="230"></use><use href="#RoboPoder__rp-hex" x="246" y="230"></use><use href="#RoboPoder__rp-hex" x="338" y="230"></use></g>
+<g fill="#2c2832"><use href="#RoboPoder__rp-hex" x="16" y="310"></use><use href="#RoboPoder__rp-hex" x="108" y="310"></use><use href="#RoboPoder__rp-hex" x="200" y="310"></use><use href="#RoboPoder__rp-hex" x="292" y="310"></use><use href="#RoboPoder__rp-hex" x="384" y="310"></use></g>
+<rect x="22" y="22" width="356" height="356" fill="url(#RoboPoder__rp-light)"></rect>
+<g transform="matrix(0.6704 0 0 0.6704 65.92 21.43)"><g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.75"><path d="M40 230h46M30 262h66M46 296h40"></path></g></g>
+<g transform="matrix(0.6704 0 0 0.6704 65.92 21.43)"><ellipse cx="214" cy="356" rx="110" ry="11" fill="#0c0618" opacity="0.45"></ellipse></g>
+<g transform="matrix(0.6704 0 0 0.6704 65.92 21.43)"><g transform="translate(76 148) rotate(-24) scale(0.62)">
+<rect x="-50" y="-66" width="100" height="132" rx="15" fill="#17151a" stroke="#27323a" stroke-width="7"></rect>
+<rect x="-40" y="-56" width="80" height="112" rx="10" fill="#2b282f" stroke="#e0a526" stroke-width="5"></rect>
+<path d="M0-38L33-19V19L0 38L-33 19V-19Z" fill="#17151a" stroke="#e0a526" stroke-width="5" stroke-linejoin="round"></path>
+<path d="M0-24L7-8L24-7L11 4L15 21L0 12L-15 21L-11 4L-24-7L-7-8Z" fill="#ffd23f" stroke="#27323a" stroke-width="3" stroke-linejoin="round"></path>
+</g></g>
+<g transform="matrix(0.6704 0 0 0.6704 65.92 21.43)"><g transform="translate(210 270) rotate(8) scale(0.66) translate(-200 -240)">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M180 340L120 380L130 392M220 340l60 20 30 40" stroke="#27323a" stroke-width="34"></path><path d="M180 340L120 380L130 392M220 340l60 20 30 40" stroke="#76608f" stroke-width="17"></path></g>
+<ellipse cx="200" cy="310" rx="42" ry="46" fill="#8a73a6" stroke="#27323a" stroke-width="10"></ellipse>
+<g fill="none" stroke="#27323a" stroke-width="12" stroke-linecap="round"><path d="M122 150Q70 150 52 118M278 150q52 0 70-32"></path></g>
+<g fill="#ffd23f" stroke="#27323a" stroke-width="7"><circle cx="50" cy="114" r="14"></circle><circle cx="350" cy="114" r="14"></circle></g>
+<use href="#RoboPoder__rp-head" fill="#8a73a6" stroke="#27323a" stroke-width="10"></use>
+<path d="M104 164Q200 134 296 164Q304 220 250 226Q216 226 200 204Q184 226 150 226Q96 220 104 164Z" fill="#c9302c" stroke="#27323a" stroke-width="6"></path>
+<g fill="#27153f" stroke="#27323a" stroke-width="6"><ellipse cx="154" cy="186" rx="30" ry="34"></ellipse><ellipse cx="246" cy="186" rx="30" ry="34"></ellipse></g>
+<g fill="#ffffff"><circle cx="165" cy="174" r="11"></circle><circle cx="257" cy="174" r="11"></circle><circle cx="142" cy="197" r="5"></circle><circle cx="234" cy="197" r="5"></circle></g>
+<path d="M172 244Q204 268 236 238" fill="none" stroke="#27323a" stroke-width="10" stroke-linecap="round"></path>
+</g></g>
+<g transform="matrix(0.6704 0 0 0.6704 65.92 21.43)"><g transform="translate(202 108) rotate(-8) scale(1)">
+<rect x="-50" y="-66" width="100" height="132" rx="15" fill="#17151a" stroke="#27323a" stroke-width="7"></rect>
+<rect x="-40" y="-56" width="80" height="112" rx="10" fill="#2b282f" stroke="#e0a526" stroke-width="5"></rect>
+<path d="M0-38L33-19V19L0 38L-33 19V-19Z" fill="#17151a" stroke="#e0a526" stroke-width="5" stroke-linejoin="round"></path>
+<path d="M0-24L7-8L24-7L11 4L15 21L0 12L-15 21L-11 4L-24-7L-7-8Z" fill="#ffd23f" stroke="#27323a" stroke-width="3" stroke-linejoin="round"></path>
+</g></g>
+<g transform="matrix(0.6704 0 0 0.6704 65.92 21.43)"><g fill="none" stroke-linecap="round"><path d="M178 296Q112 252 150 160" stroke="#27323a" stroke-width="22"></path><path d="M178 296Q112 252 150 160" stroke="#8a73a6" stroke-width="11"></path></g></g><g transform="matrix(0.6704 0 0 0.6704 65.92 21.43)"><g fill="none" stroke-linecap="round"><path d="M244 298q72-44 22-146" stroke="#27323a" stroke-width="22"></path><path d="M244 298q72-44 22-146" stroke="#8a73a6" stroke-width="11"></path></g></g>
+<g transform="matrix(0.6704 0 0 0.6704 65.92 21.43)"><circle cx="152" cy="158" r="15" fill="#8a73a6" stroke="#27323a" stroke-width="5"></circle></g><g transform="matrix(0.6704 0 0 0.6704 65.92 21.43)"><circle cx="264" cy="148" r="15" fill="#8a73a6" stroke="#27323a" stroke-width="5"></circle></g>
+<g transform="matrix(0.6704 0 0 0.6704 65.92 21.43)"><path d="M302 83Q305.4 96.6 319 100Q305.4 103.4 302 117Q298.6 103.4 285 100Q298.6 96.6 302 83Z" fill="#fff6c8" stroke="#e9a91c" stroke-width="3" stroke-linejoin="round"></path></g><g transform="matrix(0.6704 0 0 0.6704 65.92 21.43)"><path d="M112 72Q114.4 81.6 124 84Q114.4 86.4 112 96Q109.6 86.4 100 84Q109.6 81.6 112 72Z" fill="#fff6c8" stroke="#e9a91c" stroke-width="3" stroke-linejoin="round"></path></g><g transform="matrix(0.6704 0 0 0.6704 65.92 21.43)"><path d="M328 181Q329.8 188.2 337 190Q329.8 191.8 328 199Q326.2 191.8 319 190Q326.2 188.2 328 181Z" fill="#fff6c8" stroke="#e9a91c" stroke-width="3" stroke-linejoin="round"></path></g>
+
+
+<g transform="translate(281.79 233.00) scale(1) translate(-322 -318)"><circle cx="322" cy="318" r="34" fill="#fffaf0" stroke="#27323a" stroke-width="5"></circle><text x="322" y="332" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="40" fill="#a83220">1</text></g></g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#e0a526" stroke-width="5"></rect>
+<rect x="270" y="34" width="96" height="30" rx="15" fill="#17151a" stroke="#e0a526" stroke-width="3"></rect>
+<text x="318" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#ffd66b">PODER</text>
+
+
+<rect x="30" y="304" width="340" height="68" rx="18" fill="#fffaf0" stroke="#e0a526" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="335" font-size="23">Le quitas 1 carta</text><text x="200" y="360" font-size="23">de poder a un rival.</text></g>
+<rect x="34" y="274" width="332" height="36" rx="18" fill="#17151a" stroke="#e0a526" stroke-width="4"></rect><text x="200" y="301" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#ffd66b">ROBO DE PODER</text></g>
+</defs><use href="#RoboPoder__rp-card"/></svg>

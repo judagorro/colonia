@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="OsoHormiguero__d3-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<g id="OsoHormiguero__d3-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#fff6d0" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.6"></path></g>
+<path id="OsoHormiguero__d3-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+</defs>
+<g id="OsoHormiguero__d3-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#ffd23f" stroke="#8e1c1a" stroke-width="7"></rect>
+<g clip-path="url(#OsoHormiguero__d3-win)">
+<rect x="22" y="22" width="356" height="356" fill="#ffd45c"></rect>
+<g fill="#ffdf7a"><use href="#OsoHormiguero__d3-hex" x="62" y="70"></use><use href="#OsoHormiguero__d3-hex" x="154" y="70"></use><use href="#OsoHormiguero__d3-hex" x="246" y="70"></use><use href="#OsoHormiguero__d3-hex" x="338" y="70"></use></g>
+<g fill="#ffeaa0"><use href="#OsoHormiguero__d3-hex" x="16" y="150"></use><use href="#OsoHormiguero__d3-hex" x="108" y="150"></use><use href="#OsoHormiguero__d3-hex" x="200" y="150"></use><use href="#OsoHormiguero__d3-hex" x="292" y="150"></use><use href="#OsoHormiguero__d3-hex" x="384" y="150"></use></g>
+<g fill="#f7c234"><use href="#OsoHormiguero__d3-hex" x="62" y="230"></use><use href="#OsoHormiguero__d3-hex" x="154" y="230"></use><use href="#OsoHormiguero__d3-hex" x="246" y="230"></use><use href="#OsoHormiguero__d3-hex" x="338" y="230"></use></g>
+<g fill="#e6a81a"><use href="#OsoHormiguero__d3-hex" x="16" y="310"></use><use href="#OsoHormiguero__d3-hex" x="108" y="310"></use><use href="#OsoHormiguero__d3-hex" x="200" y="310"></use><use href="#OsoHormiguero__d3-hex" x="292" y="310"></use><use href="#OsoHormiguero__d3-hex" x="384" y="310"></use></g>
+<ellipse cx="200" cy="196" rx="150" ry="140" fill="#fffbe6" opacity="0.4"></ellipse>
+<g transform="matrix(0.8780 0 0 0.8780 2.68 -6.09)"><g fill="#8a5a35" stroke="#27323a" stroke-width="7" stroke-linejoin="round"><path d="M64 120C50 66 74 50 106 80ZM156 88C176 44 206 52 196 108Z"></path></g></g>
+<g transform="matrix(0.8780 0 0 0.8780 2.68 -6.09)"><path d="M22 150C40 74 160 54 212 112C246 150 276 186 338 204C362 214 354 250 324 248C262 246 228 262 188 288C140 320 60 326 22 306Z" fill="#a9763f" stroke="#27323a" stroke-width="7" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.8780 0 0 0.8780 2.68 -6.09)"><path d="M22 232C80 246 130 232 170 196" fill="none" stroke="#5a3418" stroke-width="22" stroke-linecap="round"></path></g>
+<g transform="matrix(0.8780 0 0 0.8780 2.68 -6.09)"><g fill="#27153f" stroke="#27323a" stroke-width="5"><ellipse cx="102" cy="146" rx="22" ry="26"></ellipse><ellipse cx="164" cy="146" rx="22" ry="26"></ellipse></g></g>
+<g transform="matrix(0.8780 0 0 0.8780 2.68 -6.09)"><g fill="#ffffff"><circle cx="110" cy="136" r="9"></circle><circle cx="172" cy="136" r="9"></circle><circle cx="94" cy="157" r="4"></circle><circle cx="156" cy="157" r="4"></circle></g></g>
+<g transform="matrix(0.8780 0 0 0.8780 2.68 -6.09)"><path d="M74 112l46 14M196 112l-46 14" stroke="#27323a" stroke-width="8" stroke-linecap="round"></path></g>
+<g transform="matrix(0.8780 0 0 0.8780 2.68 -6.09)"><ellipse cx="338" cy="224" rx="16" ry="20" fill="#27323a"></ellipse></g>
+<g transform="matrix(0.8780 0 0 0.8780 2.68 -6.09)"><path d="M300 246C330 300 300 336 262 326C226 316 220 280 250 276" fill="none" stroke="#27323a" stroke-width="28" stroke-linecap="round"></path></g><g transform="matrix(0.8780 0 0 0.8780 2.68 -6.09)"><path d="M300 246C330 300 300 336 262 326C226 316 220 280 250 276" fill="none" stroke="#ff7fa6" stroke-width="16" stroke-linecap="round"></path></g>
+<g transform="matrix(0.8780 0 0 0.8780 2.68 -6.09)"><g transform="translate(246 262) rotate(-24) scale(0.34) translate(-200 -190)">
+<g fill="none" stroke="#27323a" stroke-width="14" stroke-linecap="round"><path d="M132 130Q84 124 62 96M268 130q38-22 44-56"></path></g>
+<use href="#OsoHormiguero__d3-head" fill="#e45c44" stroke="#27323a" stroke-width="14"></use>
+<g fill="#27153f"><ellipse cx="156" cy="196" rx="37" ry="43"></ellipse><ellipse cx="244" cy="196" rx="37" ry="43"></ellipse></g>
+<g fill="#a83220"><circle cx="156" cy="196" r="23"></circle><circle cx="244" cy="196" r="23"></circle></g>
+<g fill="#ffffff"><circle cx="168" cy="180" r="13"></circle><circle cx="256" cy="180" r="13"></circle><circle cx="143" cy="207" r="7"></circle><circle cx="231" cy="207" r="7"></circle></g>
+<ellipse cx="200" cy="254" rx="20" ry="18" fill="#6d1d38" stroke="#27323a" stroke-width="12"></ellipse>
+</g></g>
+<g transform="matrix(1 0 0 0.8780 0 -6.09)"><path d="M22 348Q200 326 378 348V700H22Z" fill="#8fc24a" stroke="#27323a" stroke-width="5"></path></g>
+</g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#8e1c1a" stroke-width="5"></rect>
+<rect x="204" y="34" width="162" height="30" rx="15" fill="#8e1c1a" stroke="#27323a" stroke-width="3"></rect>
+<text x="285" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="15" letter-spacing="1" fill="#ffffff">COSECHA MALA</text>
+
+
+<rect x="30" y="304" width="340" height="68" rx="18" fill="#fffaf0" stroke="#8e1c1a" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="335" font-size="23">Pierdes tu atacante o</text><text x="200" y="360" font-size="23">defensora más débil.</text></g>
+<rect x="34" y="274" width="332" height="36" rx="18" fill="#8e1c1a" stroke="#27323a" stroke-width="4"></rect><text x="200" y="301" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#ffffff">OSO HORMIGUERO</text></g>
+</defs><use href="#OsoHormiguero__d3-card"/></svg>

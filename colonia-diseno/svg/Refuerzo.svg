@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="Refuerzo__l2-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<radialGradient id="Refuerzo__l2-light" cx="0.5" cy="0.55" r="0.55"><stop offset="0" stop-color="#d8f0ff" stop-opacity="0.9"></stop><stop offset="0.5" stop-color="#9ad0ff" stop-opacity="0.3"></stop><stop offset="1" stop-color="#9ad0ff" stop-opacity="0"></stop></radialGradient>
+<g id="Refuerzo__l2-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#b9b1c2" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.35"></path></g>
+<path id="Refuerzo__l2-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+</defs>
+<g id="Refuerzo__l2-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#2b282f" stroke="#e0a526" stroke-width="7"></rect>
+<g clip-path="url(#Refuerzo__l2-win)">
+<rect x="22" y="22" width="356" height="356" fill="#5a5461"></rect>
+<g fill="#6c6574"><use href="#Refuerzo__l2-hex" x="62" y="70"></use><use href="#Refuerzo__l2-hex" x="154" y="70"></use><use href="#Refuerzo__l2-hex" x="246" y="70"></use><use href="#Refuerzo__l2-hex" x="338" y="70"></use></g>
+<g fill="#827b8b"><use href="#Refuerzo__l2-hex" x="16" y="150"></use><use href="#Refuerzo__l2-hex" x="108" y="150"></use><use href="#Refuerzo__l2-hex" x="200" y="150"></use><use href="#Refuerzo__l2-hex" x="292" y="150"></use><use href="#Refuerzo__l2-hex" x="384" y="150"></use></g>
+<g fill="#47424e"><use href="#Refuerzo__l2-hex" x="62" y="230"></use><use href="#Refuerzo__l2-hex" x="154" y="230"></use><use href="#Refuerzo__l2-hex" x="246" y="230"></use><use href="#Refuerzo__l2-hex" x="338" y="230"></use></g>
+<g fill="#2c2832"><use href="#Refuerzo__l2-hex" x="16" y="310"></use><use href="#Refuerzo__l2-hex" x="108" y="310"></use><use href="#Refuerzo__l2-hex" x="200" y="310"></use><use href="#Refuerzo__l2-hex" x="292" y="310"></use><use href="#Refuerzo__l2-hex" x="384" y="310"></use></g>
+<rect x="22" y="22" width="356" height="356" fill="url(#Refuerzo__l2-light)"></rect>
+<g transform="matrix(0.8026 0 0 0.8026 39.47 -6.96)"><ellipse cx="200" cy="324" rx="128" ry="36" fill="#9fd0f0" fill-opacity="0.45" stroke="#eaf5ff" stroke-width="7" stroke-dasharray="18 14"></ellipse></g>
+<g transform="matrix(0.8026 0 0 0.8026 39.47 -6.96)"><g fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.8"><path d="M92 92v52M120 66v40M308 92v52M280 66v40"></path></g></g>
+<g transform="matrix(0.8026 0 0 0.8026 39.47 -6.96)"><g transform="translate(196 212) scale(0.64) translate(-200 -240)">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M180 354L146 412M220 354l36 58M180 296Q110 290 100 330M220 296q50-4 70 20M220 326q30 36 62 30" stroke="#27323a" stroke-width="32"></path><path d="M180 354L146 412M220 354l36 58M180 296Q110 290 100 330M220 296q50-4 70 20M220 326q30 36 62 30" stroke="#3f8fdc" stroke-width="17"></path></g>
+<g fill="#153a62" stroke="#27323a" stroke-width="8"><ellipse cx="138" cy="420" rx="25" ry="15"></ellipse><ellipse cx="264" cy="420" rx="25" ry="15"></ellipse></g>
+<ellipse cx="200" cy="322" rx="42" ry="50" fill="#4b9ae4" stroke="#27323a" stroke-width="9"></ellipse>
+<circle cx="308" cy="336" r="68" fill="#cfd8de" stroke="#27323a" stroke-width="9"></circle><circle cx="308" cy="336" r="50" fill="#2f7fd0" stroke="#27323a" stroke-width="7"></circle><path d="M308 304L338 314Q336 356 308 372Q280 356 278 314Z" fill="#f2b81f" stroke="#27323a" stroke-width="7" stroke-linejoin="round"></path>
+<g fill="#4b9ae4" stroke="#27323a" stroke-width="8"><circle cx="98" cy="332" r="21"></circle><circle cx="248" cy="312" r="19"></circle></g>
+<g fill="none" stroke="#27323a" stroke-width="11" stroke-linecap="round"><path d="M128 132Q90 110 86 80M272 132q38-22 42-52"></path></g>
+<g fill="#ffd23f" stroke="#27323a" stroke-width="7"><circle cx="86" cy="76" r="14"></circle><circle cx="314" cy="76" r="14"></circle></g>
+<use href="#Refuerzo__l2-head" fill="#4b9ae4" stroke="#27323a" stroke-width="9"></use>
+<g fill="#27153f"><ellipse cx="156" cy="196" rx="37" ry="43"></ellipse><ellipse cx="244" cy="196" rx="37" ry="43"></ellipse></g>
+<g fill="#1f6fc0"><circle cx="156" cy="201" r="23"></circle><circle cx="244" cy="201" r="23"></circle></g>
+<g fill="#ffffff"><circle cx="169" cy="184" r="13"></circle><circle cx="257" cy="184" r="13"></circle><circle cx="143" cy="209" r="6"></circle><circle cx="231" cy="209" r="6"></circle></g>
+<path d="M178 248Q200 264 224 244" fill="none" stroke="#27323a" stroke-width="9" stroke-linecap="round"></path>
+<path d="M102 156C102 90 148 64 200 64S298 90 298 156Q200 118 102 156Z" fill="#246bb4" stroke="#27323a" stroke-width="9" stroke-linejoin="round"></path>
+<g fill="#f2b81f" stroke="#27323a" stroke-width="6"><circle cx="200" cy="98" r="11"></circle></g>
+</g></g>
+
+
+<g transform="translate(100.47 233.00) scale(1) translate(-76 -322)"><circle cx="76" cy="322" r="34" fill="#fffaf0" stroke="#27323a" stroke-width="5"></circle><text x="76" y="335" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="36" fill="#1f5d9c">+1</text></g></g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#e0a526" stroke-width="5"></rect>
+<rect x="270" y="34" width="96" height="30" rx="15" fill="#17151a" stroke="#e0a526" stroke-width="3"></rect>
+<text x="318" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#ffd66b">PODER</text>
+
+
+<rect x="30" y="304" width="340" height="68" rx="18" fill="#fffaf0" stroke="#e0a526" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="335" font-size="22">Una defensora normal gratis,</text><text x="200" y="360" font-size="22">si tienes un círculo libre.</text></g>
+<rect x="34" y="274" width="332" height="36" rx="18" fill="#17151a" stroke="#e0a526" stroke-width="4"></rect><text x="200" y="301" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#ffd66b">REFUERZO</text></g>
+</defs><use href="#Refuerzo__l2-card"/></svg>

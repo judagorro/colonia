@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<pattern id="AsaltoReal__as-grain" width="120" height="34" patternUnits="userSpaceOnUse"><path d="M0 8q30-8 60 0t60 0M0 22q40 8 70 0t50 0" fill="none" stroke="#2a0a20" stroke-width="2" opacity="0.18"></path></pattern>
+<clipPath id="AsaltoReal__as-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<radialGradient id="AsaltoReal__as-light" cx="0.7" cy="0.3" r="0.6"><stop offset="0" stop-color="#fff0b8" stop-opacity="0.95"></stop><stop offset="0.5" stop-color="#ffd98a" stop-opacity="0.35"></stop><stop offset="1" stop-color="#ffd98a" stop-opacity="0"></stop></radialGradient>
+<g id="AsaltoReal__as-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#b9b1c2" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.35"></path></g>
+<path id="AsaltoReal__as-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+</defs>
+<g id="AsaltoReal__as-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#2b282f" stroke="#e0a526" stroke-width="7"></rect>
+<g clip-path="url(#AsaltoReal__as-win)">
+<rect x="22" y="22" width="356" height="356" fill="#5a5461"></rect>
+<g fill="#6c6574"><use href="#AsaltoReal__as-hex" x="62" y="70"></use><use href="#AsaltoReal__as-hex" x="154" y="70"></use><use href="#AsaltoReal__as-hex" x="246" y="70"></use><use href="#AsaltoReal__as-hex" x="338" y="70"></use></g>
+<g fill="#827b8b"><use href="#AsaltoReal__as-hex" x="16" y="150"></use><use href="#AsaltoReal__as-hex" x="108" y="150"></use><use href="#AsaltoReal__as-hex" x="200" y="150"></use><use href="#AsaltoReal__as-hex" x="292" y="150"></use><use href="#AsaltoReal__as-hex" x="384" y="150"></use></g>
+<g fill="#47424e"><use href="#AsaltoReal__as-hex" x="62" y="230"></use><use href="#AsaltoReal__as-hex" x="154" y="230"></use><use href="#AsaltoReal__as-hex" x="246" y="230"></use><use href="#AsaltoReal__as-hex" x="338" y="230"></use></g>
+<g fill="#2c2832"><use href="#AsaltoReal__as-hex" x="16" y="310"></use><use href="#AsaltoReal__as-hex" x="108" y="310"></use><use href="#AsaltoReal__as-hex" x="200" y="310"></use><use href="#AsaltoReal__as-hex" x="292" y="310"></use><use href="#AsaltoReal__as-hex" x="384" y="310"></use></g>
+<rect x="22" y="22" width="356" height="356" fill="url(#AsaltoReal__as-light)"></rect>
+<g transform="matrix(0.6518 0 0 0.6518 69.64 15.28)"><g fill="none" stroke="#d84a35" stroke-width="6" stroke-dasharray="12 10"><circle cx="312" cy="128" r="58"></circle></g></g>
+<g transform="matrix(0.6518 0 0 0.6518 69.64 15.28)"><path d="M30 306C40 180 130 70 252 108" fill="none" stroke="#27323a" stroke-width="16" stroke-linecap="round" stroke-dasharray="20 22"></path></g>
+<g transform="matrix(0.6518 0 0 0.6518 69.64 15.28)"><path d="M30 306C40 180 130 70 252 108" fill="none" stroke="#ffd23f" stroke-width="8" stroke-linecap="round" stroke-dasharray="20 22"></path></g>
+<g transform="matrix(0.6518 0 0 0.6518 69.64 15.28)"><g transform="translate(314 134) scale(0.34) translate(-200 -180)">
+<g fill="none" stroke="#27323a" stroke-width="12" stroke-linecap="round"><path d="M138 126Q100 100 100 66M262 126q38-26 38-60"></path></g>
+<g fill="#ffd23f" stroke="#27323a" stroke-width="8"><circle cx="100" cy="62" r="15"></circle><circle cx="300" cy="62" r="15"></circle></g>
+<use href="#AsaltoReal__as-head" y="12" fill="#7a4a10" stroke="#27323a" stroke-width="11"></use>
+<use href="#AsaltoReal__as-head" fill="#f2b81f" stroke="#27323a" stroke-width="11"></use>
+<g fill="#27153f" stroke="#27323a" stroke-width="8"><ellipse cx="156" cy="196" rx="35" ry="41"></ellipse><ellipse cx="244" cy="196" rx="35" ry="41"></ellipse></g>
+<g fill="#ffffff"><circle cx="146" cy="194" r="15"></circle><circle cx="234" cy="194" r="15"></circle></g>
+<path d="M130 138L188 124M270 138L212 124" fill="none" stroke="#27323a" stroke-width="10" stroke-linecap="round"></path>
+<ellipse cx="200" cy="250" rx="18" ry="20" fill="#6d1d38" stroke="#27323a" stroke-width="8"></ellipse>
+<path d="M158 114L150 52L180 76L200 30L220 76L250 52L242 114Q200 96 158 114Z" fill="#ffd23f" stroke="#27323a" stroke-width="11" stroke-linejoin="round"></path>
+<circle cx="200" cy="76" r="12" fill="#d84a35" stroke="#27323a" stroke-width="7"></circle>
+</g></g>
+<g transform="matrix(0.6518 0 0 0.6518 69.64 15.28)"><g stroke="#27323a" stroke-width="5">
+<g fill="#4b9ae4"><ellipse cx="232" cy="304" rx="34" ry="32"></ellipse><ellipse cx="326" cy="300" rx="34" ry="32"></ellipse></g>
+<g fill="#27153f" stroke-width="3"><ellipse cx="219" cy="305" rx="11" ry="13"></ellipse><ellipse cx="246" cy="305" rx="11" ry="13"></ellipse><ellipse cx="313" cy="301" rx="11" ry="13"></ellipse><ellipse cx="340" cy="301" rx="11" ry="13"></ellipse></g>
+<g fill="#ffffff" stroke="none"><circle cx="220" cy="298" r="5"></circle><circle cx="247" cy="298" r="5"></circle><circle cx="314" cy="294" r="5"></circle><circle cx="341" cy="294" r="5"></circle></g>
+<g fill="#246bb4" stroke-linejoin="round"><path d="M194 296C194 266 212 256 232 256S270 266 270 296Q232 278 194 296Z"></path><path d="M288 292C288 262 306 252 326 252S364 262 364 292Q326 274 288 292Z"></path></g>
+<g fill="#f2b81f" stroke-width="3"><circle cx="232" cy="270" r="5"></circle><circle cx="326" cy="266" r="5"></circle></g>
+</g></g>
+<g transform="matrix(0.6518 0 0 0.6518 69.64 15.28)"><g transform="translate(150 184) rotate(18) scale(0.54) translate(-200 -240)">
+<g fill="#eaf8fb" fill-opacity="0" stroke="none"></g>
+<ellipse cx="170" cy="374" rx="60" ry="38" transform="rotate(24 170 374)" fill="#d84a35" stroke="#27323a" stroke-width="9"></ellipse>
+<path d="M126 362q40 34 96 30" fill="none" stroke="#8e2a18" stroke-width="12" stroke-linecap="round"></path>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M180 384L126 404L96 384M220 388L196 436L150 442" stroke="#27323a" stroke-width="34"></path><path d="M180 384L126 404L96 384M220 388L196 436L150 442" stroke="#b83a28" stroke-width="19"></path></g>
+<g fill="#5a1a10" stroke="#27323a" stroke-width="8"><ellipse cx="94" cy="382" rx="22" ry="15"></ellipse><ellipse cx="146" cy="442" rx="23" ry="15"></ellipse></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M180 292Q108 306 80 262M180 322Q116 324 96 340M220 292q40 24 94-8M220 322q34 38 82 26" stroke="#27323a" stroke-width="30"></path><path d="M180 292Q108 306 80 262M180 322Q116 324 96 340M220 292q40 24 94-8M220 322q34 38 82 26" stroke="#d84a35" stroke-width="15"></path></g>
+<ellipse cx="200" cy="318" rx="38" ry="46" fill="#e45c44" stroke="#27323a" stroke-width="9"></ellipse>
+<path d="M170 296Q200 310 230 296L222 342Q200 354 178 342Z" fill="#aab4bc" stroke="#27323a" stroke-width="7" stroke-linejoin="round"></path>
+<path d="M340 108L290 408" stroke="#27323a" stroke-width="24" stroke-linecap="round"></path>
+<path d="M340 108L290 408" stroke="#b97d3e" stroke-width="11" stroke-linecap="round"></path>
+<path d="M350 36C376 68 374 98 342 122C314 96 318 66 350 36Z" fill="#dfe7ec" stroke="#27323a" stroke-width="9" stroke-linejoin="round"></path>
+<g fill="#e45c44" stroke="#27323a" stroke-width="8"><circle cx="80" cy="260" r="20"></circle><circle cx="96" cy="340" r="17"></circle><circle cx="314" cy="282" r="19"></circle><circle cx="301" cy="348" r="18"></circle></g>
+<g fill="none" stroke="#27323a" stroke-width="11" stroke-linecap="round"><path d="M128 132Q84 128 62 104M272 132q34-18 36-50"></path></g>
+<g fill="#ffd23f" stroke="#27323a" stroke-width="6"><circle cx="60" cy="100" r="14"></circle><circle cx="308" cy="80" r="14"></circle></g>
+<use href="#AsaltoReal__as-head" y="12" fill="#6a1a0e" stroke="#27323a" stroke-width="9"></use>
+<use href="#AsaltoReal__as-head" fill="#e45c44"></use>
+<use href="#AsaltoReal__as-head" fill="url(#AsaltoReal__as-grain)" stroke="#27323a" stroke-width="9"></use>
+<g fill="#27153f" stroke="#27323a" stroke-width="7"><ellipse cx="156" cy="196" rx="35" ry="41"></ellipse><ellipse cx="244" cy="196" rx="35" ry="41"></ellipse></g>
+<g fill="#a83220"><circle cx="162" cy="200" r="22"></circle><circle cx="250" cy="200" r="22"></circle></g>
+<g fill="#ffffff"><circle cx="174" cy="186" r="11"></circle><circle cx="262" cy="186" r="11"></circle><circle cx="150" cy="212" r="5"></circle><circle cx="238" cy="212" r="5"></circle></g>
+<path d="M116 148L192 180M284 148L208 180" fill="none" stroke="#27323a" stroke-width="14" stroke-linecap="round"></path>
+<path d="M164 240Q200 248 236 236Q226 274 198 272T164 240Z" fill="#6d1d38" stroke="#27323a" stroke-width="8" stroke-linejoin="round"></path>
+<path d="M200 70C190 40 214 18 252 30C232 34 226 46 236 56C222 52 212 58 212 70Z" fill="#ffd23f" stroke="#27323a" stroke-width="8" stroke-linejoin="round"></path>
+<path d="M104 152C104 90 148 66 200 66S296 90 296 152Q248 130 214 138L200 168L186 138Q152 130 104 152Z" fill="#c23a28" stroke="#27323a" stroke-width="9" stroke-linejoin="round"></path>
+<path d="M126 124q6-28 30-42" fill="none" stroke="#ff9a82" stroke-width="10" stroke-linecap="round"></path>
+<circle cx="200" cy="108" r="11" fill="#f2b81f" stroke="#27323a" stroke-width="6"></circle>
+</g></g>
+<g transform="matrix(1 0 0 0.6518 0 15.28)"><rect x="22" y="316" width="356" height="400" fill="#d4573c"></rect></g>
+<g transform="matrix(1 0 0 0.6518 0 15.28)"><path d="M22 316H378M22 335H378M22 354H378" fill="none" stroke="#f6c9a8" stroke-width="4"></path></g>
+<g transform="matrix(0.6518 0 0 0.6518 69.64 15.28)"><path d="M66 316v19M138 316v19M210 316v19M282 316v19M354 316v19M30 335v19M102 335v19M174 335v19M246 335v19M318 335v19M66 354v18M138 354v18M210 354v18M282 354v18M354 354v18" fill="none" stroke="#f6c9a8" stroke-width="4"></path></g>
+<g transform="matrix(1 0 0 0.6518 0 15.28)"><path d="M22 316H378" stroke="#27323a" stroke-width="6"></path></g>
+<g transform="matrix(0.6518 0 0 0.6518 69.64 15.28)"><g fill="#4b9ae4" stroke="#27323a" stroke-width="4"><circle cx="208" cy="316" r="9"></circle><circle cx="256" cy="316" r="9"></circle><circle cx="302" cy="316" r="9"></circle><circle cx="350" cy="316" r="9"></circle></g></g>
+
+
+<g transform="matrix(0.6518 0 0 0.6518 69.64 15.28)"><g fill="#fff3b0" stroke="#e9a91c" stroke-width="2"><path d="M76 62l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"></path><path d="M186 46l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"></path></g></g>
+<g transform="translate(275.61 165.19) scale(1) translate(-316 -230)"><circle cx="316" cy="230" r="30" fill="#fffaf0" stroke="#27323a" stroke-width="5"></circle><text x="316" y="243" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="38" fill="#a83220">½</text></g></g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#e0a526" stroke-width="5"></rect>
+<rect x="270" y="34" width="96" height="30" rx="15" fill="#17151a" stroke="#e0a526" stroke-width="3"></rect>
+<text x="318" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#ffd66b">PODER</text>
+
+
+<rect x="30" y="279" width="340" height="93" rx="18" fill="#fffaf0" stroke="#e0a526" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a">
+<text x="200" y="310" font-size="23">Tu ola salta todas las</text>
+<text x="200" y="335" font-size="23">defensas y va directo a la</text>
+<text x="200" y="360" font-size="23">reina, con la mitad del daño.</text>
+</g>
+<rect x="34" y="249" width="332" height="36" rx="18" fill="#17151a" stroke="#e0a526" stroke-width="4"></rect><text x="200" y="276" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="2" fill="#ffd66b">ASALTO REAL</text></g>
+</defs><use href="#AsaltoReal__as-card"/></svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="Exploradoras__exb-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<g id="Exploradoras__exb-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#fff6d0" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.6"></path></g>
+<path id="Exploradoras__exb-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+<pattern id="Exploradoras__exb-grain" width="120" height="34" patternUnits="userSpaceOnUse"><path d="M0 8q30-8 60 0t60 0M0 22q40 8 70 0t50 0" fill="none" stroke="#0f2a04" stroke-width="2" opacity="0.18"></path></pattern>
+<g id="Exploradoras__exb-lookout"><path d="M214 360C102 376 28 306 40 178C44 142 56 112 70 96C94 134 196 164 226 244C246 296 242 340 214 360Z" fill="#5fae42" stroke="#27323a" stroke-width="8.1" stroke-linejoin="round"></path>
+<path d="M214 360C160 300 106 220 70 96M110 190L56 206M138 236L68 276M166 280L120 334M104 176L130 150M150 252L202 224" fill="none" stroke="#2f6e1e" stroke-width="6.8" stroke-linecap="round"></path>
+<ellipse cx="200" cy="382" rx="58" ry="38" fill="#2c5412" stroke="#27323a" stroke-width="8.1"></ellipse>
+<ellipse cx="200" cy="374" rx="58" ry="38" fill="#5b9e2f"></ellipse>
+<path d="M148 368q52 22 104 0M156 392q44 18 88 0" fill="none" stroke="#c6e86a" stroke-width="13.5" stroke-linecap="round"></path>
+<ellipse cx="200" cy="374" rx="58" ry="38" fill="url(#Exploradoras__exb-grain)" stroke="#27323a" stroke-width="8.1"></ellipse>
+<g fill="none" stroke-linecap="round"><path d="M180 394L176 424M220 394l4 30" stroke="#27323a" stroke-width="40.5"></path><path d="M180 394L176 424M220 394l4 30" stroke="#4c8626" stroke-width="24.3"></path></g>
+<g fill="#2f5a16" stroke="#27323a" stroke-width="6.8"><ellipse cx="170" cy="431" rx="22" ry="13"></ellipse><ellipse cx="230" cy="431" rx="22" ry="13"></ellipse></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M180 292Q136 276 112 244M180 322Q130 340 140 368M220 292q40 20 62 6M220 322q34 40 78 24" stroke="#27323a" stroke-width="32.4"></path><path d="M180 292Q136 276 112 244M180 322Q130 340 140 368M220 292q40 20 62 6M220 322q34 40 78 24" stroke="#69ad3a" stroke-width="17.6"></path></g>
+<ellipse cx="200" cy="312" rx="34" ry="40" fill="#76b944" stroke="#27323a" stroke-width="8.1"></ellipse>
+<path d="M170 288L232 338" fill="none" stroke="#27323a" stroke-width="20.3" stroke-linecap="round"></path><path d="M170 288L232 338" fill="none" stroke="#b97d3e" stroke-width="9.5" stroke-linecap="round"></path>
+<path d="M214 328h36q4 36-18 36t-18-36z" fill="#c98a45" stroke="#27323a" stroke-width="6.8" stroke-linejoin="round"></path>
+<ellipse cx="108" cy="224" rx="16" ry="22" transform="rotate(-28 108 224)" fill="#f2cf7a" stroke="#27323a" stroke-width="6.8"></ellipse>
+<g fill="#76b944" stroke="#27323a" stroke-width="6.8"><circle cx="112" cy="244" r="16"></circle><circle cx="140" cy="368" r="13"></circle><circle cx="276" cy="298" r="16"></circle><circle cx="298" cy="350" r="15"></circle></g>
+<g fill="none" stroke="#27323a" stroke-width="10.8" stroke-linecap="round"><path d="M144 120Q112 86 120 62M256 120q32-34 24-58"></path></g>
+<g fill="#ffd23f" stroke="#27323a" stroke-width="5.4"><circle cx="120" cy="60" r="12"></circle><circle cx="280" cy="60" r="12"></circle></g>
+<use href="#Exploradoras__exb-head" y="10" fill="#2c5412" stroke="#27323a" stroke-width="8.1"></use>
+<use href="#Exploradoras__exb-head" fill="#76b944"></use>
+<use href="#Exploradoras__exb-head" fill="url(#Exploradoras__exb-grain)" stroke="#27323a" stroke-width="8.1"></use>
+<g fill="#27153f" stroke="#27323a" stroke-width="6.8"><ellipse cx="156" cy="196" rx="35" ry="41"></ellipse><ellipse cx="244" cy="196" rx="35" ry="41"></ellipse></g>
+<g fill="#3f8a24"><circle cx="156" cy="200" r="22"></circle><circle cx="244" cy="200" r="22"></circle></g>
+<g fill="#ffffff"><circle cx="169" cy="178" r="13"></circle><circle cx="257" cy="178" r="13"></circle><circle cx="143" cy="204" r="6"></circle><circle cx="231" cy="204" r="6"></circle></g>
+<path d="M138 140q16-12 34-4M228 136q18-8 34 4" fill="none" stroke="#27323a" stroke-width="6.8" stroke-linecap="round"></path>
+<g fill="#ff8fb1"><ellipse cx="130" cy="246" rx="14" ry="8"></ellipse><ellipse cx="270" cy="246" rx="14" ry="8"></ellipse></g>
+<path d="M172 240Q200 244 228 240Q224 270 200 270T172 240Z" fill="#6d1d38" stroke="#27323a" stroke-width="6.8" stroke-linejoin="round"></path>
+<path d="M186 263q14-12 28 0-14 9-28 0z" fill="#ff8fb1"></path>
+<g stroke="#27323a" stroke-width="8" stroke-linejoin="round"><path d="M142 114C142 40 258 40 258 114Z" fill="#e3bd72"></path><ellipse cx="200" cy="116" rx="96" ry="17" fill="#c9974a"></ellipse><path d="M149 90Q200 104 251 90L255 106Q200 120 145 106Z" fill="#3f8a24"></path></g><g stroke="#27323a" stroke-width="8" stroke-linejoin="round"><g transform="translate(262 332) rotate(-32)"><rect x="0" y="-17" width="62" height="34" rx="8" fill="#a96a24"></rect><rect x="56" y="-23" width="48" height="46" rx="8" fill="#e6ab55"></rect><rect x="98" y="-29" width="18" height="58" rx="7" fill="#f2b81f"></rect></g><g fill="#76b944"><circle cx="276" cy="318" r="17"></circle><circle cx="305" cy="330" r="15"></circle></g></g></g>
+<g id="Exploradoras__exb-scout"><path d="M214 360C102 376 28 306 40 178C44 142 56 112 70 96C94 134 196 164 226 244C246 296 242 340 214 360Z" fill="#5fae42" stroke="#27323a" stroke-width="8.1" stroke-linejoin="round"></path>
+<path d="M214 360C160 300 106 220 70 96M110 190L56 206M138 236L68 276M166 280L120 334M104 176L130 150M150 252L202 224" fill="none" stroke="#2f6e1e" stroke-width="6.8" stroke-linecap="round"></path>
+<ellipse cx="200" cy="382" rx="58" ry="38" fill="#2c5412" stroke="#27323a" stroke-width="8.1"></ellipse>
+<ellipse cx="200" cy="374" rx="58" ry="38" fill="#5b9e2f"></ellipse>
+<path d="M148 368q52 22 104 0M156 392q44 18 88 0" fill="none" stroke="#c6e86a" stroke-width="13.5" stroke-linecap="round"></path>
+<ellipse cx="200" cy="374" rx="58" ry="38" fill="url(#Exploradoras__exb-grain)" stroke="#27323a" stroke-width="8.1"></ellipse>
+<g fill="none" stroke-linecap="round"><path d="M180 394L176 424M220 394l4 30" stroke="#27323a" stroke-width="40.5"></path><path d="M180 394L176 424M220 394l4 30" stroke="#4c8626" stroke-width="24.3"></path></g>
+<g fill="#2f5a16" stroke="#27323a" stroke-width="6.8"><ellipse cx="170" cy="431" rx="22" ry="13"></ellipse><ellipse cx="230" cy="431" rx="22" ry="13"></ellipse></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M180 292Q136 276 112 244M180 322Q130 340 140 368M220 292q40 20 62 6M220 322q34 40 78 24" stroke="#27323a" stroke-width="32.4"></path><path d="M180 292Q136 276 112 244M180 322Q130 340 140 368M220 292q40 20 62 6M220 322q34 40 78 24" stroke="#69ad3a" stroke-width="17.6"></path></g>
+<ellipse cx="200" cy="312" rx="34" ry="40" fill="#76b944" stroke="#27323a" stroke-width="8.1"></ellipse>
+<path d="M170 288L232 338" fill="none" stroke="#27323a" stroke-width="20.3" stroke-linecap="round"></path><path d="M170 288L232 338" fill="none" stroke="#b97d3e" stroke-width="9.5" stroke-linecap="round"></path>
+<path d="M214 328h36q4 36-18 36t-18-36z" fill="#c98a45" stroke="#27323a" stroke-width="6.8" stroke-linejoin="round"></path>
+<ellipse cx="108" cy="224" rx="16" ry="22" transform="rotate(-28 108 224)" fill="#f2cf7a" stroke="#27323a" stroke-width="6.8"></ellipse>
+<g fill="#76b944" stroke="#27323a" stroke-width="6.8"><circle cx="112" cy="244" r="16"></circle><circle cx="140" cy="368" r="13"></circle><circle cx="276" cy="298" r="16"></circle><circle cx="298" cy="350" r="15"></circle></g>
+<g fill="none" stroke="#27323a" stroke-width="10.8" stroke-linecap="round"><path d="M144 120Q112 86 120 62M256 120q32-34 24-58"></path></g>
+<g fill="#ffd23f" stroke="#27323a" stroke-width="5.4"><circle cx="120" cy="60" r="12"></circle><circle cx="280" cy="60" r="12"></circle></g>
+<use href="#Exploradoras__exb-head" y="10" fill="#2c5412" stroke="#27323a" stroke-width="8.1"></use>
+<use href="#Exploradoras__exb-head" fill="#76b944"></use>
+<use href="#Exploradoras__exb-head" fill="url(#Exploradoras__exb-grain)" stroke="#27323a" stroke-width="8.1"></use>
+<g fill="#27153f" stroke="#27323a" stroke-width="6.8"><ellipse cx="156" cy="196" rx="35" ry="41"></ellipse><ellipse cx="244" cy="196" rx="35" ry="41"></ellipse></g>
+<g fill="#3f8a24"><circle cx="156" cy="200" r="22"></circle><circle cx="244" cy="200" r="22"></circle></g>
+<g fill="#ffffff"><circle cx="169" cy="178" r="13"></circle><circle cx="257" cy="178" r="13"></circle><circle cx="143" cy="204" r="6"></circle><circle cx="231" cy="204" r="6"></circle></g>
+<path d="M138 140q16-12 34-4M228 136q18-8 34 4" fill="none" stroke="#27323a" stroke-width="6.8" stroke-linecap="round"></path>
+<g fill="#ff8fb1"><ellipse cx="130" cy="246" rx="14" ry="8"></ellipse><ellipse cx="270" cy="246" rx="14" ry="8"></ellipse></g>
+<path d="M172 240Q200 244 228 240Q224 270 200 270T172 240Z" fill="#6d1d38" stroke="#27323a" stroke-width="6.8" stroke-linejoin="round"></path>
+<path d="M186 263q14-12 28 0-14 9-28 0z" fill="#ff8fb1"></path>
+<g stroke="#27323a" stroke-width="8" stroke-linejoin="round"><path d="M142 114C142 40 258 40 258 114Z" fill="#e3bd72"></path><ellipse cx="200" cy="116" rx="96" ry="17" fill="#c9974a"></ellipse><path d="M149 90Q200 104 251 90L255 106Q200 120 145 106Z" fill="#3f8a24"></path></g><path d="M306 118V420" stroke="#27323a" stroke-width="24" stroke-linecap="round"></path><path d="M306 118V420" stroke="#b97d3e" stroke-width="11" stroke-linecap="round"></path><path d="M308 120Q352 112 390 150Q350 160 308 188Z" fill="#ff6f59" stroke="#27323a" stroke-width="9" stroke-linejoin="round"></path><g fill="#76b944" stroke="#27323a" stroke-width="8"><circle cx="304" cy="300" r="18"></circle><circle cx="305" cy="346" r="16"></circle></g></g>
+</defs>
+<g id="Exploradoras__exb-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#ffd23f" stroke="#8a5208" stroke-width="7"></rect>
+<g clip-path="url(#Exploradoras__exb-win)">
+<rect x="22" y="22" width="356" height="356" fill="#ffd45c"></rect>
+<g fill="#ffdf7a"><use href="#Exploradoras__exb-hex" x="62" y="70"></use><use href="#Exploradoras__exb-hex" x="154" y="70"></use><use href="#Exploradoras__exb-hex" x="246" y="70"></use><use href="#Exploradoras__exb-hex" x="338" y="70"></use></g>
+<g fill="#ffeaa0"><use href="#Exploradoras__exb-hex" x="16" y="150"></use><use href="#Exploradoras__exb-hex" x="108" y="150"></use><use href="#Exploradoras__exb-hex" x="200" y="150"></use><use href="#Exploradoras__exb-hex" x="292" y="150"></use><use href="#Exploradoras__exb-hex" x="384" y="150"></use></g>
+<g fill="#f7c234"><use href="#Exploradoras__exb-hex" x="62" y="230"></use><use href="#Exploradoras__exb-hex" x="154" y="230"></use><use href="#Exploradoras__exb-hex" x="246" y="230"></use><use href="#Exploradoras__exb-hex" x="338" y="230"></use></g>
+<g fill="#e6a81a"><use href="#Exploradoras__exb-hex" x="16" y="310"></use><use href="#Exploradoras__exb-hex" x="108" y="310"></use><use href="#Exploradoras__exb-hex" x="200" y="310"></use><use href="#Exploradoras__exb-hex" x="292" y="310"></use><use href="#Exploradoras__exb-hex" x="384" y="310"></use></g>
+<ellipse cx="200" cy="196" rx="150" ry="140" fill="#fffbe6" opacity="0.45"></ellipse>
+<g transform="matrix(1 0 0 0.8995 0 -53.10)"><path d="M22 290Q90 214 176 268Q270 196 378 262V700H22Z" fill="#a9d466" stroke="#27323a" stroke-width="5"></path></g>
+<g transform="matrix(1 0 0 0.8995 0 -53.10)"><path d="M22 332Q200 308 378 332V700H22Z" fill="#8fc24a" stroke="#27323a" stroke-width="5"></path></g><g transform="matrix(0.8995 0 0 0.8995 20.11 -53.10)"><path d="M96 372C110 348 232 352 214 330S150 306 196 280" fill="none" stroke="#fff3c4" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 20"></path></g>
+<g transform="matrix(0.8995 0 0 0.8995 20.11 -53.10)"><ellipse cx="122" cy="336" rx="52" ry="9" fill="#12300a" opacity="0.35"></ellipse></g><g transform="matrix(0.8995 0 0 0.8995 20.11 -53.10)"><ellipse cx="252" cy="356" rx="68" ry="9" fill="#12300a" opacity="0.35"></ellipse></g>
+<g transform="matrix(0.8995 0 0 0.8995 20.11 -53.10)"><use href="#Exploradoras__exb-scout" transform="translate(120 338) rotate(-4) scale(-0.45 0.45) translate(-200 -435)"></use></g>
+<g transform="matrix(0.8995 0 0 0.8995 20.11 -53.10)"><use href="#Exploradoras__exb-lookout" transform="translate(246 358) rotate(0) scale(0.57 0.57) translate(-200 -435)"></use></g>
+
+
+<g transform="translate(70.00 74.00) scale(0.85) translate(-70 -86)"><circle cx="70" cy="86" r="40" fill="#fffaf0" stroke="#27323a" stroke-width="6"></circle><text x="70" y="101" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="42" fill="#8a5208">+2</text></g></g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#8a5208" stroke-width="5"></rect>
+<rect x="250" y="34" width="116" height="30" rx="15" fill="#8a5208" stroke="#27323a" stroke-width="3"></rect>
+<text x="308" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#fff3c4">COSECHA</text>
+
+
+<rect x="30" y="304" width="340" height="68" rx="18" fill="#fffaf0" stroke="#8a5208" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="335" font-size="23">Llegan 2 recolectoras</text><text x="200" y="360" font-size="23">a tu mano.</text></g>
+<rect x="34" y="274" width="332" height="36" rx="18" fill="#8a5208" stroke="#27323a" stroke-width="4"></rect><text x="200" y="301" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#fff3c4">EXPLORADORAS</text></g>
+</defs><use href="#Exploradoras__exb-card"/></svg>

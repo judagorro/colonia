@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="NubeLluvia__k5-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<radialGradient id="NubeLluvia__k5-light" cx="0.5" cy="0.35" r="0.6"><stop offset="0" stop-color="#d8f0ff" stop-opacity="0.85"></stop><stop offset="0.5" stop-color="#8fc8f0" stop-opacity="0.3"></stop><stop offset="1" stop-color="#8fc8f0" stop-opacity="0"></stop></radialGradient>
+<g id="NubeLluvia__k5-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#b9b1c2" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.35"></path></g>
+<path id="NubeLluvia__k5-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+<path id="NubeLluvia__k5-drop" d="M0-16C8-4 12 3 12 8A12 12 0 0 1-12 8C-12 3-8-4 0-16Z"></path>
+<g id="NubeLluvia__k5-ant">
+<g fill="none" stroke="#27323a" stroke-width="12" stroke-linecap="round"><path d="M132 130Q94 108 88 74M268 130q38-22 44-56"></path></g>
+<g fill="#ffd23f" stroke="#27323a" stroke-width="7"><circle cx="88" cy="70" r="15"></circle><circle cx="312" cy="70" r="15"></circle></g>
+<use href="#NubeLluvia__k5-head" fill="#76b944" stroke="#27323a" stroke-width="12"></use>
+<g fill="#27153f" stroke="#27323a" stroke-width="9"><ellipse cx="156" cy="196" rx="36" ry="42"></ellipse><ellipse cx="244" cy="196" rx="36" ry="42"></ellipse></g>
+<g fill="#3f8a24"><circle cx="156" cy="192" r="22"></circle><circle cx="244" cy="192" r="22"></circle></g>
+<g fill="#ffffff"><circle cx="168" cy="177" r="12"></circle><circle cx="256" cy="177" r="12"></circle><circle cx="143" cy="203" r="6"></circle><circle cx="231" cy="203" r="6"></circle></g>
+<path d="M168 260q16-18 32 0t32 0" fill="none" stroke="#27323a" stroke-width="12" stroke-linecap="round"></path>
+</g>
+</defs>
+<g id="NubeLluvia__k5-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#2b282f" stroke="#e0a526" stroke-width="7"></rect>
+<g clip-path="url(#NubeLluvia__k5-win)">
+<rect x="22" y="22" width="356" height="356" fill="#5a5461"></rect>
+<g fill="#6c6574"><use href="#NubeLluvia__k5-hex" x="62" y="70"></use><use href="#NubeLluvia__k5-hex" x="154" y="70"></use><use href="#NubeLluvia__k5-hex" x="246" y="70"></use><use href="#NubeLluvia__k5-hex" x="338" y="70"></use></g>
+<g fill="#827b8b"><use href="#NubeLluvia__k5-hex" x="16" y="150"></use><use href="#NubeLluvia__k5-hex" x="108" y="150"></use><use href="#NubeLluvia__k5-hex" x="200" y="150"></use><use href="#NubeLluvia__k5-hex" x="292" y="150"></use><use href="#NubeLluvia__k5-hex" x="384" y="150"></use></g>
+<g fill="#47424e"><use href="#NubeLluvia__k5-hex" x="62" y="230"></use><use href="#NubeLluvia__k5-hex" x="154" y="230"></use><use href="#NubeLluvia__k5-hex" x="246" y="230"></use><use href="#NubeLluvia__k5-hex" x="338" y="230"></use></g>
+<g fill="#2c2832"><use href="#NubeLluvia__k5-hex" x="16" y="310"></use><use href="#NubeLluvia__k5-hex" x="108" y="310"></use><use href="#NubeLluvia__k5-hex" x="200" y="310"></use><use href="#NubeLluvia__k5-hex" x="292" y="310"></use><use href="#NubeLluvia__k5-hex" x="384" y="310"></use></g>
+<rect x="22" y="22" width="356" height="356" fill="url(#NubeLluvia__k5-light)"></rect>
+<g transform="matrix(1 0 0 0.8452 0 4.03)"><path d="M10 330C110 270 180 360 260 316S350 290 390 300" fill="none" stroke="#27323a" stroke-width="58"></path></g><g transform="matrix(1 0 0 0.8452 0 4.03)"><path d="M10 330C110 270 180 360 260 316S350 290 390 300" fill="none" stroke="#e2b77c" stroke-width="46"></path></g><g transform="matrix(1 0 0 0.8452 0 4.03)"><path d="M10 330C110 270 180 360 260 316S350 290 390 300" fill="none" stroke="#a97c4a" stroke-width="5" stroke-dasharray="12 14"></path></g>
+<g transform="matrix(0.8452 0 0 0.8452 30.96 4.03)"><use href="#NubeLluvia__k5-ant" transform="translate(104 296) rotate(-10) scale(0.3) translate(-200 -190)"></use></g>
+<g transform="matrix(0.8452 0 0 0.8452 30.96 4.03)"><use href="#NubeLluvia__k5-ant" transform="translate(294 288) rotate(12) scale(0.3) translate(-200 -190)"></use></g>
+<g transform="matrix(0.8452 0 0 0.8452 30.96 4.03)"><path d="M96 168C50 168 44 110 92 102C88 58 146 40 172 74C196 34 268 46 264 94C318 78 356 150 296 166Q200 186 96 168Z" fill="#cdd6e4" stroke="#27323a" stroke-width="7" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.8452 0 0 0.8452 30.96 4.03)"><path d="M92 124q8-14 26-14M186 82q16-22 42-16" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"></path></g>
+<g transform="matrix(0.8452 0 0 0.8452 30.96 4.03)"><path d="M146 118l30 12M254 118l-30 12" stroke="#27323a" stroke-width="7" stroke-linecap="round"></path></g>
+<g transform="matrix(0.8452 0 0 0.8452 30.96 4.03)"><g fill="#27323a"><circle cx="166" cy="142" r="9"></circle><circle cx="234" cy="142" r="9"></circle></g></g>
+<g transform="matrix(0.8452 0 0 0.8452 30.96 4.03)"><path d="M176 160q24-18 48 0" fill="none" stroke="#27323a" stroke-width="6" stroke-linecap="round"></path></g>
+<g transform="matrix(0.8452 0 0 0.8452 30.96 4.03)"><path d="M196 176L170 232H196L180 280L236 212H206L226 176Z" fill="#ffd23f" stroke="#27323a" stroke-width="6" stroke-linejoin="round"></path></g>
+<g transform="matrix(0.8452 0 0 0.8452 30.96 4.03)"><g fill="#6cc4f2" stroke="#27323a" stroke-width="4"><use href="#NubeLluvia__k5-drop" x="80" y="214"></use><use href="#NubeLluvia__k5-drop" x="124" y="238"></use><use href="#NubeLluvia__k5-drop" x="70" y="262"></use><use href="#NubeLluvia__k5-drop" x="148" y="200"></use><use href="#NubeLluvia__k5-drop" x="262" y="206"></use><use href="#NubeLluvia__k5-drop" x="306" y="236"></use><use href="#NubeLluvia__k5-drop" x="270" y="260"></use><use href="#NubeLluvia__k5-drop" x="336" y="196"></use></g></g>
+
+
+<g transform="translate(200.00 237.00) scale(1) translate(-200 -332)"><circle cx="200" cy="332" r="30" fill="#fffaf0" stroke="#27323a" stroke-width="5"></circle><text x="200" y="344" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="34" fill="#a83220">−2</text></g></g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#e0a526" stroke-width="5"></rect>
+<rect x="270" y="34" width="96" height="30" rx="15" fill="#17151a" stroke="#e0a526" stroke-width="3"></rect>
+<text x="318" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#ffd66b">PODER</text>
+
+
+<rect x="30" y="304" width="340" height="68" rx="18" fill="#fffaf0" stroke="#e0a526" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="335" font-size="23">Cada camino de un rival</text><text x="200" y="360" font-size="23">pierde 2 recolectoras.</text></g>
+<rect x="34" y="274" width="332" height="36" rx="18" fill="#17151a" stroke="#e0a526" stroke-width="4"></rect><text x="200" y="301" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#ffd66b">NUBE DE LLUVIA</text></g>
+</defs><use href="#NubeLluvia__k5-card"/></svg>

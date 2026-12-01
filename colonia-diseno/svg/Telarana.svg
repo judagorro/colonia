@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 410 410"><style>@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&amp;display=swap');</style><defs>
+<defs>
+<clipPath id="Telarana__te-win"><rect x="22" y="22" width="356" height="356" rx="30"></rect></clipPath>
+<g id="Telarana__te-hex"><path d="M0-52L45-26V26L0 52L-45 26V-26Z" stroke="#fff6d0" stroke-width="5"></path><path d="M-37-21L0-43L37-21" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.6"></path></g>
+<g id="Telarana__te-cube" stroke="#27323a" stroke-width="6" stroke-linejoin="round"><path d="M0-36L38-17L0 2L-38-17Z" fill="#ffffff"></path><path d="M-38-17L0 2V40L-38 21Z" fill="#eef1f6"></path><path d="M38-17L0 2V40L38 21Z" fill="#c3cede"></path></g>
+<path id="Telarana__te-def-head" d="M200 100C258 100 300 134 300 190C300 250 262 278 200 278S100 250 100 190C100 134 142 100 200 100Z"></path>
+<pattern id="Telarana__te-def-grain" width="120" height="34" patternUnits="userSpaceOnUse"><path d="M0 8q30-8 60 0t60 0M0 22q40 8 70 0t50 0" fill="none" stroke="#08203a" stroke-width="2" opacity="0.18"></path></pattern>
+<g id="Telarana__te-def-sym"><ellipse cx="200" cy="382" rx="58" ry="38" fill="#123a66" stroke="#27323a" stroke-width="8.1"></ellipse>
+<ellipse cx="200" cy="374" rx="58" ry="38" fill="#2f7fd0"></ellipse>
+<path d="M148 368q52 22 104 0M156 392q44 18 88 0" fill="none" stroke="#1b538e" stroke-width="13.5" stroke-linecap="round"></path>
+<ellipse cx="200" cy="374" rx="58" ry="38" fill="url(#Telarana__te-def-grain)" stroke="#27323a" stroke-width="8.1"></ellipse>
+<g fill="none" stroke-linecap="round"><path d="M180 394L164 424M220 394l14 30" stroke="#27323a" stroke-width="40.5"></path><path d="M180 394L164 424M220 394l14 30" stroke="#2866aa" stroke-width="24.3"></path></g>
+<g fill="#153a62" stroke="#27323a" stroke-width="6.8"><ellipse cx="156" cy="431" rx="23" ry="13"></ellipse><ellipse cx="242" cy="431" rx="23" ry="13"></ellipse></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M180 292Q124 288 112 322M180 322Q134 356 170 362M220 292q50-4 66 16M220 322q30 34 62 30" stroke="#27323a" stroke-width="32.4"></path><path d="M180 292Q124 288 112 322M180 322Q134 356 170 362M220 292q50-4 66 16M220 322q30 34 62 30" stroke="#3f8fdc" stroke-width="17.6"></path></g>
+<ellipse cx="200" cy="312" rx="34" ry="40" fill="#4b9ae4" stroke="#27323a" stroke-width="8.1"></ellipse>
+<path d="M168 294Q200 322 232 294" fill="none" stroke="#27323a" stroke-width="23" stroke-linecap="round"></path><path d="M168 294Q200 322 232 294" fill="none" stroke="#cfd8de" stroke-width="10.8" stroke-linecap="round"></path>
+<circle cx="296" cy="340" r="64" fill="#1b538e" stroke="#27323a" stroke-width="8.1"></circle>
+<circle cx="296" cy="332" r="64" fill="#cfd8de" stroke="#27323a" stroke-width="8.1"></circle>
+<circle cx="296" cy="332" r="48" fill="#2f7fd0" stroke="#27323a" stroke-width="6.8"></circle>
+<path d="M296 300L324 310Q322 350 296 366Q270 350 268 310Z" fill="#f2b81f" stroke="#27323a" stroke-width="6.8" stroke-linejoin="round"></path>
+<path d="M258 312q8-22 28-28" fill="none" stroke="#9fd0ff" stroke-width="9.5" stroke-linecap="round"></path>
+<g fill="#27323a"><circle cx="296" cy="276" r="4"></circle><circle cx="352" cy="332" r="4"></circle><circle cx="296" cy="388" r="4"></circle><circle cx="240" cy="332" r="4"></circle></g>
+<g fill="#4b9ae4" stroke="#27323a" stroke-width="6.8"><circle cx="112" cy="324" r="16"></circle><circle cx="171" cy="362" r="13"></circle><circle cx="240" cy="298" r="15"></circle><circle cx="240" cy="362" r="14"></circle></g>
+<g fill="none" stroke="#27323a" stroke-width="10.8" stroke-linecap="round"><path d="M128 132Q90 110 86 80M272 132q38-22 42-52"></path></g>
+<g fill="#ffd23f" stroke="#27323a" stroke-width="5.4"><circle cx="86" cy="78" r="12"></circle><circle cx="314" cy="78" r="12"></circle></g>
+<use href="#Telarana__te-def-head" y="10" fill="#123a66" stroke="#27323a" stroke-width="8.1"></use>
+<use href="#Telarana__te-def-head" fill="#4b9ae4"></use>
+<use href="#Telarana__te-def-head" fill="url(#Telarana__te-def-grain)" stroke="#27323a" stroke-width="8.1"></use>
+<g fill="#27153f" stroke="#27323a" stroke-width="6.8"><ellipse cx="156" cy="196" rx="35" ry="41"></ellipse><ellipse cx="244" cy="196" rx="35" ry="41"></ellipse></g>
+<g fill="#1f6fc0"><circle cx="156" cy="200" r="22"></circle><circle cx="244" cy="200" r="22"></circle></g>
+<g fill="#ffffff"><circle cx="169" cy="182" r="13"></circle><circle cx="257" cy="182" r="13"></circle><circle cx="143" cy="206" r="6"></circle><circle cx="231" cy="206" r="6"></circle></g>
+<g fill="#ff9fc0" opacity="0.85"><ellipse cx="130" cy="246" rx="14" ry="8"></ellipse><ellipse cx="270" cy="246" rx="14" ry="8"></ellipse></g>
+<path d="M182 248Q200 262 220 244" fill="none" stroke="#27323a" stroke-width="8.1" stroke-linecap="round"></path>
+<path d="M102 156C102 90 148 64 200 64S298 90 298 156L282 192Q270 186 270 150Q200 122 130 150Q130 186 118 192Z" fill="#246bb4" stroke="#27323a" stroke-width="8.1" stroke-linejoin="round"></path>
+<path d="M188 66h24v68q-12-3-24 0z" fill="#cfd8de" stroke="#27323a" stroke-width="6.8" stroke-linejoin="round"></path>
+<path d="M126 124q6-28 30-42" fill="none" stroke="#7fc0ff" stroke-width="10.8" stroke-linecap="round"></path>
+<g fill="#f2b81f" stroke="#27323a" stroke-width="5.4"><circle cx="150" cy="122" r="6"></circle><circle cx="250" cy="122" r="6"></circle><circle cx="200" cy="92" r="8"></circle></g>
+</g>
+</defs>
+<g id="Telarana__te-card">
+<rect x="0" y="0" width="400" height="400" rx="48" fill="#ffd23f" stroke="#8e1c1a" stroke-width="7"></rect>
+<g clip-path="url(#Telarana__te-win)">
+<rect x="22" y="22" width="356" height="356" fill="#ffd45c"></rect>
+<g fill="#ffdf7a"><use href="#Telarana__te-hex" x="62" y="70"></use><use href="#Telarana__te-hex" x="154" y="70"></use><use href="#Telarana__te-hex" x="246" y="70"></use><use href="#Telarana__te-hex" x="338" y="70"></use></g>
+<g fill="#ffeaa0"><use href="#Telarana__te-hex" x="16" y="150"></use><use href="#Telarana__te-hex" x="108" y="150"></use><use href="#Telarana__te-hex" x="200" y="150"></use><use href="#Telarana__te-hex" x="292" y="150"></use><use href="#Telarana__te-hex" x="384" y="150"></use></g>
+<g fill="#f7c234"><use href="#Telarana__te-hex" x="62" y="230"></use><use href="#Telarana__te-hex" x="154" y="230"></use><use href="#Telarana__te-hex" x="246" y="230"></use><use href="#Telarana__te-hex" x="338" y="230"></use></g>
+<g fill="#e6a81a"><use href="#Telarana__te-hex" x="16" y="310"></use><use href="#Telarana__te-hex" x="108" y="310"></use><use href="#Telarana__te-hex" x="200" y="310"></use><use href="#Telarana__te-hex" x="292" y="310"></use><use href="#Telarana__te-hex" x="384" y="310"></use></g>
+<ellipse cx="200" cy="196" rx="150" ry="140" fill="#fffbe6" opacity="0.4"></ellipse>
+<g transform="matrix(0.6778 0 0 0.6778 64.44 30.48)"><g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"><path d="M200 200L22 40M200 200L110 22M200 200L290 22M200 200L378 52M200 200L378 230M200 200L330 372M200 200L70 372M200 200L22 230"></path>
+<path d="M106 114Q132 108 155 111Q178 128 200 126Q222 128 245 111Q268 108 289 120Q282 160 286 214Q262 236 265 286Q220 262 200 272Q176 262 135 286Q138 240 111 215Q122 180 106 114Z"></path>
+<path d="M60 70Q108 62 132 56Q166 76 200 72Q236 78 270 52Q306 62 340 82Q330 150 344 224Q300 254 306 340Q240 304 200 324Q150 306 94 346Q100 262 54 224Q70 150 60 70Z"></path></g></g>
+<g transform="matrix(0.6778 0 0 0.6778 64.44 30.48)"><use href="#Telarana__te-def-sym" transform="translate(186 346) rotate(-14) scale(0.56 0.56) translate(-200 -435)"></use></g>
+<g transform="matrix(0.6778 0 0 0.6778 64.44 30.48)"><g fill="none" stroke="#f4f4ff" stroke-width="9" stroke-linecap="round"><path d="M126 262Q190 296 262 244M134 292Q196 322 250 286M140 236Q186 252 248 210"></path></g></g>
+<g transform="matrix(0.6778 0 0 0.6778 64.44 30.48)"><path d="M312 22V92" stroke="#ffffff" stroke-width="6"></path></g>
+<g transform="matrix(0.6778 0 0 0.6778 64.44 30.48)"><g fill="none" stroke="#27323a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M290 110L254 86L238 108M288 132L250 130L232 156M292 152L264 174L262 202M334 110L362 86L372 110M336 132L366 134L374 162M332 152L352 176L346 204"></path></g></g>
+<g transform="matrix(0.6778 0 0 0.6778 64.44 30.48)"><ellipse cx="312" cy="106" rx="30" ry="26" fill="#3a2a52" stroke="#27323a" stroke-width="6"></ellipse></g>
+<g transform="matrix(0.6778 0 0 0.6778 64.44 30.48)"><ellipse cx="312" cy="142" rx="40" ry="34" fill="#4c3768" stroke="#27323a" stroke-width="6"></ellipse></g>
+<g transform="matrix(0.6778 0 0 0.6778 64.44 30.48)"><g fill="#27153f" stroke="#fffaf0" stroke-width="3"><ellipse cx="297" cy="142" rx="13" ry="16"></ellipse><ellipse cx="327" cy="142" rx="13" ry="16"></ellipse></g></g>
+<g transform="matrix(0.6778 0 0 0.6778 64.44 30.48)"><g fill="#ffffff"><circle cx="302" cy="135" r="5"></circle><circle cx="332" cy="135" r="5"></circle></g></g>
+<g transform="matrix(0.6778 0 0 0.6778 64.44 30.48)"><path d="M284 120l24 9M340 120l-24 9" stroke="#27323a" stroke-width="6" stroke-linecap="round"></path></g>
+<g transform="matrix(0.6778 0 0 0.6778 64.44 30.48)"><path d="M302 164l5 10 6-10M314 164l5 10 5-11" fill="#ffffff" stroke="#27323a" stroke-width="2.5"></path></g>
+
+
+<g transform="translate(111.89 100.97) scale(1) translate(-70 -104)"><circle cx="70" cy="104" r="36" fill="#fffaf0" stroke="#27323a" stroke-width="5"></circle><text x="70" y="118" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="900" font-size="40" fill="#a83220">−1</text></g></g>
+<rect x="22" y="22" width="356" height="356" rx="30" fill="none" stroke="#8e1c1a" stroke-width="5"></rect>
+<rect x="204" y="34" width="162" height="30" rx="15" fill="#8e1c1a" stroke="#27323a" stroke-width="3"></rect>
+<text x="285" y="55" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="15" letter-spacing="1" fill="#ffffff">COSECHA MALA</text>
+
+
+<rect x="30" y="304" width="340" height="68" rx="18" fill="#fffaf0" stroke="#8e1c1a" stroke-width="3"></rect>
+<g font-family="Rubik, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#27323a"><text x="200" y="335" font-size="23">Pierdes 1</text><text x="200" y="360" font-size="23">defensora.</text></g>
+<rect x="34" y="274" width="332" height="36" rx="18" fill="#8e1c1a" stroke="#27323a" stroke-width="4"></rect><text x="200" y="301" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#ffffff">TELARAÑA</text></g>
+</defs><use href="#Telarana__te-card"/></svg>

@@ -1,0 +1,14 @@
+/* Colonia · colores y letra del diseño nuevo */
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&display=swap');
+:root{
+  --ink:#27323a; --paper:#fffaf0; --cream:#fff1d6; --cream2:#f6e2bb; --grass:#7cb342;
+  --tierra:#83532c; --arena:#e2b77c; --madera:#7a4a24; --gold:#f2b81f;
+  --R:#5b9e2f; --O:#e9952a; --A:#d84a35; --D:#2f7fd0; --muralla:#9a3b24;
+  --cosecha:#8a5208; --cosecha-mala:#8e1c1a; --poder:#17151a; --poder-borde:#e0a526; --objetivo:#6e4325;
+  --jugador1:#d84a35; --jugador2:#2f7fd0; --jugador3:#5b9e2f; --jugador4:#c78a12;
+  --display:"Rubik",system-ui,sans-serif; --body:"Rubik",system-ui,sans-serif;
+}
+/* Las cartas nuevas son cuadradas y ya traen marco, nombre, texto y número dibujados. */
+.card.nueva{width:var(--cw);aspect-ratio:1/1;padding:0;border:0;background:none;box-shadow:none}
+.card.nueva>.arte{width:100%;height:100%;display:block}
+.arte{display:block}
